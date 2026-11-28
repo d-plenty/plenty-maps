@@ -10,6 +10,8 @@
   <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
   <uses-permission android:name="android.permission.FOREGROUND_SERVICE_LOCATION" />
   <uses-permission android:name="android.permission.WAKE_LOCK" />
+  <!-- A short buzz before each turn (can be turned off in Settings). -->
+  <uses-permission android:name="android.permission.VIBRATE" />
   <!-- Only to scan another device's QR code when sharing or syncing. -->
   <uses-permission android:name="android.permission.CAMERA" />
   <uses-feature android:name="android.hardware.camera" android:required="false" />
@@ -37,6 +39,12 @@
         <category android:name="android.intent.category.LAUNCHER" />
       </intent-filter>
     </activity>
+
+    <!-- Keeps turn-by-turn navigation going with the screen off. -->
+    <service
+        android:name=".nav.NavigationService"
+        android:exported="false"
+        android:foregroundServiceType="location" />
 
     <provider
         android:name="androidx.core.content.FileProvider"

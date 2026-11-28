@@ -21,6 +21,9 @@ object Engine {
 
     val organicMaps get() = app.organicMaps
 
+    /** The app itself, for things that need a Context but no screen. */
+    val context: android.content.Context get() = app
+
     /** Call on the main thread. Safe to call more than once. */
     fun start() {
         if (_state.value == State.Ready) return

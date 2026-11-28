@@ -7,7 +7,11 @@ import app.organicmaps.sdk.location.AndroidNativeProvider
 import app.organicmaps.sdk.location.BaseLocationProvider
 import app.organicmaps.sdk.location.LocationProviderFactory
 import app.organicmaps.sdk.util.ConnectionState
+import androidx.lifecycle.DefaultLifecycleObserver
+import androidx.lifecycle.LifecycleOwner
+import androidx.lifecycle.ProcessLifecycleOwner
 import family.plenty.maps.engine.Engine
+import family.plenty.maps.engine.LocationControl
 
 /** Starts the CoMaps engine. Plenty Maps uses the phone's own location (no Google services). */
 class PlentyApp : Application() {
@@ -28,6 +32,11 @@ class PlentyApp : Application() {
         )
         ConnectionState.INSTANCE.initialize(this)
         Engine.attach(this)
+        // Location on while the app is open; off in the background unless navigating.
+        ProcessLifecycleOwner.get().lifecycle.addObserver(object : DefaultLifecycleObserver {
+            override fun onStart(owner: LifecycleOwner) = LocationControl.onForeground()
+            override fun onStop(owner: LifecycleOwner) = LocationControl.onBackground()
+        })
     }
 
     private object NativeLocationFactory : LocationProviderFactory {

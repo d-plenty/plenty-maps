@@ -83,9 +83,22 @@ val searchCategories = listOf(
     SearchCategory("ATMs", Icons.Rounded.LocalAtm, "ATM "),
 )
 
-/** Full-screen search over the map. [start] pre-fills a category from a map chip. */
+/** A shortcut shown above the search results, like "Your location" when choosing a start. */
+data class QuickPick(val label: String, val icon: ImageVector, val summary: String?, val onPick: () -> Unit)
+
+/**
+ * Full-screen search over the map. [start] pre-fills a category from a map chip.
+ * When choosing a route point, [hint] replaces the placeholder and [quickPicks] go at the top.
+ */
 @Composable
-fun SearchOverlay(start: SearchCategory?, onClose: () -> Unit) {
+fun SearchOverlay(
+    start: SearchCategory?,
+    onClose: () -> Unit,
+    hint: String? = null,
+    quickPicks: List<QuickPick> = emptyList(),
+    /** Called instead of [onClose] after a result is tapped (the map then shows it). */
+    onPicked: (() -> Unit)? = null,
+) {
     val context = LocalContext.current
     val session = rememberSearchSession(context)
     var text by remember { mutableStateOf(start?.label ?: "") }
@@ -114,7 +127,7 @@ fun SearchOverlay(start: SearchCategory?, onClose: () -> Unit) {
             IconButton(onClick = onClose) { Icon(Icons.AutoMirrored.Rounded.ArrowBack, "Back") }
             TextField(
                 value = text, onValueChange = { text = it }, singleLine = true,
-                placeholder = { Text("Search for a place or address", maxLines = 1, overflow = TextOverflow.Ellipsis) },
+                placeholder = { Text(hint ?: "Search for a place or address", maxLines = 1, overflow = TextOverflow.Ellipsis) },
                 colors = TextFieldDefaults.colors(focusedContainerColor = Color.Transparent, unfocusedContainerColor = Color.Transparent,
                     focusedIndicatorColor = Color.Transparent, unfocusedIndicatorColor = Color.Transparent),
                 keyboardOptions = KeyboardOptions(imeAction = ImeAction.Search),
@@ -126,6 +139,9 @@ fun SearchOverlay(start: SearchCategory?, onClose: () -> Unit) {
 
         if (text.isBlank()) {
             LazyColumn {
+                items(quickPicks) { q ->
+                    ResultRow(q.icon, q.label, q.summary, null) { q.onPick() }
+                }
                 item {
                     CategoryGrid { c -> active = c; text = c.label; session.search(c.query, c.category) }
                 }
@@ -154,7 +170,7 @@ fun SearchOverlay(start: SearchCategory?, onClose: () -> Unit) {
                 LazyColumn {
                     items(session.results, key = { it.index }) { h ->
                         ResultRow(Icons.Rounded.Place, h.title, listOf(h.kind, h.distance, h.region).filter { it.isNotBlank() }.joinToString(" · "),
-                            openText(h)) { session.show(h, text); onClose() }
+                            openText(h)) { session.show(h, text); (onPicked ?: onClose)() }
                     }
                 }
             }

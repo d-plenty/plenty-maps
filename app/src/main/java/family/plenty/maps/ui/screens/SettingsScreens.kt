@@ -34,6 +34,9 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
@@ -45,6 +48,10 @@ import androidx.compose.ui.unit.dp
 import family.plenty.maps.BuildConfig
 import family.plenty.maps.data.Links
 import family.plenty.maps.data.Prefs
+import family.plenty.maps.engine.Engine
+import family.plenty.maps.engine.Routing
+import app.organicmaps.sdk.Framework
+import app.organicmaps.sdk.settings.UnitLocale
 import family.plenty.maps.ui.Routes
 import family.plenty.maps.ui.components.Group
 import family.plenty.maps.ui.components.GroupHeader
@@ -151,19 +158,53 @@ fun SettingsPage(page: String, onBack: () -> Unit, onOpen: (String) -> Unit) {
                 }
             }
             "navigation" -> {
-                GroupHeader("Voice")
-                Group {
-                    ListRow("Voice guidance", "Language and voice", onClick = screen("voice"))
-                    ListRow("Speak street names", null, onClick = screen("voice"), divider = false)
-                }
-                GroupHeader("Routes")
-                Group { ListRow("Avoid", "Toll roads, motorways, ferries, dirt roads", divider = false, onClick = screen("routeoptions")) }
-                GroupHeader("While driving")
-                Group {
-                    ListRow("Speed camera alerts", "Sound and banner", onClick = screen("speedcams"))
-                    ListRow("Speed limit and warnings", null, onClick = screen("speedlimit"))
-                    ListRow("Auto zoom and 3D view", null, onClick = screen("autozoom"))
-                    ListRow("Units", "Kilometres or miles", divider = false, onClick = screen("units"))
+                val ready = Engine.state.collectAsState().value == Engine.State.Ready
+                if (!ready) {
+                    Text("Navigation settings are available once the map has started.", style = MaterialTheme.typography.bodyMedium,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant, modifier = Modifier.padding(16.dp))
+                } else {
+                    GroupHeader("Voice")
+                    Group {
+                        var voice by remember { mutableStateOf(Routing.voiceOn) }
+                        var streets by remember { mutableStateOf(Routing.announceStreets) }
+                        SwitchRow("Voice guidance", voice, { Routing.setVoice(it); voice = Routing.voiceOn },
+                            "Spoken turns, in your phone's voice and language")
+                        SwitchRow("Speak street names", streets, { Routing.setAnnounceStreets(it); streets = it },
+                            "\u201cTurn left onto Main Street\u201d", divider = false)
+                    }
+                    if (!Routing.voiceOn) {
+                        Text("If voice won't turn on, check your phone has a text-to-speech voice installed for your language " +
+                            "(Android Settings › System › Languages › Text-to-speech).",
+                            style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant,
+                            modifier = Modifier.padding(horizontal = 16.dp, vertical = 6.dp))
+                    }
+                    GroupHeader("When driving, avoid")
+                    Group { AvoidSwitches() }
+                    GroupHeader("Speed cameras")
+                    Group {
+                        choice(Prefs.SpeedCams, listOf(
+                            Triple("auto", "Where it's allowed", "Warns you, except in countries where that's against the law"),
+                            Triple("always", "Always", null),
+                            Triple("never", "Never", null)))
+                    }
+                    GroupHeader("While navigating")
+                    Group {
+                        toggle("Warn when over the speed limit", Prefs.SpeedWarning, "Your speed turns red")
+                        toggle("Buzz before each turn", Prefs.VibrateTurns)
+                        var autoZoom by remember { mutableStateOf(Framework.nativeGetAutoZoomEnabled()) }
+                        SwitchRow("Auto zoom", autoZoom, { Framework.nativeSetAutoZoomEnabled(it); autoZoom = it },
+                            "Zooms out on fast roads, in before turns")
+                        val mode3d = remember { Framework.Params3dMode().also { Framework.nativeGet3dMode(it) } }
+                        var view3d by remember { mutableStateOf(mode3d.enabled) }
+                        SwitchRow("3D view", view3d, { Framework.nativeSet3dMode(it, mode3d.buildings); view3d = it },
+                            "Tilts the map while navigating", divider = false)
+                    }
+                    GroupHeader("Units")
+                    Group {
+                        var miles by remember { mutableStateOf(usesMiles()) }
+                        RadioRow("Kilometres", !miles, { UnitLocale.setUnits(UnitLocale.UNITS_METRIC); miles = false })
+                        RadioRow("Miles", miles, { UnitLocale.setUnits(UnitLocale.UNITS_FOOT); miles = true }, divider = false)
+                    }
                 }
             }
             "display" -> {

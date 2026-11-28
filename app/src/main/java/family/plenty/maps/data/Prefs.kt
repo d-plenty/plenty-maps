@@ -35,6 +35,11 @@ class Prefs(private val context: Context) {
     /** Saved as "lat,lon,name"; empty when not set. */
     object HomePlace : Key<String>(stringPreferencesKey("home_place"), "")
     object WorkPlace : Key<String>(stringPreferencesKey("work_place"), "")
+    /** Where you left the car, saved from the "You've arrived" card. Same format as Home and Work. */
+    object ParkedCar : Key<String>(stringPreferencesKey("parked_car"), "")
+    /** Turn your speed red when you go over the limit. */
+    object SpeedWarning : Key<Boolean>(booleanPreferencesKey("speed_warning"), true)
+    object SpeedCams : Key<String>(stringPreferencesKey("speed_cams"), "auto") // auto | always | never
 
     fun <T> flow(k: Key<T>): Flow<T> = context.store.data.map { it[k.key] ?: k.default }
 

@@ -27,7 +27,19 @@ fun MapSurface(
     val lifecycle = LocalLifecycleOwner.current.lifecycle
     val view = remember { MapView(context) }
     val controller = remember {
-        MapController(view, Engine.organicMaps.locationHelper, object : MapRenderingListener {}, null, false)
+        MapController(view, Engine.organicMaps.locationHelper, object : MapRenderingListener {
+            // The map is drawn: now location and routing can be switched on.
+            override fun onRenderingCreated() {
+                LocationControl.listen()
+                LocationControl.onForeground()
+                Routing.attach()
+            }
+            override fun onRenderingRestored() {
+                LocationControl.listen()
+                LocationControl.onForeground()
+                Routing.attach()
+            }
+        }, null, false)
     }
     DisposableEffect(lifecycle) {
         lifecycle.addObserver(controller)
@@ -41,6 +53,7 @@ fun MapSurface(
         Framework.nativePlacePageActivationListener(listener)
         onDispose {
             Framework.nativeRemovePlacePageActivationListener(listener)
+            LocationControl.stopListening()
             lifecycle.removeObserver(controller)
         }
     }
