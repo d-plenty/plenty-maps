@@ -80,8 +80,6 @@ class Prefs(private val context: Context) {
         }
     }
 
-    fun recents(text: String): List<Place> = text.lines().mapNotNull { Place.decode(it) }
-
     /** Forget every setting (used by Delete everything). */
     suspend fun clearAll() { context.store.edit { it.clear() } }
 
@@ -103,6 +101,9 @@ class Prefs(private val context: Context) {
     }
 
     companion object {
+        /** The recently viewed places stored in [RecentPlaces]. */
+        fun recents(text: String): List<Place> = text.lines().mapNotNull { Place.decode(it) }
+
         @Volatile private var instance: Prefs? = null
         fun get(context: Context): Prefs = instance ?: synchronized(this) {
             instance ?: Prefs(context.applicationContext).also { instance = it }

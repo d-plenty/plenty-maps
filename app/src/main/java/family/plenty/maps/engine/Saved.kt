@@ -37,7 +37,7 @@ object Saved {
     private val bm get() = BookmarkManager.INSTANCE
 
     private val changed = DataChangedListener { bump() }
-    private val loading = object : BookmarkManager.BookmarksLoadingListener {
+    private val loadingListener = object : BookmarkManager.BookmarksLoadingListener {
         override fun onBookmarksLoadingFinished() = bump()
         override fun onBookmarksFileImportSuccessful() { importResult?.invoke(true); importResult = null; bump() }
         override fun onBookmarksFileImportFailed() { importResult?.invoke(false); importResult = null; bump() }
@@ -54,7 +54,7 @@ object Saved {
     fun attach() {
         if (attached || Engine.state.value != Engine.State.Ready) return
         bm.addCategoriesUpdatesListener(changed)
-        bm.addLoadingListener(loading)
+        bm.addLoadingListener(loadingListener)
         bm.addSharingListener(sharing)
         attached = true
         bump()
