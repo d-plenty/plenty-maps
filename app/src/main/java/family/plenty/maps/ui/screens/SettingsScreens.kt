@@ -199,7 +199,7 @@ fun SettingsPage(page: String, onBack: () -> Unit, onOpen: (String) -> Unit) {
                 }
                 GroupHeader("Storage and source")
                 Group {
-                    ListRow("Downloaded maps", null, onClick = screen("offline"))
+                    ListRow("Downloaded maps", null, onClick = { onOpen(Routes.OFFLINE) })
                     ListRow("Where maps are kept", null, onClick = screen("storage"))
                     ListRow("Map server", "CoMaps (default)", divider = false, onClick = screen("mapserver"))
                 }

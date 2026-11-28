@@ -32,11 +32,28 @@ class Prefs(private val context: Context) {
     object BigButtons : Key<Boolean>(booleanPreferencesKey("big_buttons"), false)
     object VibrateTurns : Key<Boolean>(booleanPreferencesKey("vibrate_turns"), true)
     object BackgroundChecks : Key<Boolean>(booleanPreferencesKey("background_checks"), true)
+    /** Saved as "lat,lon,name"; empty when not set. */
+    object HomePlace : Key<String>(stringPreferencesKey("home_place"), "")
+    object WorkPlace : Key<String>(stringPreferencesKey("work_place"), "")
 
     fun <T> flow(k: Key<T>): Flow<T> = context.store.data.map { it[k.key] ?: k.default }
 
     suspend fun <T> set(k: Key<T>, value: T) {
         context.store.edit { it[k.key] = value }
+    }
+
+    /** Home or Work, read back from its saved text. */
+    data class Place(val lat: Double, val lon: Double, val name: String) {
+        fun encode() = "$lat,$lon,$name"
+        companion object {
+            fun decode(s: String): Place? {
+                val parts = s.split(",", limit = 3)
+                if (parts.size < 2) return null
+                val lat = parts[0].toDoubleOrNull() ?: return null
+                val lon = parts[1].toDoubleOrNull() ?: return null
+                return Place(lat, lon, parts.getOrElse(2) { "" })
+            }
+        }
     }
 
     companion object {

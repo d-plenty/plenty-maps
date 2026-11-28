@@ -15,6 +15,7 @@ import androidx.navigation.compose.composable
 import androidx.navigation.compose.rememberNavController
 import family.plenty.maps.data.Prefs
 import family.plenty.maps.ui.screens.HomeScreen
+import family.plenty.maps.ui.screens.OfflineMapsScreen
 import family.plenty.maps.ui.screens.SettingsPage
 import family.plenty.maps.ui.screens.SettingsScreen
 import family.plenty.maps.ui.screens.SetupScreen
@@ -25,6 +26,7 @@ import kotlinx.coroutines.launch
 object Routes {
     const val HOME = "home"
     const val SETTINGS = "settings"
+    const val OFFLINE = "offline"
     const val SETTINGS_PAGE = "settings/{page}"
     const val SCREEN = "screen/{name}"
     fun settings(page: String) = "settings/$page"
@@ -45,6 +47,7 @@ fun AppRoot() {
                 val nav = rememberNavController()
                 NavHost(nav, startDestination = Routes.HOME) {
                     composable(Routes.HOME) { HomeScreen(onOpen = { nav.navigate(it) }) }
+                    composable(Routes.OFFLINE) { OfflineMapsScreen(onBack = { nav.popBackStack() }, onSettings = { nav.navigate(Routes.settings("offline")) }) }
                     composable(Routes.SETTINGS) { SettingsScreen(onBack = { nav.popBackStack() }, onOpen = { nav.navigate(it) }) }
                     composable(Routes.SETTINGS_PAGE) { e ->
                         SettingsPage(e.arguments?.getString("page") ?: "", onBack = { nav.popBackStack() }, onOpen = { nav.navigate(it) })

@@ -22,11 +22,3 @@ fun ComingTogetherScreen(name: String, onBack: () -> Unit) {
     }
 }
 
-/** The Saved tab (Home and Work, lists, tracks) – being built. */
-@Composable
-fun SavedTab(onOpen: (String) -> Unit) {
-    Column(Modifier.fillMaxSize().background(LocalPlentyColors.current.ground).statusBarsPadding()) {
-        PlentyTopBar("Saved", null)
-        Text("Your Home, Work, lists and tracks will be here.", style = MaterialTheme.typography.bodyLarge, modifier = Modifier.padding(24.dp))
-    }
-}

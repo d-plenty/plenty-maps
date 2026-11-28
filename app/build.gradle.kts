@@ -81,6 +81,7 @@ android {
     lint {
         disable += listOf("MissingTranslation", "MissingQuantity", "UnusedQuantity", "InsecureBaseConfiguration")
         abortOnError = false
+        checkDependencies = false
         checkReleaseBuilds = true
     }
 }
