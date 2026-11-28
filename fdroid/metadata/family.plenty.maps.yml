@@ -1,0 +1,33 @@
+# F-Droid metadata for the Plenty Maps repository (https://d-plenty.github.io/plenty-maps/fdroid/repo)
+Categories:
+  - Navigation
+License: GPL-3.0-or-later
+AuthorName: D Plenty
+WebSite: https://github.com/d-plenty/plenty-maps
+SourceCode: https://github.com/d-plenty/plenty-maps
+IssueTracker: https://github.com/d-plenty/plenty-maps/issues
+Changelog: https://github.com/d-plenty/plenty-maps/releases
+Donate: https://www.comaps.app/donate/
+
+AutoName: Plenty Maps
+Name: Plenty Maps
+Summary: Plenty to explore. Free offline maps with no tracking.
+Description: |-
+  Plenty Maps is a free and open-source offline map and navigation app built on CoMaps and OpenStreetMap, with a simple, familiar layout.
+
+  * Search, directions and voice navigation for driving, walking and cycling, all offline once a map is downloaded
+  * No account, no ads, no tracking
+  * Big Home and Work buttons that start navigation straight away
+  * New map data about once a week, with optional notifications and auto-updates
+  * Light and dark themes and six accent colours
+  * Back up, import and export saved places and tracks (KML, KMZ, GPX)
+  * Add and fix places on OpenStreetMap
+
+  Built on CoMaps (a fork of Organic Maps, originally based on MAPS.ME). Map data © OpenStreetMap contributors, ODbL. Map files are made and hosted by the CoMaps project.
+
+AntiFeatures:
+  TetheredNet:
+    en-US: Maps are downloaded from the CoMaps map servers by default. A different map server can be set in the app.
+
+RepoType: git
+Repo: https://github.com/d-plenty/plenty-maps.git

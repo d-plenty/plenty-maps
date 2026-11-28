@@ -1,0 +1,57 @@
+package family.plenty.maps.ui
+
+import androidx.compose.foundation.background
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.collectAsState
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.rememberCoroutineScope
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalContext
+import androidx.navigation.compose.NavHost
+import androidx.navigation.compose.composable
+import androidx.navigation.compose.rememberNavController
+import family.plenty.maps.data.Prefs
+import family.plenty.maps.ui.screens.HomeScreen
+import family.plenty.maps.ui.screens.SettingsPage
+import family.plenty.maps.ui.screens.SettingsScreen
+import family.plenty.maps.ui.screens.SetupScreen
+import family.plenty.maps.ui.screens.ComingTogetherScreen
+import kotlinx.coroutines.launch
+
+/** Every screen and how you get between them. */
+object Routes {
+    const val HOME = "home"
+    const val SETTINGS = "settings"
+    const val SETTINGS_PAGE = "settings/{page}"
+    const val SCREEN = "screen/{name}"
+    fun settings(page: String) = "settings/$page"
+    fun screen(name: String) = "screen/$name"
+}
+
+@Composable
+fun AppRoot() {
+    val context = LocalContext.current
+    val prefs = Prefs.get(context)
+    val scope = rememberCoroutineScope()
+    val setupDone by prefs.flow(Prefs.SetupDone).collectAsState(initial = null)
+    Box(Modifier.fillMaxSize().background(MaterialTheme.colorScheme.background)) {
+        when (setupDone) {
+            null -> Unit // still reading settings: show nothing for a moment
+            false -> SetupScreen(onDone = { scope.launch { prefs.set(Prefs.SetupDone, true) } })
+            true -> {
+                val nav = rememberNavController()
+                NavHost(nav, startDestination = Routes.HOME) {
+                    composable(Routes.HOME) { HomeScreen(onOpen = { nav.navigate(it) }) }
+                    composable(Routes.SETTINGS) { SettingsScreen(onBack = { nav.popBackStack() }, onOpen = { nav.navigate(it) }) }
+                    composable(Routes.SETTINGS_PAGE) { e ->
+                        SettingsPage(e.arguments?.getString("page") ?: "", onBack = { nav.popBackStack() }, onOpen = { nav.navigate(it) })
+                    }
+                    composable(Routes.SCREEN) { e -> ComingTogetherScreen(e.arguments?.getString("name") ?: "", onBack = { nav.popBackStack() }) }
+                }
+            }
+        }
+    }
+}

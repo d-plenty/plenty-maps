@@ -1,0 +1,261 @@
+name: Plenty Maps Android
+
+# A full build with the map engine. Pushing a tag like v0.1.0 publishes a GitHub release with the signed APK
+# and rebuilds the Plenty Maps F-Droid repository on GitHub Pages. Start it by hand for a test APK.
+on:
+  workflow_dispatch:
+  push:
+    tags: ['v*']
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+
+jobs:
+  build:
+    name: Build APK
+    runs-on: ubuntu-latest
+    timeout-minutes: 150
+    env:
+      SKIP_PYTHON_VENV: "1"
+    steps:
+      - name: Free up disk space
+        run: |
+          sudo rm -rf /usr/share/dotnet /usr/local/lib/node_modules /opt/ghc /usr/local/.ghcup
+          df -h /
+
+      - name: Install build tools
+        run: |
+          sudo apt-get update -y
+          sudo apt-get install -y ninja-build ccache jq icu-devtools optipng \
+            qt6-base-dev qt6-declarative-dev qt6-positioning-dev libqt6svg6-dev \
+            libfreetype-dev libharfbuzz-dev libxrandr-dev libxinerama-dev libxcursor-dev libxi-dev \
+            zlib1g-dev python3-pip
+          pip install --break-system-packages "protobuf>=3.20,<4.0"
+
+      - name: Checkout
+        uses: actions/checkout@v5
+        with:
+          fetch-depth: 1
+
+      - name: Checkout the CoMaps engine
+        run: git submodule update --depth 1 --init --recursive --jobs=8
+
+      - name: Set up Java 21
+        uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: '21'
+
+      - name: Set up Gradle
+        uses: gradle/actions/setup-gradle@v5
+
+      - name: Apply the Plenty map colours
+        run: python3 tools/plenty/apply_palette.py engine
+
+      - name: Cache world map
+        uses: actions/cache@v4
+        with:
+          path: engine/data/world_mwm
+          key: world-mwm-${{ hashFiles('engine/data/countries.txt') }}
+          restore-keys: world-mwm-
+
+      - name: Cache native build
+        uses: hendrikmuhs/ccache-action@v1.2
+        with:
+          key: plenty-android
+          max-size: 2G
+
+      - name: Configure the engine
+        working-directory: engine
+        run: ./configure.sh
+
+      - name: Add release signing key
+        env:
+          KEYSTORE_B64: ${{ secrets.PLENTY_KEYSTORE_B64 }}
+          KEYSTORE_PASSWORD: ${{ secrets.PLENTY_KEYSTORE_PASSWORD }}
+          KEY_ALIAS: ${{ secrets.PLENTY_KEY_ALIAS }}
+          KEY_PASSWORD: ${{ secrets.PLENTY_KEY_PASSWORD }}
+        run: |
+          if [ -z "$KEYSTORE_B64" ]; then
+            if [[ "$GITHUB_REF" == refs/tags/* ]]; then
+              echo "::error::Release signing secrets are missing. Add them before tagging a release."
+              exit 1
+            fi
+            echo "No signing secrets: this test build uses the debug key and must not be published."
+            exit 0
+          fi
+          echo "$KEYSTORE_B64" | base64 -d > plenty-release.keystore
+          {
+            echo "storeFile=plenty-release.keystore"
+            echo "storePassword=$KEYSTORE_PASSWORD"
+            echo "keyAlias=$KEY_ALIAS"
+            echo "keyPassword=$KEY_PASSWORD"
+          } > secure.properties
+
+      - name: Build APK
+        env:
+          CMAKE_C_COMPILER_LAUNCHER: ccache
+          CMAKE_CXX_COMPILER_LAUNCHER: ccache
+        run: |
+          set -o pipefail
+          ./gradlew -Parm64 :app:assembleRelease 2>&1 | tee build.log
+
+      - name: Name the APK
+        id: apk
+        run: |
+          version=$(sed -n 's/^val plentyVersion = "\(.*\)"/\1/p' build.gradle.kts)
+          src=$(ls app/build/outputs/apk/release/*.apk | head -1)
+          out="PlentyMaps-${version}-arm64.apk"
+          cp "$src" "$out"
+          sha256sum "$out" > "$out.sha256"
+          echo "file=$out" >> "$GITHUB_OUTPUT"
+          echo "version=$version" >> "$GITHUB_OUTPUT"
+
+      - name: Upload APK
+        uses: actions/upload-artifact@v5
+        with:
+          name: ${{ steps.apk.outputs.file }}
+          path: |
+            ${{ steps.apk.outputs.file }}
+            ${{ steps.apk.outputs.file }}.sha256
+          retention-days: 14
+
+      - name: Publish release
+        if: startsWith(github.ref, 'refs/tags/v')
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          notes="docs/plenty/release-notes/${GITHUB_REF_NAME}.md"
+          [ -f "$notes" ] || notes=/dev/null
+          files=("${{ steps.apk.outputs.file }}" "${{ steps.apk.outputs.file }}.sha256")
+          apksigner=$(ls "$ANDROID_HOME"/build-tools/*/apksigner | sort -V | tail -1)
+          fp=$("$apksigner" verify --print-certs "${files[0]}" 2>/dev/null | sed -n 's/.*SHA-256 digest: //p' | head -1) || fp=""
+          cat "$notes" > /tmp/release-notes.md
+          [ -n "$fp" ] && printf '\n\nSigning certificate SHA-256: `%s`\n' "$fp" >> /tmp/release-notes.md || true
+          gh release create "$GITHUB_REF_NAME" "${files[@]}" \
+            --title "Plenty Maps ${{ steps.apk.outputs.version }}" --notes-file /tmp/release-notes.md --latest
+
+      - name: Save the build log for checking
+        if: always()
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: bash tools/plenty/publish_ci_result.sh "release-build" "${{ job.status }}" build.log
+
+  fdroid:
+    name: Update the F-Droid repository
+    needs: build
+    if: startsWith(github.ref, 'refs/tags/v')
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    env:
+      REPO_URL: https://d-plenty.github.io/plenty-maps/fdroid/repo
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v5
+        with:
+          fetch-depth: 1
+          sparse-checkout: |
+            fdroid
+
+      - name: Set up Java 21
+        uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: '21'
+
+      - name: Install F-Droid tools
+        run: |
+          sudo apt-get update -y
+          sudo apt-get install -y qrencode
+          pip install --break-system-packages fdroidserver
+
+      - name: Collect the latest release APKs
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          mkdir -p fdroid/repo
+          # The newest three releases go in the repo; F-Droid shows older ones as history.
+          for tag in $(gh release list --limit 3 --json tagName --jq '.[].tagName'); do
+            gh release download "$tag" --pattern '*.apk' --dir fdroid/repo --clobber
+          done
+          ls -la fdroid/repo
+
+      - name: Build the repository index
+        working-directory: fdroid
+        env:
+          FDROID_KEYSTORE_B64: ${{ secrets.FDROID_KEYSTORE_B64 }}
+          FDROID_KEYSTORE_PASSWORD: ${{ secrets.FDROID_KEYSTORE_PASSWORD }}
+        run: |
+          if [ -z "$FDROID_KEYSTORE_B64" ]; then
+            echo "::error::F-Droid repository secrets are missing (FDROID_KEYSTORE_B64, FDROID_KEYSTORE_PASSWORD)."
+            exit 1
+          fi
+          echo "$FDROID_KEYSTORE_B64" | base64 -d > keystore.p12
+          cat > config.yml <<CONFIG
+          repo_url: $REPO_URL
+          repo_name: Plenty Maps
+          repo_description: >-
+            Official updates for Plenty Maps, free offline maps built on CoMaps and OpenStreetMap.
+            Plenty to explore.
+          repo_icon: icon.png
+          archive_older: 0
+          repo_keyalias: plenty-fdroid
+          keystore: keystore.p12
+          keystorepass: '$FDROID_KEYSTORE_PASSWORD'
+          keypass: '$FDROID_KEYSTORE_PASSWORD'
+          sdk_path: $ANDROID_HOME
+          CONFIG
+          chmod 0600 config.yml keystore.p12
+          fdroid update --use-date-from-apk --pretty
+          fingerprint=$(keytool -list -v -keystore keystore.p12 -storetype PKCS12 -alias plenty-fdroid \
+            -storepass "$FDROID_KEYSTORE_PASSWORD" | sed -n 's/.*SHA256: //p' | tr -d ':' | tr 'A-F' 'a-f')
+          echo "FINGERPRINT=$fingerprint" >> "$GITHUB_ENV"
+          rm -f keystore.p12 config.yml
+
+      - name: Build the web page
+        run: |
+          add_link="fdroidrepos://d-plenty.github.io/plenty-maps/fdroid/repo?fingerprint=$FINGERPRINT"
+          obtainium="https://apps.obtainium.imranr.dev/redirect?r=obtainium://add/https://github.com/d-plenty/plenty-maps"
+          mkdir -p site/fdroid
+          cp -r fdroid/repo site/fdroid/repo
+          cp fdroid/icon.png site/icon.png
+          qrencode -t SVG -o site/fdroid-qr.svg "$add_link"
+          cat > site/index.html <<HTML
+          <!doctype html>
+          <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+          <title>Plenty Maps: get the app</title>
+          <style>
+            body{font-family:system-ui,sans-serif;max-width:640px;margin:40px auto;padding:0 20px;color:#16181D;line-height:1.5}
+            h1{margin:8px 0 0}a.button{display:inline-block;background:#37653F;color:#fff;padding:12px 20px;border-radius:24px;text-decoration:none;font-weight:600;margin:6px 0}
+            code{background:#F1F2F0;padding:2px 6px;border-radius:6px;word-break:break-all}.small{color:#5A6270;font-size:14px}
+          </style></head><body>
+          <img src="icon.png" width="96" height="96" alt="Plenty Maps icon">
+          <h1>Plenty Maps</h1><p><b>Plenty to explore.</b> Free offline maps with no tracking.</p>
+          <h2>F-Droid</h2>
+          <p><a class="button" href="$add_link">Add to F-Droid</a></p>
+          <p>Or scan this with the F-Droid app:</p><img src="fdroid-qr.svg" width="200" height="200" alt="QR code to add the Plenty Maps repository to F-Droid">
+          <p class="small">Manual setup: F-Droid › Settings › Repositories › + and enter <code>$REPO_URL</code><br>Fingerprint: <code>$FINGERPRINT</code></p>
+          <h2>Obtainium</h2>
+          <p><a class="button" href="$obtainium">Add to Obtainium</a></p>
+          <h2>Download the APK</h2>
+          <p><a href="https://github.com/d-plenty/plenty-maps/releases/latest">Latest release on GitHub</a></p>
+          <p class="small">Built on CoMaps and OpenStreetMap. Map data © OpenStreetMap contributors, ODbL.</p>
+          </body></html>
+          HTML
+
+      - name: Upload the site
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: site
+
+      - name: Deploy to GitHub Pages
+        id: deploy
+        uses: actions/deploy-pages@v4
