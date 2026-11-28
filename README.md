@@ -10,21 +10,23 @@
 
 Plenty Maps is a modern, easy offline maps app. Download the area you need once, then search, get directions and navigate with no signal at all. Everything you save stays on your phone, and you decide exactly what to export, share or sync.
 
-> **Status:** Plenty Maps 0.1.0 is being built. Releases will appear on the [Releases page](https://github.com/d-plenty/plenty-maps/releases).
+> **Status:** 0.1.0 is the first release of the rebuilt app. Android only for now; an iPhone and iPad version comes later.
 
 ## Features
 
-- **Works offline:** search, directions and turn-by-turn voice navigation for driving, walking and cycling.
-- **A familiar layout:** a search bar with quick categories, a slide-up place card, and Explore, Saved and Menu at the bottom.
-- **Navigation:** lane guidance, a short "then" hint for the next turn, speed limits, speed camera alerts, multiple stops, and "find fuel along the route". Android Auto too.
-- **Saved:** big Home and Work buttons, colourful lists, and recorded tracks with stats.
-- **Your data, your way:** see what's stored, export exactly what you pick (KML, KMZ, GPX, GeoJSON, CSV or a full backup), and import with a preview.
-- **Share and sync:** share a place, list or track by QR code, and sync your phones and tablets over Wi-Fi. Encrypted, no account, no cloud.
-- **Backups:** automatic backups to a folder you choose, including Nextcloud or WebDAV.
-- **Fresh maps:** new map data about once a week, with updates on Wi-Fi if you like.
-- **Your colours:** light and dark themes and accent colours.
+- **Works offline:** search, directions and turn-by-turn voice navigation for driving, walking and cycling, plus public transport routes where the data exists.
+- **A familiar layout:** a search bar with quick categories, a slide-up place card with opening hours, phone and website, and Explore, Saved and Menu at the bottom.
+- **Navigation:** lane guidance, a short "Then…" hint for the next turn, speed limits, speed camera alerts, stops along the way, things to avoid (tolls, motorways, ferries, unpaved roads), and it keeps going with the screen off. "Remember where I parked" when you arrive.
+- **Saved:** big Home and Work buttons, your lists, recorded tracks with stats, and places you looked at recently.
+- **Record tracks:** walks, rides and drives, saved into your lists.
+- **Your data, your way:** see what's stored, export exactly what you pick (KML, KMZ, GPX, GeoJSON, CSV or a full backup), and import with a preview of what's inside.
+- **Share and sync:** share a place by QR code or link, lists and tracks as files, and sync two phones or a phone and a tablet directly over Wi-Fi. Encrypted, no account, no cloud. Or sync through a Syncthing, Nextcloud or WebDAV folder.
+- **Backups:** automatic backups to a folder you choose.
+- **Fresh maps:** new map data about once a week, with a notification or automatic updates on Wi-Fi.
+- **Handy extras:** layers for hiking, contour lines and public transport, a light or dark map, a home-screen widget, app shortcuts, and opening geo: links and map files from other apps.
+- **Your colours:** light and dark themes and six accent colours.
 
-What it can't do without a paid online service: live traffic, Street View, photos and reviews, and live public transport times.
+What it can't do without a paid online service: live traffic, satellite imagery, Street View, photos and reviews, and live public transport times. Android Auto isn't in 0.1.0 yet.
 
 ## Install
 

@@ -51,6 +51,23 @@ class OfflineMaps {
     fun update(id: String) = MapManager.startUpdate(id)
     fun cancel(id: String) = MapManager.nativeCancel(id)
     fun delete(id: String) = MapManager.nativeDelete(id)
+
+    companion object {
+        /** Every downloaded map, for the storage page and Delete everything. */
+        fun downloadedNow(): List<CountryItem> {
+            val out = ArrayList<CountryItem>()
+            MapManager.nativeListItems(null, 0.0, 0.0, false, true, out)
+            return out.filter { it.id != MapManager.nativeGetRoot() }
+        }
+
+        fun updateAllNow() = MapManager.startUpdate(MapManager.nativeGetRoot())
+        fun isDownloading(): Boolean = try { MapManager.nativeIsDownloading() } catch (e: Throwable) { false }
+
+        fun deleteAll() = downloadedNow().forEach { MapManager.nativeDelete(it.id) }
+
+        /** Maps that have an update waiting: (how many, total bytes). */
+        fun updateInfo(): Pair<Int, Long>? = MapManager.nativeGetUpdateInfo(null)?.let { it.filesCount to it.totalSize }
+    }
 }
 
 @Composable

@@ -54,7 +54,7 @@ class SearchSession(private val context: Context) {
 
     /** Puts the result on the map and opens its place card. */
     fun show(hit: Hit, query: String) {
-        SearchRecents.add(query, context)
+        if (family.plenty.maps.data.Live.keepSearchHistory) SearchRecents.add(query, context)
         SearchEngine.INSTANCE.showResult(hit.index)
     }
 

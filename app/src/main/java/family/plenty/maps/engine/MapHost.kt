@@ -5,6 +5,9 @@ import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.ui.Modifier
+import androidx.compose.foundation.layout.WindowInsets
+import androidx.compose.foundation.layout.statusBars
+import androidx.compose.ui.unit.dp
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.viewinterop.AndroidView
 import androidx.lifecycle.compose.LocalLifecycleOwner
@@ -21,23 +24,32 @@ import app.organicmaps.sdk.widget.placepage.PlacePageData
 fun MapSurface(
     modifier: Modifier = Modifier,
     onPlace: (MapObject?) -> Unit = {},
+    /** How far down from the top of the screen the engine's compass sits (it shows when the map is turned; tap it for north). */
+    compassTop: androidx.compose.ui.unit.Dp = 0.dp,
 ) {
+    val density = androidx.compose.ui.platform.LocalDensity.current
+    val statusTop = WindowInsets.statusBars.getTop(density)
+    val compassPx = with(density) { compassTop.roundToPx() } + statusTop
     val context = LocalContext.current
     val currentOnPlace = rememberUpdatedState(onPlace)
     val lifecycle = LocalLifecycleOwner.current.lifecycle
     val view = remember { MapView(context) }
+    compassRef = compassPx
     val controller = remember {
         MapController(view, Engine.organicMaps.locationHelper, object : MapRenderingListener {
             // The map is drawn: now location and routing can be switched on.
             override fun onRenderingCreated() {
+                runCatching { controllerRef?.updateCompassOffset(0, compassRef) }
                 LocationControl.listen()
                 LocationControl.onForeground()
                 Routing.attach()
+                Saved.attach()
             }
             override fun onRenderingRestored() {
                 LocationControl.listen()
                 LocationControl.onForeground()
                 Routing.attach()
+                Saved.attach()
             }
         }, null, false)
     }
@@ -57,13 +69,33 @@ fun MapSurface(
             lifecycle.removeObserver(controller)
         }
     }
+    controllerRef = controller
+    androidx.compose.runtime.LaunchedEffect(compassPx) { runCatching { controller.updateCompassOffset(0, compassPx) } }
     AndroidView(factory = { view }, modifier = modifier)
 }
+
+private var controllerRef: MapController? = null
+private var compassRef = 0
 
 /** Small, named wrappers so screens never call the engine directly. */
 object MapActions {
     fun zoomIn() = app.organicmaps.sdk.Map.zoomIn()
     fun zoomOut() = app.organicmaps.sdk.Map.zoomOut()
     fun myLocation() = app.organicmaps.sdk.location.LocationState.nativeSwitchToNextMode()
-    fun deselect() = Framework.nativeDeactivatePopup()
+    /** Close the card, and take away a pin we dropped for a shared or saved place. */
+    fun deselect() {
+        Framework.nativeDeactivatePopup()
+        runCatching { Framework.nativeClearApiPoints() }
+    }
+    /** Drop a pin at a point and open its card, as if it came from a geo: link. */
+    fun showPin(lat: Double, lon: Double, name: String?): Boolean = try {
+        val uri = family.plenty.maps.data.Share.geoUri(lat, lon, name)
+        if (Framework.nativeParseAndSetApiUrl(uri) == app.organicmaps.sdk.api.RequestType.MAP) {
+            app.organicmaps.sdk.Map.executeMapApiRequest(); true
+        } else false
+    } catch (e: Exception) { false }
+
+    /** Move the map to a point. No animation when Reduce motion is on. */
+    fun zoomTo(lat: Double, lon: Double, zoom: Int = 16) =
+        Framework.nativeZoomToPoint(lat, lon, zoom, !family.plenty.maps.data.Live.reduceMotion)
 }

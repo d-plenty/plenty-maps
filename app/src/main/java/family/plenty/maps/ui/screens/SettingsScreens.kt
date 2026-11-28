@@ -215,11 +215,12 @@ fun SettingsPage(page: String, onBack: () -> Unit, onOpen: (String) -> Unit) {
                 }
                 GroupHeader("Accent colour")
                 Group { AccentPicker(prefs) }
-                GroupHeader("Map style")
+                GroupHeader("Map look")
                 Group {
-                    choice(Prefs.MapStyle, listOf(Triple("plenty", "Plenty", "Our colours"), Triple("classic", "Classic", "CoMaps colours"),
-                        Triple("contrast", "High contrast", "Easier to read in bright sun"), Triple("outdoors", "Outdoors", "Hills, tracks and contours")))
+                    choice(Prefs.MapLook, listOf(Triple("auto", "Follow the theme", "A dark map when the app is dark"),
+                        Triple("light", "Always light", null), Triple("dark", "Always dark", "Easier on the eyes at night")))
                 }
+                Explain("Layers such as hiking, contour lines and public transport are in the layers button on the map.")
                 GroupHeader("Map")
                 Group {
                     ListRow("Map text size", null, onClick = screen("textsize"))

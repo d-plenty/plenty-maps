@@ -17,10 +17,13 @@ Description: |-
 
   * Search, directions and voice navigation for driving, walking and cycling, all offline once a map is downloaded
   * No account, no ads, no tracking
-  * Big Home and Work buttons that start navigation straight away
+  * Big Home and Work buttons, plus a widget and shortcuts for directions home
+  * Lane guidance, speed limits, speed camera alerts and stops along the way
+  * Record tracks, and sync two phones directly over Wi-Fi (encrypted, no cloud)
   * New map data about once a week, with optional notifications and auto-updates
   * Light and dark themes and six accent colours
-  * Back up, import and export saved places and tracks (KML, KMZ, GPX)
+  * Back up, import and export saved places and tracks (KML, KMZ, GPX, GeoJSON, CSV)
+  * Share places by QR code
   * Add and fix places on OpenStreetMap
 
   Built on CoMaps (a fork of Organic Maps, originally based on MAPS.ME). Map data © OpenStreetMap contributors, ODbL. Map files are made and hosted by the CoMaps project.

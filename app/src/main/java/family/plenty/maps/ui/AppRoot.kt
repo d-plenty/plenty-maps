@@ -19,7 +19,8 @@ import family.plenty.maps.ui.screens.OfflineMapsScreen
 import family.plenty.maps.ui.screens.SettingsPage
 import family.plenty.maps.ui.screens.SettingsScreen
 import family.plenty.maps.ui.screens.SetupScreen
-import family.plenty.maps.ui.screens.ComingTogetherScreen
+import family.plenty.maps.ui.screens.*
+import androidx.compose.runtime.LaunchedEffect
 import kotlinx.coroutines.launch
 
 /** Every screen and how you get between them. */
@@ -52,7 +53,33 @@ fun AppRoot() {
                     composable(Routes.SETTINGS_PAGE) { e ->
                         SettingsPage(e.arguments?.getString("page") ?: "", onBack = { nav.popBackStack() }, onOpen = { nav.navigate(it) })
                     }
-                    composable(Routes.SCREEN) { e -> ComingTogetherScreen(e.arguments?.getString("name") ?: "", onBack = { nav.popBackStack() }) }
+                    composable(Routes.SCREEN) { e ->
+                        val back: () -> Unit = { nav.popBackStack() }
+                        val home: () -> Unit = { nav.popBackStack(Routes.HOME, inclusive = false) }
+                        when (e.arguments?.getString("name") ?: "") {
+                            "data" -> StoredScreen(back)
+                            "export" -> ExportScreen(back)
+                            "import" -> ImportScreen(back, onScan = { nav.navigate(Routes.screen("scan")) })
+                            "backups" -> BackupsScreen(back)
+                            "clearhistory" -> ClearHistoryScreen(back)
+                            "deleteall" -> DeleteAllScreen(back)
+                            "permissions" -> PermissionsScreen(back)
+                            "sync" -> PairedDevicesScreen(back, onPair = { nav.navigate(Routes.screen("pair")) })
+                            "pair" -> PairScreen(back)
+                            "scan" -> ScanScreen(back, onHome = home)
+                            "foldersync" -> FolderSyncScreen(back)
+                            "legend" -> LegendScreen(back)
+                            "textsize" -> TextSizeScreen(back)
+                            "maplanguage" -> MapLanguageScreen(back)
+                            "storage" -> StorageScreen(back)
+                            "mapserver" -> MapServerScreen(back)
+                            "logs" -> LogsScreen(back)
+                            "sharelocation" -> ShareLocationScreen(back)
+                            "addplace" -> AddPlaceScreen(back)
+                            "osmlogin", "osmedits" -> OsmLoginScreen(back)
+                            else -> { LaunchedEffect(Unit) { back() } }
+                        }
+                    }
                 }
             }
         }

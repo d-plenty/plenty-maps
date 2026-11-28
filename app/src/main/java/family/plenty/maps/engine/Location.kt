@@ -43,7 +43,7 @@ object LocationControl : LocationState.ModeChangeListener {
 
     /** Stop listening, unless navigation needs it to keep going. */
     fun stopListening() {
-        if (!listening || RoutingController.get().isNavigating) return
+        if (!listening || RoutingController.get().isNavigating || Recorder.isRecording) return
         LocationState.nativeRemoveListener()
         listening = false
     }
@@ -52,7 +52,7 @@ object LocationControl : LocationState.ModeChangeListener {
     override fun onMyPositionModeChanged(newMode: Int) {
         _mode.value = newMode
         if (newMode == LocationState.NOT_FOLLOW_NO_POSITION) {
-            if (helper.isActive && !RoutingController.get().isNavigating) helper.stop()
+            if (helper.isActive && !RoutingController.get().isNavigating && !Recorder.isRecording) helper.stop()
             return
         }
         if (!LocationUtils.checkLocationPermission(appContext)) {
@@ -79,6 +79,7 @@ object LocationControl : LocationState.ModeChangeListener {
         val routing = RoutingController.get()
         when {
             routing.isNavigating -> Unit
+            Recorder.isRecording -> Unit
             !Map.isEngineCreated() || LocationState.getMode() == LocationState.PENDING_POSITION -> Unit
             else -> helper.stop()
         }
@@ -99,6 +100,9 @@ object LocationControl : LocationState.ModeChangeListener {
         if (LocationState.getMode() == LocationState.NOT_FOLLOW_NO_POSITION) LocationState.nativeStartPendingPositionMode()
         onForeground()
     }
+
+    /** Ask the activity to show the location permission prompt. */
+    fun askPermission() { _needPermission.tryEmit(Unit) }
 
     fun hasPermission(context: Context) = LocationUtils.checkLocationPermission(context)
 

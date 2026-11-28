@@ -63,14 +63,21 @@ import androidx.compose.ui.platform.LocalContext
 import app.organicmaps.sdk.Framework
 import app.organicmaps.sdk.bookmarks.data.BookmarkManager
 import family.plenty.maps.data.Prefs
+import family.plenty.maps.data.Links
+import family.plenty.maps.data.DataFiles
 import kotlinx.coroutines.launch
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.luminance
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import app.organicmaps.sdk.bookmarks.data.MapObject
 import family.plenty.maps.engine.Engine
 import family.plenty.maps.engine.Routing
+import family.plenty.maps.engine.Saved
+import family.plenty.maps.engine.Recorder
+import family.plenty.maps.engine.LocationControl
+import family.plenty.maps.ui.Incoming
 import androidx.activity.compose.BackHandler
 import androidx.compose.material.icons.automirrored.rounded.DirectionsWalk
 import androidx.compose.material.icons.rounded.Delete
@@ -110,6 +117,7 @@ fun HomeScreen(onOpen: (String) -> Unit) {
     var stepsOpen by remember { mutableStateOf(false) }
     var optionsOpen by remember { mutableStateOf(false) }
     var parkedOpen by remember { mutableStateOf(false) }
+    var layersOpen by remember { mutableStateOf(false) }
     val context = LocalContext.current
     val prefs = Prefs.get(context)
     val scope = rememberCoroutineScope()
@@ -121,7 +129,20 @@ fun HomeScreen(onOpen: (String) -> Unit) {
     fun goTo(p: Prefs.Place?, label: String) {
         if (p == null) { toast = "Tap a place on the map, then $label"; return }
         tab = Tab.Explore
-        Framework.nativeZoomToPoint(p.lat, p.lon, 16, true)
+        // Open its card too, so you can get directions or share it straight away.
+        if (!MapActions.showPin(p.lat, p.lon, p.name.ifBlank { null })) MapActions.zoomTo(p.lat, p.lon)
+    }
+
+    // Light or dark map (Settings › Map display, or the layers button).
+    val look by prefs.flow(Prefs.MapLook).collectAsState(initial = "auto")
+    val darkUi = MaterialTheme.colorScheme.surface.luminance() < 0.5f
+    LaunchedEffect(engine, look, darkUi) {
+        if (engine != Engine.State.Ready) return@LaunchedEffect
+        val dark = when (look) { "dark" -> true; "light" -> false; else -> darkUi }
+        runCatching {
+            val want = if (dark) app.organicmaps.sdk.MapAppearance.Dark else app.organicmaps.sdk.MapAppearance.Light
+            if (app.organicmaps.sdk.MapAppearance.get() != want) app.organicmaps.sdk.MapAppearance.set(want)
+        }
     }
 
     // Navigation settings that live in our own settings store.
@@ -152,13 +173,52 @@ fun HomeScreen(onOpen: (String) -> Unit) {
         if (target == null) { pendingPick = PickFor.End; pickSearch = PickFor.End }
     }
 
+    val recStart by Recorder.startedAt.collectAsState()
+    var stopRecording by remember { mutableStateOf(false) }
+    fun startRecording() {
+        if (Recorder.isRecording) { stopRecording = true; return }
+        if (Recorder.start(context)) toast = "Recording started. Stop it from the red bar at the top."
+        else { toast = "Allow location to record a track"; LocationControl.askPermission() }
+    }
+
+    // Links, files, shortcuts and widgets, once the map is ready.
+    val incoming by Incoming.pending.collectAsState()
+    LaunchedEffect(incoming, engine) {
+        val req = incoming ?: return@LaunchedEffect
+        if (engine != Engine.State.Ready) return@LaunchedEffect
+        Incoming.consume(req)
+        Recorder.refresh()
+        when (req) {
+            is Incoming.Request.ShowPlace -> {
+                tab = Tab.Explore
+                // Let the engine drop a pin and open its card, so Save and Directions work as usual.
+                if (!MapActions.showPin(req.lat, req.lon, req.name)) {
+                    MapActions.zoomTo(req.lat, req.lon, 17)
+                    place = Routing.mapObjectAt(req.lat, req.lon, req.name ?: "Shared place")
+                }
+            }
+            is Incoming.Request.ImportFile -> { DataFiles.pendingImport = req.uri; onOpen(Routes.screen("import")) }
+            Incoming.Request.StopRecording -> if (Recorder.isRecording) stopRecording = true
+            Incoming.Request.StartRecording -> startRecording()
+            Incoming.Request.Search -> { tab = Tab.Explore; search = SearchStart(null) }
+            Incoming.Request.OfflineMaps -> onOpen(Routes.OFFLINE)
+            Incoming.Request.Directions -> directions(null)
+            is Incoming.Request.DirectionsTo -> {
+                val saved = Prefs.Place.decode(if (req.where == "home") homeText else workText)
+                    ?: Prefs.Place.decode(prefs.flowOnce(if (req.where == "home") Prefs.HomePlace else Prefs.WorkPlace))
+                if (saved == null) toast = "Set your ${req.where.replaceFirstChar { it.uppercase() }} first: tap a place, then Set as ${req.where.replaceFirstChar { it.uppercase() }}"
+                else directions(Routing.mapObjectAt(saved.lat, saved.lon, if (req.where == "home") "Home" else "Work"))
+            }
+        }
+    }
+
     BackHandler(enabled = route.phase == Routing.Phase.Planning && pickSearch == null && search == null) {
         if (place != null) { MapActions.deselect(); place = null } else Routing.cancel(context)
     }
 
     Box(Modifier.fillMaxSize()) {
         when (engine) {
-            Engine.State.Ready -> MapSurface(Modifier.fillMaxSize(), onPlace = { mo ->
+            Engine.State.Ready -> MapSurface(Modifier.fillMaxSize(), compassTop = if (routing) 200.dp else 150.dp, onPlace = { mo ->
                 val pick = pendingPick
                 if (mo != null && pick != null && routing) {
                     pendingPick = null
@@ -167,6 +227,9 @@ fun HomeScreen(onOpen: (String) -> Unit) {
                     place = null
                 } else {
                     place = mo
+                    if (mo != null && !mo.isMyPosition && !routing) {
+                        scope.launch { prefs.addRecent(Prefs.Place(mo.lat, mo.lon, (mo.title ?: "").replace('\n', ' '))) }
+                    }
                 }
             })
             Engine.State.Starting -> Placeholder("Getting the map ready…")
@@ -211,6 +274,7 @@ fun HomeScreen(onOpen: (String) -> Unit) {
             }
             tab == Tab.Explore -> {
                 Column(Modifier.statusBarsPadding().padding(top = 12.dp)) {
+                    recStart?.let { started -> RecordingBar(started, onStop = { stopRecording = true }) }
                     SearchPill("Search here", onClick = { search = SearchStart(null) }, onVoice = { search = SearchStart(null) },
                         modifier = Modifier.padding(horizontal = 12.dp))
                     Spacer(Modifier.height(10.dp))
@@ -219,7 +283,7 @@ fun HomeScreen(onOpen: (String) -> Unit) {
                         MapChip(Icons.Rounded.Work, "Work") { goTo(Prefs.Place.decode(workText), "Set as Work") }
                         if (Prefs.Place.decode(parkedText) != null) {
                             MapChip(Icons.Rounded.LocalParking, "Parked car") {
-                                goTo(Prefs.Place.decode(parkedText), "")
+                                Prefs.Place.decode(parkedText)?.let { MapActions.zoomTo(it.lat, it.lon, 17) }
                                 parkedOpen = true
                             }
                         }
@@ -227,8 +291,7 @@ fun HomeScreen(onOpen: (String) -> Unit) {
                     }
                     Column(Modifier.fillMaxWidth().padding(top = 12.dp, end = 12.dp), horizontalAlignment = Alignment.End,
                         verticalArrangement = Arrangement.spacedBy(10.dp)) {
-                        RoundMapButton(Icons.Rounded.Layers, "Map layers", 44.dp) { onOpen(Routes.screen("layers")) }
-                        RoundMapButton(Icons.Rounded.Navigation, "Point north", 44.dp) { }
+                        RoundMapButton(Icons.Rounded.Layers, "Map layers", 44.dp) { layersOpen = true }
                     }
                 }
                 Column(Modifier.align(Alignment.BottomEnd).navigationBarsPadding().padding(end = 12.dp, bottom = 96.dp),
@@ -242,10 +305,12 @@ fun HomeScreen(onOpen: (String) -> Unit) {
                 val tapped = place
                 if (tapped != null) {
                     val p = tapped
-                    PlaceCard(p, onClose = { MapActions.deselect(); place = null }, onOpen = onOpen,
+                    PlaceSheet(p, onClose = { MapActions.deselect(); place = null },
                         onDirections = { directions(p) },
                         onSetHome = { scope.launch { prefs.set(Prefs.HomePlace, Prefs.Place(p.lat, p.lon, p.title ?: "").encode()) }; toast = "Saved as Home" },
                         onSetWork = { scope.launch { prefs.set(Prefs.WorkPlace, Prefs.Place(p.lat, p.lon, p.title ?: "").encode()) }; toast = "Saved as Work" },
+                        onToast = { toast = it },
+                        onFixOnOsm = { openWeb(context, Links.osmNote(p.lat, p.lon)) },
                         modifier = Modifier.align(Alignment.BottomCenter))
                 } else {
                     if (parkedOpen && parked != null) {
@@ -261,9 +326,16 @@ fun HomeScreen(onOpen: (String) -> Unit) {
                 }
             }
             else -> SavedTab(
-                onHome = { goTo(it, "Set as Home") },
-                onWork = { goTo(it, "Set as Work") },
-                onShowList = { id -> BookmarkManager.INSTANCE.showBookmarkCategoryOnMap(id); tab = Tab.Explore },
+                onAction = { action ->
+                    tab = Tab.Explore
+                    when (action) {
+                        is SavedAction.GoTo -> goTo(action.place, "")
+                        is SavedAction.ShowPlace -> Saved.showPlace(action.id)
+                        is SavedAction.ShowTrack -> Saved.showTrack(action.id)
+                        is SavedAction.ShowList -> Saved.showList(action.id)
+                    }
+                },
+                onToast = { toast = it },
             )
         }
 
@@ -305,6 +377,15 @@ fun HomeScreen(onOpen: (String) -> Unit) {
     }
 
     if (stepsOpen) StepsSheet(onDismiss = { stepsOpen = false })
+    if (layersOpen) LayersSheet(onDismiss = { layersOpen = false }, onLegend = { layersOpen = false; onOpen(Routes.screen("legend")) })
+    if (stopRecording) StopRecordingDialog(
+        onSave = { name ->
+            stopRecording = false
+            toast = if (Recorder.stopAndSave(context, name)) "Track saved. Find it in Saved." else "Nothing was recorded, so there's nothing to save."
+        },
+        onDiscard = { stopRecording = false; Recorder.discard(context); toast = "Recording deleted" },
+        onKeepGoing = { stopRecording = false },
+    )
     if (optionsOpen) RouteOptionsSheet(onDismiss = { optionsOpen = false })
 
     toast?.let { msg ->
@@ -330,7 +411,8 @@ fun HomeScreen(onOpen: (String) -> Unit) {
             }
             val go: (String) -> Unit = { menuOpen = false; onOpen(it) }
             ListRow("Offline maps", "Download maps, check for updates", Icons.Rounded.Download, onClick = { go(Routes.OFFLINE) })
-            ListRow("Record a track", "Save where you walk, ride or drive", Icons.Rounded.FiberManualRecord, onClick = { go(Routes.screen("record")) })
+            ListRow(if (recStart != null) "Stop recording" else "Record a track",
+                if (recStart != null) "Save the track you're recording" else "Save where you walk, ride or drive", Icons.Rounded.FiberManualRecord, onClick = { menuOpen = false; startRecording() })
             ListRow("Add a place to OpenStreetMap", "Missing a shop, track or toilet? Add it", Icons.Rounded.AddLocationAlt, onClick = { go(Routes.screen("addplace")) })
             ListRow("Share my location", "Send where you are right now", Icons.Rounded.Share, onClick = { go(Routes.screen("sharelocation")) })
             ListRow("Settings", "Your data, sync, navigation, map display, help and legal", Icons.Rounded.Settings, divider = false,
@@ -344,32 +426,6 @@ fun HomeScreen(onOpen: (String) -> Unit) {
 private fun Placeholder(text: String) {
     Box(Modifier.fillMaxSize().background(LocalPlentyColors.current.ground), contentAlignment = Alignment.Center) {
         Text(text, style = MaterialTheme.typography.bodyLarge, color = MaterialTheme.colorScheme.onSurfaceVariant, modifier = Modifier.padding(32.dp))
-    }
-}
-
-/** The card that slides up when you tap a place on the map. */
-@Composable
-private fun PlaceCard(p: MapObject, onClose: () -> Unit, onOpen: (String) -> Unit, onDirections: () -> Unit,
-                      onSetHome: () -> Unit, onSetWork: () -> Unit, modifier: Modifier = Modifier) {
-    Surface(modifier.fillMaxWidth(), shape = RoundedCornerShape(topStart = 28.dp, topEnd = 28.dp), shadowElevation = 12.dp) {
-        Column(Modifier.navigationBarsPadding().padding(bottom = 80.dp)) {
-            SheetHandle()
-            Row(Modifier.padding(horizontal = 16.dp), verticalAlignment = Alignment.Top) {
-                Column(Modifier.weight(1f)) {
-                    Text((p.title ?: "").ifBlank { "Dropped pin" }, style = MaterialTheme.typography.headlineMedium, maxLines = 2, overflow = TextOverflow.Ellipsis)
-                    val sub = listOfNotNull(p.subtitle, p.address).filter { it.isNotBlank() }.joinToString(" · ")
-                    if (sub.isNotEmpty()) Text(sub, style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
-                }
-                IconButton(onClick = onClose) { Icon(Icons.Rounded.Close, "Close") }
-            }
-            Row(Modifier.horizontalScroll(rememberScrollState()).padding(16.dp), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                ActionPill(Icons.Rounded.Directions, "Directions", filled = true, onClick = onDirections)
-                ActionPill(Icons.Rounded.BookmarkBorder, "Save") { onOpen(Routes.screen("save")) }
-                ActionPill(Icons.Rounded.Share, "Share") { onOpen(Routes.screen("share")) }
-                ActionPill(Icons.Rounded.Home, "Set as Home", onClick = onSetHome)
-                ActionPill(Icons.Rounded.Work, "Set as Work", onClick = onSetWork)
-            }
-        }
     }
 }
 
@@ -392,4 +448,43 @@ private fun ParkedCard(onWalk: () -> Unit, onForget: () -> Unit, onClose: () -> 
             }
         }
     }
+}
+
+/** The red bar at the top while a track is recording. */
+@Composable
+private fun RecordingBar(startedAt: Long, onStop: () -> Unit) {
+    var now by remember { mutableStateOf(System.currentTimeMillis()) }
+    LaunchedEffect(startedAt) { while (true) { now = System.currentTimeMillis(); kotlinx.coroutines.delay(1000) } }
+    val secs = ((now - startedAt) / 1000).coerceAtLeast(0)
+    val clock = if (secs >= 3600) String.format(java.util.Locale.ROOT, "%d:%02d:%02d", secs / 3600, secs / 60 % 60, secs % 60)
+        else String.format(java.util.Locale.ROOT, "%d:%02d", secs / 60, secs % 60)
+    Surface(onClick = onStop, shape = RoundedCornerShape(20.dp), color = LocalPlentyColors.current.danger,
+        modifier = Modifier.padding(start = 12.dp, end = 12.dp, bottom = 8.dp).fillMaxWidth()) {
+        Row(Modifier.padding(horizontal = 16.dp, vertical = 10.dp), verticalAlignment = Alignment.CenterVertically) {
+            Icon(Icons.Rounded.FiberManualRecord, null, tint = androidx.compose.ui.graphics.Color.White)
+            Spacer(Modifier.width(8.dp))
+            Text("Recording · $clock", color = androidx.compose.ui.graphics.Color.White, style = MaterialTheme.typography.titleSmall,
+                modifier = Modifier.weight(1f))
+            Text("Stop", color = androidx.compose.ui.graphics.Color.White, style = MaterialTheme.typography.labelLarge)
+        }
+    }
+}
+
+@Composable
+private fun StopRecordingDialog(onSave: (String) -> Unit, onDiscard: () -> Unit, onKeepGoing: () -> Unit) {
+    var name by remember { mutableStateOf(Recorder.defaultName()) }
+    androidx.compose.material3.AlertDialog(
+        onDismissRequest = onKeepGoing,
+        title = { Text("Stop recording?") },
+        text = {
+            Column {
+                Text("Give the track a name. It goes into your lists in Saved.", style = MaterialTheme.typography.bodyMedium)
+                Spacer(Modifier.height(8.dp))
+                androidx.compose.material3.OutlinedTextField(name, { name = it }, singleLine = true, label = { Text("Name") })
+                androidx.compose.material3.TextButton(onClick = onDiscard) { Text("Delete this recording") }
+            }
+        },
+        confirmButton = { androidx.compose.material3.TextButton(onClick = { onSave(name) }) { Text("Save") } },
+        dismissButton = { androidx.compose.material3.TextButton(onClick = onKeepGoing) { Text("Keep recording") } },
+    )
 }

@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+  <string name="widget_search">Search Plenty Maps</string>
+  <string name="widget_description">Search, and one tap to Home, Work or recording a track</string>
+  <string name="widget_name">Plenty Maps</string>
+  <string name="shortcut_home">Directions home</string>
+  <string name="shortcut_work">Directions to work</string>
+  <string name="shortcut_record">Record a track</string>
+  <string name="shortcut_search">Search</string>
+</resources>

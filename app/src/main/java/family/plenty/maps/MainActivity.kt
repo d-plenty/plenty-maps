@@ -1,6 +1,9 @@
 package family.plenty.maps
 
+import android.content.Intent
 import android.os.Bundle
+import family.plenty.maps.data.Share
+import family.plenty.maps.ui.Incoming
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
@@ -30,6 +33,7 @@ class MainActivity : ComponentActivity() {
         enableEdgeToEdge()
         super.onCreate(savedInstanceState)
         Engine.start()
+        if (savedInstanceState == null) handle(intent)
         // The map asks for location when you tap "my location" without having allowed it.
         lifecycleScope.launch {
             repeatOnLifecycle(Lifecycle.State.STARTED) {
@@ -47,6 +51,57 @@ class MainActivity : ComponentActivity() {
                 AppRoot()
             }
         }
+    }
+
+    override fun onNewIntent(intent: Intent) {
+        super.onNewIntent(intent)
+        setIntent(intent)
+        handle(intent)
+    }
+
+    /** Links, files, shortcuts, widgets and notifications all arrive here. */
+    private fun handle(intent: Intent?) {
+        intent ?: return
+        val req: Incoming.Request? = when (intent.action) {
+            ACTION_STOP_RECORDING -> Incoming.Request.StopRecording
+            ACTION_RECORD -> Incoming.Request.StartRecording
+            ACTION_OFFLINE_MAPS -> Incoming.Request.OfflineMaps
+            ACTION_SEARCH -> Incoming.Request.Search
+            ACTION_DIRECTIONS -> Incoming.Request.Directions
+            ACTION_DIRECTIONS_HOME -> Incoming.Request.DirectionsTo("home")
+            ACTION_DIRECTIONS_WORK -> Incoming.Request.DirectionsTo("work")
+            Intent.ACTION_VIEW -> {
+                val data = intent.data
+                when {
+                    data == null -> null
+                    data.scheme == "content" || data.scheme == "file" -> Incoming.Request.ImportFile(data)
+                    else -> Share.parsePlace(data.toString())?.let { Incoming.Request.ShowPlace(it.lat, it.lon, it.name) }
+                }
+            }
+            Intent.ACTION_SEND -> {
+                @Suppress("DEPRECATION")
+                val stream = intent.getParcelableExtra<android.net.Uri>(Intent.EXTRA_STREAM)
+                val text = intent.getStringExtra(Intent.EXTRA_TEXT)
+                when {
+                    stream != null -> Incoming.Request.ImportFile(stream)
+                    text != null -> Regex("(geo:\\S+|https?://\\S+)").findAll(text).mapNotNull { Share.parsePlace(it.value) }
+                        .firstOrNull()?.let { Incoming.Request.ShowPlace(it.lat, it.lon, it.name) }
+                    else -> null
+                }
+            }
+            else -> null
+        }
+        if (req != null) Incoming.post(req)
+    }
+
+    companion object {
+        const val ACTION_STOP_RECORDING = "family.plenty.maps.action.STOP_RECORDING"
+        const val ACTION_RECORD = "family.plenty.maps.action.RECORD"
+        const val ACTION_OFFLINE_MAPS = "family.plenty.maps.action.OFFLINE_MAPS"
+        const val ACTION_SEARCH = "family.plenty.maps.action.SEARCH"
+        const val ACTION_DIRECTIONS = "family.plenty.maps.action.DIRECTIONS"
+        const val ACTION_DIRECTIONS_HOME = "family.plenty.maps.action.DIRECTIONS_HOME"
+        const val ACTION_DIRECTIONS_WORK = "family.plenty.maps.action.DIRECTIONS_WORK"
     }
 
     override fun onResume() {

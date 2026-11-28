@@ -116,7 +116,9 @@ fun ChipRow(content: @Composable RowScope.() -> Unit) {
 /** Round floating map button (layers, compass, my location). */
 @Composable
 fun RoundMapButton(icon: ImageVector, label: String, size: Dp = 48.dp, tint: Color = MaterialTheme.colorScheme.onSurface, onClick: () -> Unit) {
-    Surface(onClick = onClick, shape = CircleShape, color = MaterialTheme.colorScheme.surface, shadowElevation = 4.dp, modifier = Modifier.size(size)) {
+    // Settings › Accessibility › Bigger map buttons.
+    val shown = if (family.plenty.maps.data.Live.bigButtons) size * 1.25f else size
+    Surface(onClick = onClick, shape = CircleShape, color = MaterialTheme.colorScheme.surface, shadowElevation = 4.dp, modifier = Modifier.size(shown)) {
         Box(contentAlignment = Alignment.Center) { Icon(icon, contentDescription = label, tint = tint) }
     }
 }
