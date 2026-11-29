@@ -68,9 +68,14 @@ object WorldMap {
 
     private fun finish(code: Int) {
         if (code == Resources.ERR_NO_MORE_FILES) {
-            // The world map files are in: tell the engine to use them.
+            // The world map files are in: tell the engine to use them. Reloading empties the engine's
+            // download queue, so note what was downloading (like the map for where you are, from setup)
+            // and start it again straight after.
+            val carryOn = runCatching { MapDownloads.queued() }.getOrDefault(emptyList())
             try { Framework.nativeReloadWorldMaps() } catch (e: Throwable) { Log.w(TAG, "Reload", e) }
             _state.value = State.Ready
+            if (carryOn.isNotEmpty()) runCatching { MapDownloads.download(Engine.appContext, carryOn) }
+                .onFailure { Log.w(TAG, "Couldn't restart map downloads", it) }
         } else {
             _state.value = State.Failed(message(code))
         }

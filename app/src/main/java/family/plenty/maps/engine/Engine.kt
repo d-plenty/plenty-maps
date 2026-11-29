@@ -15,6 +15,9 @@ object Engine {
 
     private lateinit var app: PlentyApp
 
+    /** The app itself, for things that run outside a screen. */
+    val appContext: android.content.Context get() = app
+
     fun attach(app: PlentyApp) {
         this.app = app
     }

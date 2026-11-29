@@ -20,7 +20,7 @@ PKG = "family.plenty.maps"
 ACT = PKG + "/.MainActivity"
 
 SETTINGS = ["data", "sync", "navigation", "display", "offline", "notifications", "accessibility",
-            "osm", "advanced", "about", "support"]
+            "advanced", "about", "support"]
 SCREENS = ["browsemaps", "voice", "data", "export", "import", "backups", "clearhistory", "deleteall",
            "permissions", "sync", "pair", "foldersync", "legend", "textsize", "maplanguage", "storage",
            "mapserver", "logs", "sharelocation", "addplace", "osm"]
@@ -109,8 +109,9 @@ def signature(root):
         if n.get("package") not in (PKG, None):
             continue
         t = (n.get("text") or n.get("content-desc") or "").strip()
-        if t or n.get("checked") == "true":
-            parts.append(t + ("✓" if n.get("checked") == "true" else ""))
+        on = n.get("checked") == "true" or n.get("selected") == "true"
+        if t or on or n.get("checkable") == "true":
+            parts.append(t + ("✓" if on else "○" if n.get("checkable") == "true" else ""))
     return parts
 
 
@@ -285,7 +286,14 @@ def main():
             time.sleep(3)
             shot(f"{out}/{theme}/93-browse-search.png")
             shell("input keyevent KEYCODE_BACK")
-        say(f"- {len(ROUTES) + 4} screenshots in `{theme}/`")
+        # Continent, then country.
+        start(open="screen/browsemaps")
+        time.sleep(2)
+        if tap_text("Oceania", wait=2):
+            shot(f"{out}/{theme}/94-browse-oceania.png")
+            if tap_text("Australia", wait=2):
+                shot(f"{out}/{theme}/95-browse-australia.png")
+        say(f"- {len(ROUTES) + 6} screenshots in `{theme}/`")
         say()
     start(theme="light", open="home")
     time.sleep(2)
@@ -302,7 +310,7 @@ def main():
     say("## Every button")
     say()
     say("Each screen is opened fresh, then each button on the first screenful is tapped once. "
-        "“No visible change” is worth a look: the button may do nothing.")
+        "“No visible change” is worth a look: the button may do nothing (or it's a switch the check can't read).")
     say()
     dead = []
     for route in ROUTES:

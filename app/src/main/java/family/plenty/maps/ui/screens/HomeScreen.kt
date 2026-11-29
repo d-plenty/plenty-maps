@@ -24,7 +24,7 @@ import androidx.compose.material.icons.rounded.Close
 import androidx.compose.material.icons.rounded.Directions
 import androidx.compose.material.icons.rounded.Download
 import androidx.compose.material.icons.rounded.Explore
-import androidx.compose.material.icons.rounded.ExploreOff
+import androidx.compose.material.icons.outlined.Explore as OutlinedExplore
 import androidx.compose.material.icons.rounded.FiberManualRecord
 import androidx.compose.material.icons.rounded.Home
 import androidx.compose.material.icons.rounded.Hotel
@@ -266,7 +266,7 @@ fun HomeScreen(onOpen: (String) -> Unit) {
                 } else {
                     place = mo
                     if (mo != null && !mo.isMyPosition && !routing) {
-                        scope.launch { prefs.addRecent(Prefs.Place(mo.lat, mo.lon, (mo.title ?: "").replace('\n', ' '))) }
+                        scope.launch { prefs.addRecent(Prefs.Place(mo.lat, mo.lon, PlaceFacts.of(mo).title.replace('\n', ' '))) }
                     }
                 }
             })
@@ -357,13 +357,32 @@ fun HomeScreen(onOpen: (String) -> Unit) {
                     Surface(shape = RoundedCornerShape(24.dp), shadowElevation = 8.dp, color = MaterialTheme.colorScheme.surface,
                         modifier = Modifier.align(Alignment.BottomCenter).navigationBarsPadding().padding(start = 12.dp, end = 12.dp, bottom = 180.dp)) {
                         Column(Modifier.padding(16.dp)) {
-                            Text(if (noMaps) "Download a map to get started" else "One more thing", style = MaterialTheme.typography.titleMedium)
-                            Text(if (noMaps) "Plenty Maps works offline, so it needs the map for your area on this phone."
-                                else "The world map shows every country when you zoom out.",
-                                style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                            // Maps from setup that are waiting for Wi-Fi.
+                            val waiting = remember(mapsVersion) {
+                                runCatching { family.plenty.maps.engine.MapDownloads.paused(context) }.getOrDefault(emptyList())
+                            }
+                            val waitingNames = remember(waiting) {
+                                waiting.mapNotNull { id -> runCatching { app.organicmaps.sdk.downloader.CountryItem.fill(id).name }.getOrNull() }.joinToString(", ")
+                            }
+                            Text(when {
+                                noMaps && waiting.isNotEmpty() -> "Your map is waiting for Wi-Fi"
+                                noMaps -> "Download a map to get started"
+                                else -> "One more thing"
+                            }, style = MaterialTheme.typography.titleMedium)
+                            Text(when {
+                                noMaps && waiting.isNotEmpty() -> "$waitingNames will download by itself next time you're on Wi-Fi. " +
+                                    "Until then the map only shows countries and big cities."
+                                noMaps -> "Plenty Maps works offline, so it needs the map for your area on this phone."
+                                else -> "The world map shows every country when you zoom out."
+                            }, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
                             Spacer(Modifier.height(10.dp))
                             WorldMapCard(compact = true)
-                            if (noMaps) {
+                            if (noMaps && waiting.isNotEmpty()) {
+                                Spacer(Modifier.height(10.dp))
+                                PrimaryButton("Download now on mobile data", {
+                                    family.plenty.maps.engine.MapDownloads.download(context, waiting); mapsVersion++
+                                }, icon = Icons.Rounded.Download)
+                            } else if (noMaps) {
                                 Spacer(Modifier.height(10.dp))
                                 PrimaryButton("Choose maps to download", { onOpen(Routes.OFFLINE); mapsVersion++ }, icon = Icons.Rounded.Download)
                             }
@@ -411,7 +430,7 @@ fun HomeScreen(onOpen: (String) -> Unit) {
         if (!routing && !onCar) {
             NavigationBar(Modifier.align(Alignment.BottomCenter), containerColor = MaterialTheme.colorScheme.surface) {
                 NavigationBarItem(selected = tab == Tab.Explore, onClick = { tab = Tab.Explore },
-                    icon = { Icon(if (tab == Tab.Explore) Icons.Rounded.Explore else Icons.Rounded.ExploreOff, null) }, label = { Text("Explore") })
+                    icon = { Icon(if (tab == Tab.Explore) Icons.Rounded.Explore else Icons.Outlined.OutlinedExplore, null) }, label = { Text("Explore") })
                 NavigationBarItem(selected = tab == Tab.Saved, onClick = { tab = Tab.Saved },
                     icon = { Icon(if (tab == Tab.Saved) Icons.Rounded.Bookmark else Icons.Rounded.BookmarkBorder, null) }, label = { Text("Saved") })
                 NavigationBarItem(selected = false, onClick = { menuOpen = true }, icon = { Icon(Icons.Rounded.Menu, null) }, label = { Text("Menu") })
@@ -458,7 +477,7 @@ fun HomeScreen(onOpen: (String) -> Unit) {
     if (optionsOpen) RouteOptionsSheet(route.mode, onDismiss = { optionsOpen = false })
 
     toast?.let { msg ->
-        LaunchedEffect(msg) { kotlinx.coroutines.delay(2500); toast = null }
+        LaunchedEffect(msg) { kotlinx.coroutines.delay(3500); toast = null }
         Box(Modifier.fillMaxSize().navigationBarsPadding().padding(bottom = 100.dp), contentAlignment = Alignment.BottomCenter) {
             Surface(shape = RoundedCornerShape(16.dp), color = MaterialTheme.colorScheme.inverseSurface) {
                 Text(msg, color = MaterialTheme.colorScheme.inverseOnSurface, style = MaterialTheme.typography.bodyMedium,

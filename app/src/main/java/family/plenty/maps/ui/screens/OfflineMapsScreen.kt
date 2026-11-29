@@ -285,14 +285,21 @@ fun MapsBrowserScreen(onBack: () -> Unit) {
     val maps = rememberOfflineMaps()
     val download = rememberMapDownloader()
     var path by remember { mutableStateOf(listOf<CountryItem>()) }
+    var continent by remember { mutableStateOf<String?>(null) }
     var query by remember { mutableStateOf("") }
     var found by remember { mutableStateOf<List<String>>(emptyList()) }
     val v = maps.version
     val parent = path.lastOrNull()
-    val items = remember(v, parent) { OfflineMaps.children(parent?.id ?: MapManager.nativeGetRoot()) }
+    val items = remember(v, parent, continent) {
+        if (parent != null) OfflineMaps.children(parent.id)
+        else continent?.let { c -> OfflineMaps.children(MapManager.nativeGetRoot()).filter { it.id in OfflineMaps.CONTINENTS[c].orEmpty() } }
+            ?: emptyList()
+    }
+    val continentCounts = remember { OfflineMaps.CONTINENTS.mapValues { it.value.size } }
     val results = remember(v, found) { found.mapNotNull { id -> runCatching { CountryItem.fill(id) }.getOrNull() } }
-    BackHandler(enabled = path.isNotEmpty() || query.isNotEmpty()) {
-        if (query.isNotEmpty()) query = "" else path = path.dropLast(1)
+    fun up() { if (path.isNotEmpty()) path = path.dropLast(1) else continent = null }
+    BackHandler(enabled = path.isNotEmpty() || continent != null || query.isNotEmpty()) {
+        if (query.isNotEmpty()) query = "" else up()
     }
     DisposableEffect(Unit) {
         val l = MapSearchListener { r, _, _ -> found = r.map { it.countryId() }.distinct() }
@@ -304,11 +311,11 @@ fun MapsBrowserScreen(onBack: () -> Unit) {
         kotlinx.coroutines.delay(250)
         SearchEngine.searchMaps(context, query, System.nanoTime())
     }
-    val title = parent?.name ?: "Download maps"
+    val title = parent?.name ?: continent ?: "Download maps"
     Column(Modifier.fillMaxSize().background(LocalPlentyColors.current.ground).statusBarsPadding()) {
-        PlentyTopBar(title, { if (path.isNotEmpty()) path = path.dropLast(1) else onBack() },
+        PlentyTopBar(title, { if (path.isNotEmpty() || continent != null) up() else onBack() },
             parent?.let { "${it.totalChildCount} regions · ${Formatter.formatShortFileSize(context, it.totalSize)}" })
-        if (parent == null) {
+        if (parent == null && continent == null) {
             OutlinedTextField(query, { query = it }, singleLine = true, placeholder = { Text("Search for a country, state or region") },
                 leadingIcon = { Icon(Icons.Rounded.Search, null) },
                 trailingIcon = { if (query.isNotEmpty()) IconButton(onClick = { query = "" }) { Icon(Icons.Rounded.Close, "Clear") } },
@@ -318,7 +325,19 @@ fun MapsBrowserScreen(onBack: () -> Unit) {
             CircularProgressIndicator(Modifier.padding(24.dp)); return@Column
         }
         LazyColumn(Modifier.navigationBarsPadding()) {
-            if (parent == null && query.isBlank()) item { WorldMapCard(Modifier.padding(horizontal = 12.dp, vertical = 8.dp)) }
+            if (parent == null && continent == null && query.isBlank()) {
+                item { WorldMapCard(Modifier.padding(horizontal = 12.dp, vertical = 8.dp)) }
+                item { GroupHeader("Continents") }
+                item {
+                    Group {
+                        val names = OfflineMaps.CONTINENTS.keys.toList()
+                        names.forEachIndexed { i, c ->
+                            ListRow(c, "${continentCounts[c]} countries and territories", Icons.Rounded.Public,
+                                divider = i < names.lastIndex, onClick = { continent = c })
+                        }
+                    }
+                }
+            }
             if (parent != null && parent.totalChildCount > 1 && parent.status != CountryItem.STATUS_DONE) item {
                 Column(Modifier.padding(horizontal = 12.dp, vertical = 8.dp)) {
                     PrimaryButton("Download all of ${parent.name} · ${Formatter.formatShortFileSize(context, parent.totalSize - parent.size)}",

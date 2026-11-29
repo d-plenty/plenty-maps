@@ -32,7 +32,7 @@ class OfflineMaps {
     fun downloaded(): List<CountryItem> {
         val out = ArrayList<CountryItem>()
         MapManager.nativeListItems(null, 0.0, 0.0, false, true, out)
-        return out.filter { it.id != MapManager.nativeGetRoot() }
+        return out.filter { it.id != MapManager.nativeGetRoot() && it.id !in WORLD }
     }
 
     /** The map that covers where you are, if it isn't downloaded yet. */
@@ -58,14 +58,30 @@ class OfflineMaps {
             val out = ArrayList<CountryItem>()
             val loc = runCatching { Engine.organicMaps.locationHelper.savedLocation }.getOrNull()
             MapManager.nativeListItems(parentId, loc?.latitude ?: 0.0, loc?.longitude ?: 0.0, false, false, out)
-            return out.filter { it.id != parentId }.sortedBy { (it.name ?: it.id).lowercase() }
+            return out.filter { it.id != parentId && it.id !in WORLD }.sortedBy { (it.name ?: it.id).lowercase() }
         }
+
+        /** CoMaps lists countries straight under the world, so Plenty Maps groups them by continent itself. */
+        val CONTINENTS: Map<String, List<String>> = linkedMapOf(
+        "Africa" to listOf("Algeria", "Angola", "Benin", "Botswana", "Burkina Faso", "Burundi", "Cameroon", "Cape Verde", "Central African Republic", "Chad", "Comoros", "Congo-Brazzaville", "Congo-Kinshasa", "Cote dIvoire", "Djibouti", "Egypt", "Equatorial Guinea", "Eritrea", "Ethiopia", "Gabon", "Ghana", "Guinea", "Guinea-Bissau", "Kenya", "Kingdom of Lesotho", "Liberia", "Libya", "Madagascar", "Malawi", "Mali", "Mauritania", "Mauritius", "Morocco", "Mozambique", "Namibia", "Niger", "Nigeria", "Rwanda", "Sahrawi Arab Democratic Republic", "Saint Helena Ascension and Tristan da Cunha", "Sao Tome and Principe", "Senegal", "Seychelles", "Sierra Leone", "Somalia", "South Africa", "South Sudan", "Sudan", "Swaziland", "Tanzania", "The Gambia", "Togo", "Tunisia", "Uganda", "Zambia", "Zimbabwe"),
+        "Asia" to listOf("Abkhazia", "Afghanistan", "Armenia", "Azerbaijan Region", "Bahrain", "Bangladesh", "Bhutan", "Brunei", "Cambodia", "East Timor", "Georgia Region", "India", "Indonesia", "Iran", "Iraq", "Israel Region", "Japan", "Jordan", "Kazakhstan", "Kuwait", "Kyrgyzstan", "Laos", "Lebanon", "Malaysia", "Maldives", "Mongolia", "Myanmar", "Nepal", "North Korea", "Oman", "Pakistan", "Palestine Region", "People's Republic of China", "Philippines", "Qatar", "Saudi Arabia", "Singapore", "South Korea", "South Ossetia", "Sri Lanka", "Syria", "Taiwan", "Tajikistan", "Thailand", "Turkmenistan", "United Arab Emirates", "Uzbekistan", "Vietnam", "Yemen"),
+        "Europe" to listOf("Albania", "Andorra", "Austria", "Belarus", "Belgium", "Bosnia and Herzegovina", "Bulgaria", "Croatia", "Cyprus", "Czech Republic", "Denmark", "Estonia", "Faroe Islands", "Finland", "France", "Germany", "Gibraltar", "Greece", "Guernsey", "Hungary", "Iceland", "Ireland", "Isle of Man", "Italy", "Jersey", "Latvia", "Liechtenstein", "Lithuania", "Luxembourg", "Macedonia", "Malta", "Moldova", "Monaco", "Montenegro", "Netherlands", "Norway", "Poland", "Portugal", "Republic of Kosovo", "Romania", "Russian Federation", "San Marino", "Serbia", "Slovakia", "Slovenia", "Spain", "Sweden", "Switzerland", "Turkey", "Ukraine", "United Kingdom"),
+        "North and Central America" to listOf("Anguilla", "Antigua and Barbuda", "Barbados", "Belize", "Bermuda", "British Virgin Islands", "Canada", "Caribisch Nederland", "Cayman Islands", "Costa Rica", "Cuba", "Dominica", "Dominican Republic", "El Salvador", "Greenland", "Grenada", "Guadeloupe", "Guatemala", "Haiti", "Honduras", "Jamaica", "Martinique", "Mexico", "Montserrat", "Nicaragua", "Panama", "Saint Barthelemy", "Saint Kitts and Nevis", "Saint Lucia", "Saint Martin", "Saint Vincent and the Grenadines", "The Bahamas", "Trinidad and Tobago", "Turks and Caicos Islands", "United States Virgin Islands", "United States of America"),
+        "South America" to listOf("Argentina", "Bolivia", "Brazil", "Chile", "Colombia", "Ecuador", "Falkland Islands", "Guyana", "Paraguay", "Peru", "South Georgia and the South Sandwich Islands", "Suriname", "Uruguay", "Venezuela"),
+        "Oceania" to listOf("Australia", "Cook Islands", "Federated States of Micronesia", "Fiji", "Kiribati", "Marshall Islands", "Nauru", "New Zealand", "Niue", "Palau", "Papua New Guinea", "Pitcairn Islands", "Samoa", "Solomon Islands", "Tonga", "Tuvalu", "Vanuatu"),
+        "Antarctica" to listOf("Antarctica"),
+        )
+
+        fun continentOf(id: String): String? = CONTINENTS.entries.firstOrNull { id in it.value }?.key
+
+        /** The world map's two files. They have their own card, so they're left out of the map lists. */
+        val WORLD = setOf("World", "WorldCoasts")
 
         /** Every downloaded map, for the storage page and Delete everything. */
         fun downloadedNow(): List<CountryItem> {
             val out = ArrayList<CountryItem>()
             MapManager.nativeListItems(null, 0.0, 0.0, false, true, out)
-            return out.filter { it.id != MapManager.nativeGetRoot() }
+            return out.filter { it.id != MapManager.nativeGetRoot() && it.id !in WORLD }
         }
 
         fun updateAllNow() = MapManager.startUpdate(MapManager.nativeGetRoot())

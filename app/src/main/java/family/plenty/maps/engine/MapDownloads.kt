@@ -73,10 +73,22 @@ object MapDownloads {
 
     /** Ids of maps that are downloading or waiting their turn. */
     fun queued(): List<String> {
-        val out = ArrayList<CountryItem>()
-        MapManager.nativeListItems(null, 0.0, 0.0, false, true, out)
-        return out.filter { it.status == CountryItem.STATUS_PROGRESS || it.status == CountryItem.STATUS_ENQUEUED || it.status == CountryItem.STATUS_APPLYING }
-            .map { it.id }
+        // The engine lists whole countries at the top. Walk down to the single maps that are actually
+        // queued, so resuming Queensland doesn't turn into all of Australia.
+        val root = MapManager.nativeGetRoot()
+        val out = ArrayList<String>()
+        fun busy(c: CountryItem) = c.status == CountryItem.STATUS_PROGRESS || c.status == CountryItem.STATUS_ENQUEUED ||
+            c.status == CountryItem.STATUS_APPLYING
+        fun walk(parent: String?, depth: Int) {
+            val items = ArrayList<CountryItem>()
+            MapManager.nativeListItems(parent, 0.0, 0.0, false, true, items)
+            for (c in items) {
+                if (c.id == root || c.id == parent || !busy(c)) continue
+                if (c.childCount > 0 && depth < 4) walk(c.id, depth + 1) else out += c.id
+            }
+        }
+        runCatching { walk(null, 0) }
+        return out.distinct()
     }
 
     /** Stop everything for now, remembering what was downloading so it can carry on later. */

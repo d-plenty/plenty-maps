@@ -120,9 +120,9 @@ fun SavedTab(onAction: (SavedAction) -> Unit, onToast: (String) -> Unit) {
             Row(Modifier.padding(horizontal = 16.dp, vertical = 8.dp), horizontalArrangement = Arrangement.spacedBy(10.dp)) {
                 val h = Prefs.Place.decode(home)
                 val w = Prefs.Place.decode(work)
-                QuickButton(Icons.Rounded.Home, "Home", h?.name?.ifBlank { null } ?: if (h == null) "Tap a place, Save, Make this Home" else "Set",
+                QuickButton(Icons.Rounded.Home, "Home", h?.name?.ifBlank { null } ?: if (h == null) "Tap a place, then Save" else "Set",
                     Modifier.weight(1f)) { if (h != null) onAction(SavedAction.GoTo(h)) else onToast("Tap a place on the map, tap Save, then Make this Home") }
-                QuickButton(Icons.Rounded.Work, "Work", w?.name?.ifBlank { null } ?: if (w == null) "Tap a place, Save, Make this Work" else "Set",
+                QuickButton(Icons.Rounded.Work, "Work", w?.name?.ifBlank { null } ?: if (w == null) "Tap a place, then Save" else "Set",
                     Modifier.weight(1f)) { if (w != null) onAction(SavedAction.GoTo(w)) else onToast("Tap a place on the map, tap Save, then Make this Work") }
             }
             Prefs.Place.decode(parked)?.let { car ->
