@@ -56,9 +56,12 @@ def start(**extras):
     for k, v in extras.items():
         args += ["--es", "plenty_" + k, v]
     adb(*args)
+    time.sleep(0.5)
+    clear_dialogs(extras.get("open", "start"))
 
 
 def shot(path):
+    clear_dialogs(os.path.basename(path))
     os.makedirs(os.path.dirname(path), exist_ok=True)
     with open(path, "wb") as f:
         f.write(subprocess.run(["adb", "exec-out", "screencap", "-p"], capture_output=True, timeout=60).stdout)
@@ -147,6 +150,27 @@ def tap_text(text, wait=1.5):
     return True
 
 
+ANRS = []
+
+
+def clear_dialogs(where=""):
+    """Close "… isn't responding" boxes from the emulator (it's slow), noting any that are Plenty Maps'."""
+    for _ in range(3):
+        r = dump()
+        n = find(r, "isn't responding")
+        if n is None:
+            return
+        title = (n.get("text") or "").strip()
+        if "Plenty" in title:
+            ANRS.append(f"{where}: {title}")
+        w = find(r, "Wait") or find(r, "Close app")
+        if w is None:
+            shell("input keyevent KEYCODE_BACK")
+        else:
+            tap(w)
+        time.sleep(2)
+
+
 def crashes():
     return adb("logcat", "-b", "crash", "-d")
 
@@ -165,6 +189,14 @@ def main():
         report.append(line)
 
     adb("wait-for-device")
+    for _ in range(60):
+        if shell("getprop sys.boot_completed").strip() == "1":
+            break
+        time.sleep(5)
+    # The emulator is slow to settle after booting: hide system "not responding" boxes and give it a minute.
+    shell("settings put global hide_error_dialogs 1")
+    time.sleep(60)
+    clear_dialogs("boot")
     adb("install", "-r", "-g", apk, timeout=300)
     for p in ["ACCESS_FINE_LOCATION", "ACCESS_COARSE_LOCATION", "POST_NOTIFICATIONS", "CAMERA"]:
         shell(f"pm grant {PKG} android.permission.{p}")
@@ -338,6 +370,13 @@ def main():
             time.sleep(0.5)
         say()
 
+    say("## Plenty Maps not responding")
+    say()
+    for a in ANRS:
+        say(f"- {a}")
+    if not ANRS:
+        say("None.")
+    say()
     say("## Buttons with no visible change")
     say()
     for d in dead:

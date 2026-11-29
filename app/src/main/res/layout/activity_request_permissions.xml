@@ -8,12 +8,12 @@
     android:padding="32dp">
 
   <ImageView
+      android:id="@+id/img_location"
       android:layout_width="96dp"
       android:layout_height="96dp"
       android:layout_marginBottom="32dp"
       android:contentDescription="@null"
-      android:src="@drawable/ic_location_crosshair"
-      android:tint="@color/plenty_green" />
+      android:src="@drawable/ic_location_crosshair" />
 
   <TextView
       android:layout_width="wrap_content"

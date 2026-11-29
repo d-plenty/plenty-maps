@@ -270,9 +270,12 @@ fun SettingsPage(page: String, onBack: () -> Unit, onOpen: (String) -> Unit) {
                 Group(Modifier.padding(top = 12.dp)) {
                     ListRow("Android notification settings", "Sounds, which ones show, and more", divider = false, onClick = {
                         runCatching {
-                            context.startActivity(android.content.Intent(android.provider.Settings.ACTION_APP_NOTIFICATION_SETTINGS)
-                                .putExtra(android.provider.Settings.EXTRA_APP_PACKAGE, context.packageName)
-                                .addFlags(android.content.Intent.FLAG_ACTIVITY_NEW_TASK))
+                            val i = if (android.os.Build.VERSION.SDK_INT >= 26)
+                                android.content.Intent(android.provider.Settings.ACTION_APP_NOTIFICATION_SETTINGS)
+                                    .putExtra(android.provider.Settings.EXTRA_APP_PACKAGE, context.packageName)
+                            else android.content.Intent(android.provider.Settings.ACTION_APPLICATION_DETAILS_SETTINGS,
+                                android.net.Uri.fromParts("package", context.packageName, null))
+                            context.startActivity(i.addFlags(android.content.Intent.FLAG_ACTIVITY_NEW_TASK))
                         }
                     })
                 }

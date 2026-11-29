@@ -29,6 +29,7 @@ public class RequestPermissionsActivity extends ComponentActivity
     super.onCreate(savedInstanceState);
     setContentView(R.layout.activity_request_permissions);
 
+    ((android.widget.ImageView) findViewById(R.id.img_location)).setColorFilter(getColor(R.color.plenty_green));
     findViewById(R.id.btn_grant_permissions).setOnClickListener(unused -> openAppPermissionSettings());
     mPermissionsRequest = registerForActivityResult(new ActivityResultContracts.RequestMultiplePermissions(),
                                                     (grantedPermissions) -> closeIfPermissionsGranted());
