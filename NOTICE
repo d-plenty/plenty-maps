@@ -10,4 +10,10 @@ submodule in engine/. CoMaps is licensed under the Apache License, Version 2.0 (
 docs/plenty/CoMaps-Apache-2.0.txt and engine/LICENSE), and is itself based on Organic Maps and
 MAPS.ME. Their copyright and licence notices are kept in engine/NOTICE.
 
+The Android Auto code in app/src/main/java/family/plenty/maps/car/ (except CarDisplay.kt and the
+compat folder's own files) and its texts and icons (app/src/main/res/values/car.xml and the icons it
+uses) are taken from CoMaps' Android app, under the Apache License, Version 2.0, with small changes
+to fit Plenty Maps. The OpenStreetMap logo is a trademark of the OpenStreetMap Foundation, used to
+point to OpenStreetMap; the CoMaps logo is the CoMaps project's, used to credit it.
+
 Map data (C) OpenStreetMap contributors, available under the Open Database License (ODbL).

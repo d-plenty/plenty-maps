@@ -5,8 +5,10 @@ import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.ui.Modifier
+import androidx.lifecycle.Lifecycle
 import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.statusBars
+import androidx.compose.foundation.layout.navigationBars
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.viewinterop.AndroidView
@@ -26,20 +28,25 @@ fun MapSurface(
     onPlace: (MapObject?) -> Unit = {},
     /** How far down from the top of the screen the engine's compass sits (it shows when the map is turned; tap it for north). */
     compassTop: androidx.compose.ui.unit.Dp = 0.dp,
+    /** How far up from the bottom the scale bar and copyright sit, so they aren't hidden behind the bottom bar. */
+    bottomWidgets: androidx.compose.ui.unit.Dp = 0.dp,
 ) {
     val density = androidx.compose.ui.platform.LocalDensity.current
     val statusTop = WindowInsets.statusBars.getTop(density)
     val compassPx = with(density) { compassTop.roundToPx() } + statusTop
+    val bottomPx = with(density) { bottomWidgets.roundToPx() } + WindowInsets.navigationBars.getBottom(density)
     val context = LocalContext.current
     val currentOnPlace = rememberUpdatedState(onPlace)
-    val lifecycle = LocalLifecycleOwner.current.lifecycle
-    val view = remember { MapView(context) }
+    val owner = LocalLifecycleOwner.current
+    val lifecycle = owner.lifecycle
+    val view = remember { family.plenty.maps.car.CarDisplay.deviceMapCreated(); MapView(context) }
     compassRef = compassPx
     val controller = remember {
         MapController(view, Engine.organicMaps.locationHelper, object : MapRenderingListener {
             // The map is drawn: now location and routing can be switched on.
             override fun onRenderingCreated() {
                 runCatching { controllerRef?.updateCompassOffset(0, compassRef) }
+                runCatching { controllerRef?.updateBottomWidgetsOffset(0, bottomRef) }
                 LocationControl.listen()
                 LocationControl.onForeground()
                 Routing.attach()
@@ -67,15 +74,25 @@ fun MapSurface(
             Framework.nativeRemovePlacePageActivationListener(listener)
             LocationControl.stopListening()
             lifecycle.removeObserver(controller)
+            // Leaving the screen (or handing the map to the car): wind the map down properly.
+            runCatching {
+                if (lifecycle.currentState.isAtLeast(Lifecycle.State.RESUMED)) controller.onPause(owner)
+                if (lifecycle.currentState.isAtLeast(Lifecycle.State.STARTED)) controller.onStop(owner)
+                controller.onDestroy(owner)
+            }
+            family.plenty.maps.car.CarDisplay.deviceMapGone()
         }
     }
     controllerRef = controller
     androidx.compose.runtime.LaunchedEffect(compassPx) { runCatching { controller.updateCompassOffset(0, compassPx) } }
+    bottomRef = bottomPx
+    androidx.compose.runtime.LaunchedEffect(bottomPx) { runCatching { controller.updateBottomWidgetsOffset(0, bottomPx) } }
     AndroidView(factory = { view }, modifier = modifier)
 }
 
 private var controllerRef: MapController? = null
 private var compassRef = 0
+private var bottomRef = 0
 
 /** Small, named wrappers so screens never call the engine directly. */
 object MapActions {

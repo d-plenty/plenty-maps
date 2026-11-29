@@ -12,18 +12,22 @@ Your location, searches, saved places, lists, tracks, Home and Work, and setting
 - **App update checks:** off unless you turn on Settings › Notifications › App updates. Then, about once a week, the app asks GitHub whether a newer Plenty Maps exists. GitHub sees your IP address.
 - **OpenStreetMap:** adding or fixing a place opens openstreetmap.org in your browser. Plenty Maps never sees your OpenStreetMap password.
 - **WebDAV folder sync:** only if you set it up, your sync file goes to the server address you enter, with the user name and password you enter (kept only on this phone).
+- **Voice search:** the microphone button hands over to your phone's own speech recognition app, which may send your voice to its maker (for example Google) to turn it into text. Plenty Maps only gets the words back. If no speech app is installed, the button isn't shown.
 - **Links you open,** such as a website on a place card, open in your browser.
 
 ## Sharing, syncing and backups
 
 Nothing is shared unless you do it, and you choose exactly what's included. Phone-to-phone sync happens directly between the two devices on your Wi-Fi or hotspot, never through a server. Pairing uses a secret inside the QR code; every sync after that proves both devices know it and is encrypted with it. Paired devices find each other with mDNS (the same way printers are found), only while the app is open. Backups and folder sync go only to the folder or server you choose.
 
+**Android Auto (beta):** the map and directions are drawn by Plenty Maps on your phone and shown on the car's screen through the Android Auto app. Plenty Maps sends nothing about your trips anywhere.
+
 Logs are made only when you tap Settings › Advanced › Logs, and you choose where to send them.
 
 ## Permissions
 
 - **Location:** to show where you are and to navigate. Optional.
-- **Notifications:** for navigation, downloads, new maps and sync. Optional.
+- **Notifications:** for navigation, map download progress, new maps and sync. Optional.
+- **Android Auto:** to show the map and turn-by-turn on a car screen, only when you connect to Android Auto.
 - **Camera:** only to scan a QR code, only while the scanner is open. Optional.
 - **Vibration:** a short buzz before turns, if you leave it on.
 - **Files:** only the files and folders you pick.

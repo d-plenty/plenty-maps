@@ -46,9 +46,21 @@ fun AppRoot() {
             false -> SetupScreen(onDone = { scope.launch { prefs.set(Prefs.SetupDone, true) } })
             true -> {
                 val nav = rememberNavController()
+                // Screenshot builds only: open a screen straight away.
+                val incoming by family.plenty.maps.ui.Incoming.pending.collectAsState()
+                LaunchedEffect(incoming) {
+                    val req = incoming as? family.plenty.maps.ui.Incoming.Request.Open ?: return@LaunchedEffect
+                    runCatching { nav.popBackStack(Routes.HOME, inclusive = false) }
+                    if (req.route.startsWith("home")) return@LaunchedEffect // the map screen handles these
+                    family.plenty.maps.ui.Incoming.consume(req)
+                    runCatching { nav.navigate(req.route) }
+                }
                 NavHost(nav, startDestination = Routes.HOME) {
                     composable(Routes.HOME) { HomeScreen(onOpen = { nav.navigate(it) }) }
-                    composable(Routes.OFFLINE) { OfflineMapsScreen(onBack = { nav.popBackStack() }, onSettings = { nav.navigate(Routes.settings("offline")) }) }
+                    composable(Routes.OFFLINE) {
+                        OfflineMapsScreen(onBack = { nav.popBackStack() }, onSettings = { nav.navigate(Routes.settings("offline")) },
+                            onBrowse = { nav.navigate(Routes.screen("browsemaps")) }, onStorage = { nav.navigate(Routes.screen("storage")) })
+                    }
                     composable(Routes.SETTINGS) { SettingsScreen(onBack = { nav.popBackStack() }, onOpen = { nav.navigate(it) }) }
                     composable(Routes.SETTINGS_PAGE) { e ->
                         SettingsPage(e.arguments?.getString("page") ?: "", onBack = { nav.popBackStack() }, onOpen = { nav.navigate(it) })
@@ -57,6 +69,8 @@ fun AppRoot() {
                         val back: () -> Unit = { nav.popBackStack() }
                         val home: () -> Unit = { nav.popBackStack(Routes.HOME, inclusive = false) }
                         when (e.arguments?.getString("name") ?: "") {
+                            "browsemaps" -> MapsBrowserScreen(back)
+                            "voice" -> VoiceScreen(back)
                             "data" -> StoredScreen(back)
                             "export" -> ExportScreen(back)
                             "import" -> ImportScreen(back, onScan = { nav.navigate(Routes.screen("scan")) })
@@ -76,7 +90,7 @@ fun AppRoot() {
                             "logs" -> LogsScreen(back)
                             "sharelocation" -> ShareLocationScreen(back)
                             "addplace" -> AddPlaceScreen(back)
-                            "osmlogin", "osmedits" -> OsmLoginScreen(back)
+                            "osmlogin", "osmedits", "osm" -> OsmScreen(back, onAddPlace = { nav.navigate(Routes.screen("addplace")) })
                             else -> { LaunchedEffect(Unit) { back() } }
                         }
                     }

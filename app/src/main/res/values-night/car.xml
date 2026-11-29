@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Android Auto (beta): text and colours from CoMaps (Apache 2.0). -->
+<resources xmlns:tools="http://schemas.android.com/tools" tools:ignore="UnusedResources">
+  <color name="amenity">#51585E</color>
+  <color name="base_accent">#FF7CBC7B</color>
+  <color name="cm_services">#574469</color>
+  <color name="food">#8C491C</color>
+  <color name="foreground_color">#000</color>
+  <color name="hotel">#614A43</color>
+  <color name="parking">#20607C</color>
+  <color name="shop">#6B425C</color>
+</resources>

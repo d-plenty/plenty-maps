@@ -44,7 +44,9 @@ object Routing : RoutingController.Container, LocationListener {
         Drive(Router.Vehicle, "Drive"),
         Walk(Router.Pedestrian, "Walk"),
         Cycle(Router.Bicycle, "Cycle"),
-        Transit(Router.Transit, "Transit");
+        Transit(Router.Transit, "Transit"),
+        /** Straight-line distance between points you pick: no roads, no turn-by-turn. */
+        Measure(Router.Ruler, "Measure");
 
         companion object {
             fun of(router: Router?) = entries.firstOrNull { it.router == router } ?: Drive
@@ -92,18 +94,18 @@ object Routing : RoutingController.Container, LocationListener {
 
     private val main = Handler(Looper.getMainLooper())
     private val rc get() = RoutingController.get()
-    private var attached = false
     private var lastError: Pair<Int, Array<String>>? = null
     private var tones: ToneGenerator? = null
 
     /** Settings that change how navigation behaves, kept up to date by the screens. */
     @Volatile var vibrateOnTurns = true
 
-    /** Hook the engine's routing up to us. Call once the map is on screen. */
+    /**
+     * Hook the engine's routing up to us. Call once the map is on screen.
+     * Called again when the phone map comes back after Android Auto, which takes routing over while it's in use.
+     */
     fun attach() {
-        if (attached) return
         rc.attach(this)
-        attached = true
         refresh()
         if (rc.isNavigating) listenToLocation(true)
     }
@@ -184,6 +186,21 @@ object Routing : RoutingController.Container, LocationListener {
         refresh()
     }
 
+    /** Android Auto started navigating on the car screen: speak the turns and keep it going in the background. */
+    fun carNavigationStarted(context: Context) {
+        TtsPlayer.INSTANCE.refreshLanguages()
+        listenToLocation(true)
+        NavigationService.start(context)
+        refresh()
+    }
+
+    /** Android Auto stopped navigating. */
+    fun carNavigationStopped(context: Context) {
+        listenToLocation(false)
+        NavigationService.stop(context)
+        refresh()
+    }
+
     /** End planning or navigation and clear the route off the map. */
     fun cancel(context: Context) {
         listenToLocation(false)
@@ -203,8 +220,7 @@ object Routing : RoutingController.Container, LocationListener {
 
     /** Download the maps the route needs, then try again once they're in. */
     fun downloadMissingMaps() {
-        val ids = _state.value.missingMaps
-        ids.forEach { MapManager.startDownload(it) }
+        MapDownloads.download(Engine.context, _state.value.missingMaps)
     }
 
     fun missingMapNames(): List<String> = _state.value.missingMaps.map { id ->
@@ -226,7 +242,52 @@ object Routing : RoutingController.Container, LocationListener {
         Motorways(RoadType.Motorway, "Motorways"),
         Ferries(RoadType.Ferry, "Ferries"),
         Unpaved(RoadType.Dirty, "Unpaved roads"),
+        Paved(RoadType.Paved, "Paved roads"),
+        Steps(RoadType.Steps, "Steps"),
     }
+
+    /** What makes sense to avoid for each way of travelling. */
+    fun avoidOptions(mode: Mode): List<Avoid> = when (mode) {
+        Mode.Drive -> listOf(Avoid.Tolls, Avoid.Motorways, Avoid.Ferries, Avoid.Unpaved, Avoid.Paved)
+        Mode.Walk -> listOf(Avoid.Steps, Avoid.Ferries, Avoid.Unpaved)
+        Mode.Cycle -> listOf(Avoid.Steps, Avoid.Ferries, Avoid.Unpaved, Avoid.Paved)
+        else -> emptyList()
+    }
+
+    // ---- Route overview, night mode and voice language ----
+
+    /** Zoom out to show the whole route (during navigation the map stops following until Re-centre). */
+    fun overview() {
+        val pts = try { rc.routeGeometry.mJunctions } catch (e: Exception) { null }
+        val lats = pts?.map { it.mLat }.orEmpty() + listOfNotNull(_state.value.start?.lat, _state.value.end?.lat)
+        val lons = pts?.map { it.mLon }.orEmpty() + listOfNotNull(_state.value.start?.lon, _state.value.end?.lon)
+        if (lats.isEmpty()) return
+        val span = maxOf(lats.max() - lats.min(), (lons.max() - lons.min()) * 0.6).coerceAtLeast(0.002)
+        val zoom = (Math.log(360.0 / span) / Math.log(2.0)).toInt().coerceIn(3, 17)
+        Framework.nativeZoomToPoint((lats.max() + lats.min()) / 2, (lons.max() + lons.min()) / 2, zoom, true)
+    }
+
+    /** True when it's dark where you are, for a dark map at night while navigating. */
+    fun isNight(lat: Double, lon: Double): Boolean =
+        try { !Framework.nativeIsDayTime(System.currentTimeMillis() / 1000, lat, lon) } catch (e: Throwable) { false }
+
+    data class Voice(val code: String, val name: String, val installed: Boolean)
+
+    /** The languages turn-by-turn can speak with this phone's text-to-speech, and which is in use. */
+    fun voices(): Pair<List<Voice>, String?> = try {
+        val list = TtsPlayer.INSTANCE.refreshLanguages()
+        val sel = TtsPlayer.getSelectedLanguage(list)?.internalCode
+        list.map { Voice(it.internalCode, it.name, it.downloaded) } to sel
+    } catch (e: Throwable) { emptyList<Voice>() to null }
+
+    fun setVoiceLanguage(code: String): Boolean = try {
+        val lang = TtsPlayer.INSTANCE.refreshLanguages().firstOrNull { it.internalCode == code }
+        val ok = TtsPlayer.INSTANCE.setLanguage(lang)
+        if (ok) TtsPlayer.setEnabled(true)
+        bump(); ok
+    } catch (e: Throwable) { false }
+
+    fun testVoice() = try { TtsPlayer.INSTANCE.playTurnNotifications(arrayOf("In 200 metres, turn left.")) } catch (e: Throwable) { Unit }
 
     fun avoids(avoid: Avoid, mode: Mode = Mode.Drive): Boolean =
         RoutingOptions.hasOption(avoid.road, mode.router)

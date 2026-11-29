@@ -128,6 +128,35 @@ object Saved {
         bm.setTrackParams(id, name.trim(), t.color, bm.getTrackDescription(id) ?: ""); bump()
     }
     fun showTrack(id: Long) = Framework.nativeShowTrackRect(id)
+
+    // ---- Notes, colours and elevation ----
+
+    /** The colours a saved place can be, as ARGB, with the engine's index for each. */
+    fun colours(): List<Pair<Int, Int>> = try {
+        app.organicmaps.sdk.bookmarks.data.PredefinedColors.getAllPredefinedColors().map { it to app.organicmaps.sdk.bookmarks.data.PredefinedColors.getColor(it) }
+    } catch (e: Throwable) { emptyList() }
+
+    fun colourOf(placeId: Long): Int = try { bm.getBookmarkColor(placeId) } catch (e: Exception) { 0 }
+    fun noteOf(placeId: Long): String = try { bm.getBookmarkDescription(placeId) } catch (e: Exception) { "" }
+
+    /** Change a saved place's name, note and colour in one go. */
+    fun editPlace(id: Long, name: String, note: String, colour: Int) {
+        bm.setBookmarkParams(id, name.trim().ifBlank { "Saved place" }, colour, note.trim()); bump()
+    }
+
+    /** Give every place in a list the same colour. */
+    fun recolourList(listId: Long, colour: Int) {
+        places(listId).forEach { p -> bm.setBookmarkParams(p.id, p.name, colour, noteOf(p.id)) }
+        bump()
+    }
+
+    data class Elevation(val points: List<Pair<Double, Int>>, val min: Int, val max: Int)
+
+    /** Distance (m) and height (m) along a track, if it has heights. */
+    fun elevation(trackId: Long): Elevation? = try {
+        val pts = BookmarkManager.nativeGetTrackElevationInfo(trackId)?.points?.map { it.distance to it.altitude } ?: emptyList()
+        if (pts.size < 2) null else Elevation(pts, pts.minOf { it.second }, pts.maxOf { it.second })
+    } catch (e: Throwable) { null }
     fun movePlace(p: SavedPlace, toList: Long) { if (p.listId != toList) bm.changeBookmarkCategory(p.listId, toList, p.id); bump() }
     fun moveTrack(t: SavedTrack, toList: Long) { if (t.listId != toList) bm.changeTrackCategory(t.listId, toList, t.id); bump() }
 

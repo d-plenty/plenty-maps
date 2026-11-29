@@ -1,6 +1,6 @@
 name: Plenty Maps check
 
-# Quick check on every push: compiles the app and runs lint without building the map engine's native code.
+# Quick check on every push: compiles the app (Kotlin and the Android Auto Java code) and runs lint without building the map engine's native code.
 # The result is saved to the ci-results branch so it can be read without opening the Actions page.
 on:
   workflow_dispatch:
@@ -60,7 +60,7 @@ jobs:
         run: |
           set -o pipefail
           # The engine's own lint is skipped: it needs files only a full engine build makes.
-          ./gradlew --continue :app:compileReleaseKotlin :app:lintRelease :app:testReleaseUnitTest \
+          ./gradlew --continue :app:compileReleaseKotlin :app:compileReleaseJavaWithJavac :app:lintRelease :app:testReleaseUnitTest \
             -x :sdk:lintAnalyzeRelease -x :sdk:lintAnalyzeReleaseUnitTest 2>&1 | tee build.log
 
       - name: Save the result for checking

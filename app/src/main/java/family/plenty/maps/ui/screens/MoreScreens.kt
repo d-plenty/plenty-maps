@@ -395,3 +395,105 @@ fun OsmLoginScreen(onBack: () -> Unit) {
 /** Storage used by the app's own files, for the Stored page and Advanced. */
 fun appFilesSize(context: android.content.Context): Long =
     runCatching { context.filesDir.walkTopDown().filter { it.isFile }.sumOf { it.length() } }.getOrDefault(0L)
+
+/** Settings › Navigation › Voice language. */
+@Composable
+fun VoiceScreen(onBack: () -> Unit) {
+    val context = LocalContext.current
+    PageFrame("Voice language", onBack, "Navigation") {
+        NeedsEngine {
+            var tick by remember { mutableStateOf(0) }
+            val (voices, selected) = remember(tick) { family.plenty.maps.engine.Routing.voices() }
+            if (voices.isEmpty()) {
+                Explain("Your phone doesn't have a text-to-speech voice Plenty Maps can use. Install one (for example Speech Services by Google) " +
+                    "in Android Settings › System › Languages › Text-to-speech, then come back here.")
+                Column(Modifier.padding(16.dp)) {
+                    SecondaryButton("Open text-to-speech settings", {
+                        runCatching { context.startActivity(android.content.Intent("com.android.settings.TTS_SETTINGS").addFlags(android.content.Intent.FLAG_ACTIVITY_NEW_TASK)) }
+                    })
+                }
+                return@NeedsEngine
+            }
+            Group {
+                voices.forEachIndexed { i, v ->
+                    RadioRow(v.name, v.code == selected, { family.plenty.maps.engine.Routing.setVoiceLanguage(v.code); tick++ },
+                        if (v.installed) null else "Your phone will download this voice first", divider = i < voices.lastIndex)
+                }
+            }
+            Column(Modifier.padding(16.dp)) {
+                SecondaryButton("Play a test", { family.plenty.maps.engine.Routing.testVoice() })
+            }
+        }
+    }
+}
+
+private val OsmGreen = androidx.compose.ui.graphics.Color(0xFF7EBC6F)
+private val OsmDark = androidx.compose.ui.graphics.Color(0xFF2F5A27)
+
+/** Settings › OpenStreetMap: what it is, your account, and how to add and fix places. */
+@Composable
+fun OsmScreen(onBack: () -> Unit, onAddPlace: () -> Unit) {
+    val context = LocalContext.current
+    val links = LocalUriHandler.current
+    val loc = remember { runCatching { Engine.organicMaps.locationHelper.savedLocation }.getOrNull() }
+    PageFrame("OpenStreetMap", onBack, "Settings") {
+        androidx.compose.material3.Surface(color = OsmGreen, shape = RoundedCornerShape(24.dp),
+            modifier = Modifier.padding(12.dp).fillMaxWidth()) {
+            Row(Modifier.padding(16.dp), verticalAlignment = Alignment.CenterVertically) {
+                androidx.compose.foundation.Image(androidx.compose.ui.res.painterResource(family.plenty.maps.R.drawable.ic_osm_logo),
+                    "OpenStreetMap logo", Modifier.size(72.dp))
+                Spacer(Modifier.width(14.dp))
+                Column {
+                    Text("OpenStreetMap", style = MaterialTheme.typography.titleLarge, color = OsmDark)
+                    Text("The free map of the world, made by millions of volunteers. Every road, path and place in Plenty Maps comes from it.",
+                        style = MaterialTheme.typography.bodyMedium, color = androidx.compose.ui.graphics.Color(0xFF1B3417))
+                }
+            }
+        }
+        GroupHeader("Your account")
+        Group {
+            ListRow("Sign in", "On openstreetmap.org, in your browser", Icons.AutoMirrored.Rounded.Login, onClick = { links.openUri(Links.OSM_LOGIN) })
+            ListRow("Create a free account", "Takes a minute; needed to edit the map yourself", Icons.Rounded.Public,
+                onClick = { links.openUri(Links.OSM_SIGNUP) })
+            ListRow("Your edits", "Your history on openstreetmap.org", Icons.Rounded.History, divider = false,
+                onClick = { links.openUri(Links.OSM_HISTORY) })
+        }
+        GroupHeader("Help the map")
+        Group {
+            ListRow("Add a place", "A shop, toilet, track or anything missing", Icons.Rounded.AddLocationAlt, onClick = onAddPlace)
+            ListRow("Leave a note where you are", "No account needed: a local mapper sorts it out", Icons.Rounded.Edit, divider = false, onClick = {
+                if (loc != null) openWeb(context, Links.osmNote(loc.latitude, loc.longitude)) else links.openUri(Links.OSM)
+            })
+        }
+        GroupHeader("How editing works")
+        Group {
+            HowTo("1", "Notes are the easy way", "Say what's missing or wrong, and where. Anyone can leave one, no account needed. A volunteer who knows the area checks it and updates the map.")
+            HowTo("2", "Or edit it yourself", "With a free account you can add and change places in OpenStreetMap's editor in your browser. Tap any place in Plenty Maps, open its details and choose \"Fix it on OpenStreetMap\" to go straight there.")
+            HowTo("3", "When you'll see it", "Changes are on openstreetmap.org within minutes. CoMaps turns them into offline maps about once a week, so they reach Plenty Maps with your next map update.")
+            HowTo("4", "Keep it real", "Only add what's really there, from what you've seen yourself. Don't copy from Google Maps or other maps: that's not allowed.")
+        }
+        GroupHeader("Learn more")
+        Group {
+            ListRow("Beginner's guide", "wiki.openstreetmap.org", Icons.Rounded.Public, onClick = { links.openUri(Links.OSM_EDITING_GUIDE) })
+            ListRow("Copyright and licence", "Map data © OpenStreetMap contributors, ODbL", Icons.Rounded.Public,
+                onClick = { links.openUri(Links.OSM_COPYRIGHT) })
+            ListRow("Support OpenStreetMap", "Donate to the OpenStreetMap Foundation", Icons.Rounded.Public, divider = false,
+                onClick = { links.openUri(Links.OSM_DONATE) })
+        }
+        Explain("Plenty Maps never sees your OpenStreetMap password: you always sign in on openstreetmap.org.")
+    }
+}
+
+@Composable
+private fun HowTo(n: String, title: String, text: String) {
+    Row(Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 10.dp)) {
+        Box(Modifier.size(28.dp).background(OsmGreen, androidx.compose.foundation.shape.CircleShape), contentAlignment = Alignment.Center) {
+            Text(n, style = MaterialTheme.typography.labelLarge, color = OsmDark)
+        }
+        Spacer(Modifier.width(12.dp))
+        Column {
+            Text(title, style = MaterialTheme.typography.titleSmall)
+            Text(text, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+        }
+    }
+}

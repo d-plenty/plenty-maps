@@ -80,6 +80,8 @@ object LocationControl : LocationState.ModeChangeListener {
         when {
             routing.isNavigating -> Unit
             Recorder.isRecording -> Unit
+            // Android Auto is showing the map: it needs your location even with the phone app closed.
+            family.plenty.maps.car.CarDisplay.manager.isCarConnected -> Unit
             !Map.isEngineCreated() || LocationState.getMode() == LocationState.PENDING_POSITION -> Unit
             else -> helper.stop()
         }

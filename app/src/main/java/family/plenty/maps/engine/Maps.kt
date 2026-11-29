@@ -53,6 +53,14 @@ class OfflineMaps {
     fun delete(id: String) = MapManager.nativeDelete(id)
 
     companion object {
+        /** The countries in the world (pass the root), or the states and regions inside one. Sorted by name. */
+        fun children(parentId: String): List<CountryItem> {
+            val out = ArrayList<CountryItem>()
+            val loc = runCatching { Engine.organicMaps.locationHelper.savedLocation }.getOrNull()
+            MapManager.nativeListItems(parentId, loc?.latitude ?: 0.0, loc?.longitude ?: 0.0, false, false, out)
+            return out.filter { it.id != parentId }.sortedBy { (it.name ?: it.id).lowercase() }
+        }
+
         /** Every downloaded map, for the storage page and Delete everything. */
         fun downloadedNow(): List<CountryItem> {
             val out = ArrayList<CountryItem>()

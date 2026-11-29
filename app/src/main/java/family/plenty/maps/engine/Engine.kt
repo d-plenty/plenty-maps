@@ -24,15 +24,40 @@ object Engine {
     /** The app itself, for things that need a Context but no screen. */
     val context: android.content.Context get() = app
 
+    private val waiting = mutableListOf<Runnable>()
+
     /** Call on the main thread. Safe to call more than once. */
     fun start() {
         if (_state.value == State.Ready) return
         try {
-            val started = app.organicMaps.init { _state.value = State.Ready }
-            if (!started && app.organicMaps.arePlatformAndCoreInitialized()) _state.value = State.Ready
+            val started = app.organicMaps.init { ready() }
+            if (!started && app.organicMaps.arePlatformAndCoreInitialized()) ready()
         } catch (e: Exception) {
             Log.e("PlentyEngine", "Engine failed to start", e)
             _state.value = State.Failed
         }
+    }
+
+    /**
+     * Start the engine if it isn't already, then run [then] once it's ready (straight away if it is).
+     * Used by Android Auto, which can start before the phone app has been opened.
+     * Throws if the engine can't start, like CoMaps' own start-up does.
+     */
+    @Throws(java.io.IOException::class)
+    fun startThen(then: Runnable) {
+        if (_state.value == State.Ready) { then.run(); return }
+        waiting += then
+        start()
+        if (_state.value == State.Failed) {
+            waiting.remove(then)
+            throw java.io.IOException("The map engine couldn't start")
+        }
+    }
+
+    private fun ready() {
+        _state.value = State.Ready
+        val run = waiting.toList()
+        waiting.clear()
+        run.forEach { it.run() }
     }
 }

@@ -174,7 +174,7 @@ class MapUpdateWorker(context: Context, params: WorkerParameters) : CoroutineWor
         // Download now, keeping a notification up while it runs.
         Background.channel(applicationContext)
         val n = NotificationCompat.Builder(applicationContext, Background.CHANNEL_UPDATES)
-            .setSmallIcon(R.drawable.ic_stat_navigation).setContentTitle("Updating your maps").setOngoing(true).setSilent(true).build()
+            .setSmallIcon(R.drawable.ic_stat_download).setContentTitle("Updating your maps").setOngoing(true).setSilent(true).build()
         try {
             setForeground(if (Build.VERSION.SDK_INT >= 29) ForegroundInfo(4202, n, ServiceInfo.FOREGROUND_SERVICE_TYPE_DATA_SYNC) else ForegroundInfo(4202, n))
         } catch (e: Exception) {

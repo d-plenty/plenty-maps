@@ -16,6 +16,7 @@ object Links {
     const val OSM_COPYRIGHT = "https://www.openstreetmap.org/copyright"
     const val OSM_SIGNUP = "https://www.openstreetmap.org/user/new"
     const val OSM_LOGIN = "https://www.openstreetmap.org/login"
+    const val OSM_DONATE = "https://supporting.openstreetmap.org/"
     const val OSM_HISTORY = "https://www.openstreetmap.org/history"
     const val OSM_EDITING_GUIDE = "https://wiki.openstreetmap.org/wiki/Beginners%27_guide"
     const val GITHUB_LATEST = "https://api.github.com/repos/d-plenty/plenty-maps/releases/latest"

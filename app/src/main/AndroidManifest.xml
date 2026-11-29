@@ -10,15 +10,31 @@
   <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
   <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
   <uses-permission android:name="android.permission.FOREGROUND_SERVICE_LOCATION" />
-  <!-- Only for "Update maps on Wi-Fi": downloading map updates in the background. -->
+  <!-- Downloading maps and map updates in the background. -->
   <uses-permission android:name="android.permission.FOREGROUND_SERVICE_DATA_SYNC" />
   <uses-permission android:name="android.permission.WAKE_LOCK" />
   <!-- A short buzz before each turn (can be turned off in Settings). -->
   <uses-permission android:name="android.permission.VIBRATE" />
   <!-- Only to scan another device's QR code when sharing or syncing. -->
   <uses-permission android:name="android.permission.CAMERA" />
+  <!-- Android Auto (beta): show the map and turn-by-turn on the car's screen. -->
+  <uses-permission android:name="androidx.car.app.NAVIGATION_TEMPLATES" />
+  <uses-permission android:name="androidx.car.app.ACCESS_SURFACE" />
   <uses-feature android:name="android.hardware.camera" android:required="false" />
   <uses-feature android:name="android.hardware.location.gps" android:required="false" />
+
+  <!-- So the app can see whether voice search and text-to-speech are installed (Android 11+). -->
+  <queries>
+    <intent>
+      <action android:name="android.speech.RecognitionService" />
+    </intent>
+    <intent>
+      <action android:name="android.speech.action.RECOGNIZE_SPEECH" />
+    </intent>
+    <intent>
+      <action android:name="android.intent.action.TTS_SERVICE" />
+    </intent>
+  </queries>
 
   <application
       android:name=".PlentyApp"
@@ -81,6 +97,12 @@
         android:exported="false"
         android:foregroundServiceType="location" />
 
+    <!-- Keeps map downloads going in the background. -->
+    <service
+        android:name=".nav.DownloadService"
+        android:exported="false"
+        android:foregroundServiceType="dataSync" />
+
     <!-- Home-screen widget. -->
     <receiver
         android:name=".WidgetProvider"
@@ -109,5 +131,30 @@
           android:name="android.support.FILE_PROVIDER_PATHS"
           android:resource="@xml/file_paths" />
     </provider>
+
+    <!-- Android Auto (beta). The car code is from CoMaps; see NOTICE. -->
+    <activity
+        android:name=".car.screens.permissions.RequestPermissionsActivity"
+        android:exported="false" />
+    <service
+        android:name=".car.CarAppService"
+        android:exported="true"
+        tools:ignore="ExportedService">
+      <intent-filter>
+        <action android:name="androidx.car.app.CarAppService" />
+        <category android:name="androidx.car.app.category.NAVIGATION" />
+      </intent-filter>
+      <intent-filter>
+        <action android:name="androidx.car.app.action.NAVIGATE" />
+        <category android:name="android.intent.category.DEFAULT" />
+        <data android:scheme="geo" />
+      </intent-filter>
+    </service>
+    <meta-data
+        android:name="com.google.android.gms.car.application"
+        android:resource="@xml/automotive_app_desc" />
+    <meta-data
+        android:name="androidx.car.app.minCarApiLevel"
+        android:value="5" />
   </application>
 </manifest>

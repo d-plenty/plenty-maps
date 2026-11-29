@@ -39,6 +39,8 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.Alignment
+import androidx.compose.foundation.layout.width
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalUriHandler
 import androidx.compose.ui.semantics.contentDescription
@@ -63,20 +65,21 @@ import family.plenty.maps.ui.theme.Accent
 import family.plenty.maps.ui.theme.LocalPlentyColors
 import kotlinx.coroutines.launch
 
-private data class Category(val key: String, val title: String, val summary: String, val icon: androidx.compose.ui.graphics.vector.ImageVector)
+private data class Category(val key: String, val title: String, val summary: String, val icon: androidx.compose.ui.graphics.vector.ImageVector,
+                            val logo: Int? = null)
 
 private val categories = listOf(
     Category("data", "Your data and privacy", "Stored on this phone, export, import, backups", Icons.Rounded.Shield),
     Category("sync", "Sync and sharing", "Paired devices, QR codes, folder sync", Icons.Rounded.Sync),
     Category("navigation", "Navigation", "Voice, units, avoid tolls, speed cameras", Icons.Rounded.DirectionsCar),
-    Category("display", "Map display", "Map style, colours, dark mode, text size", Icons.Rounded.Palette),
+    Category("display", "Map display", "Theme, true black, accent colour, map look", Icons.Rounded.Palette),
     Category("offline", "Offline maps", "Updates, storage, map server", Icons.Rounded.Download),
     Category("notifications", "Notifications", "New maps, navigation, recording", Icons.Rounded.Notifications),
-    Category("accessibility", "Accessibility", "Bigger text, contrast, voice", Icons.Rounded.Accessibility),
-    Category("osm", "OpenStreetMap account", "Add and fix places on the map", Icons.Rounded.Public),
+    Category("accessibility", "Accessibility", "Map text size, motion, vibration, button size", Icons.Rounded.Accessibility),
+    Category("osm", "OpenStreetMap", "Your account, adding and fixing places", Icons.Rounded.Public, family.plenty.maps.R.drawable.ic_osm_logo),
     Category("advanced", "Advanced", "Logs, battery, developer options", Icons.Rounded.Build),
     Category("about", "About, help and legal", "Version, privacy, licences, credits", Icons.Rounded.Info),
-    Category("support", "Support CoMaps", "The team that makes the maps", Icons.Rounded.Favorite),
+    Category("support", "Support CoMaps", "The team that makes the maps", Icons.Rounded.Favorite, family.plenty.maps.R.drawable.ic_comaps_logo),
 )
 
 @Composable
@@ -94,7 +97,8 @@ fun SettingsScreen(onBack: () -> Unit, onOpen: (String) -> Unit) {
         Spacer(Modifier.height(8.dp))
         Group {
             categories.forEachIndexed { i, c ->
-                ListRow(c.title, c.summary, c.icon, divider = i < categories.lastIndex, onClick = { onOpen(Routes.settings(c.key)) })
+                ListRow(c.title, c.summary, c.icon, divider = i < categories.lastIndex, logo = c.logo,
+                    onClick = { onOpen(if (c.key == "osm") Routes.screen("osm") else Routes.settings(c.key)) })
             }
         }
     }
@@ -140,8 +144,8 @@ fun SettingsPage(page: String, onBack: () -> Unit, onOpen: (String) -> Unit) {
                     toggle("Keep search history", Prefs.KeepSearchHistory, "Only on this phone")
                     toggle("Keep recent places", Prefs.KeepRecents)
                     ListRow("Permissions", "Location, notifications, camera", onClick = screen("permissions"))
-                    ListRow("Clear search history", null, trailing = null, onClick = screen("clearhistory"))
-                    ListRow("Delete everything", "Maps, places, tracks and settings", trailing = null, divider = false, onClick = screen("deleteall"))
+                    ListRow("Clear search history", "And recently viewed places", onClick = screen("clearhistory"))
+                    ListRow("Delete everything", "Choose what: places, tracks, settings, maps", divider = false, onClick = screen("deleteall"))
                 }
             }
             "sync" -> {
@@ -153,7 +157,7 @@ fun SettingsPage(page: String, onBack: () -> Unit, onOpen: (String) -> Unit) {
                 }
                 GroupHeader("Sharing")
                 Group {
-                    ListRow("Scan a code", "Receive a place, list or track", onClick = screen("scan"))
+                    ListRow("Scan a code", "A shared place, or another device to pair", onClick = screen("scan"))
                     ListRow("Folder sync", "Nextcloud, WebDAV or Syncthing", divider = false, onClick = screen("foldersync"))
                 }
             }
@@ -170,7 +174,8 @@ fun SettingsPage(page: String, onBack: () -> Unit, onOpen: (String) -> Unit) {
                         SwitchRow("Voice guidance", voice, { Routing.setVoice(it); voice = Routing.voiceOn },
                             "Spoken turns, in your phone's voice and language")
                         SwitchRow("Speak street names", streets, { Routing.setAnnounceStreets(it); streets = it },
-                            "\u201cTurn left onto Main Street\u201d", divider = false)
+                            "\u201cTurn left onto Main Street\u201d")
+                        ListRow("Voice language", "The language and voice for spoken directions", divider = false, onClick = screen("voice"))
                     }
                     if (!Routing.voiceOn) {
                         Text("If voice won't turn on, check your phone has a text-to-speech voice installed for your language " +
@@ -179,7 +184,11 @@ fun SettingsPage(page: String, onBack: () -> Unit, onOpen: (String) -> Unit) {
                             modifier = Modifier.padding(horizontal = 16.dp, vertical = 6.dp))
                     }
                     GroupHeader("When driving, avoid")
-                    Group { AvoidSwitches() }
+                    Group { AvoidSwitches(Routing.Mode.Drive) }
+                    GroupHeader("When walking, avoid")
+                    Group { AvoidSwitches(Routing.Mode.Walk) }
+                    GroupHeader("When cycling, avoid")
+                    Group { AvoidSwitches(Routing.Mode.Cycle) }
                     GroupHeader("Speed cameras")
                     Group {
                         choice(Prefs.SpeedCams, listOf(
@@ -191,6 +200,7 @@ fun SettingsPage(page: String, onBack: () -> Unit, onOpen: (String) -> Unit) {
                     Group {
                         toggle("Warn when over the speed limit", Prefs.SpeedWarning, "Your speed turns red")
                         toggle("Buzz before each turn", Prefs.VibrateTurns)
+                        toggle("Dark map at night", Prefs.NightNavigation, "While navigating, after sunset")
                         var autoZoom by remember { mutableStateOf(Framework.nativeGetAutoZoomEnabled()) }
                         SwitchRow("Auto zoom", autoZoom, { Framework.nativeSetAutoZoomEnabled(it); autoZoom = it },
                             "Zooms out on fast roads, in before turns")
@@ -213,6 +223,9 @@ fun SettingsPage(page: String, onBack: () -> Unit, onOpen: (String) -> Unit) {
                     choice(Prefs.Theme, listOf(Triple("system", "Follow the phone", "Light or dark, like your other apps"),
                         Triple("light", "Light", null), Triple("dark", "Dark", null)))
                 }
+                Group(Modifier.padding(top = 8.dp)) {
+                    toggle("True black", Prefs.TrueBlack, "Pure black backgrounds in dark mode. Easier on OLED screens and batteries", divider = false)
+                }
                 GroupHeader("Accent colour")
                 Group { AccentPicker(prefs) }
                 GroupHeader("Map look")
@@ -224,7 +237,7 @@ fun SettingsPage(page: String, onBack: () -> Unit, onOpen: (String) -> Unit) {
                 GroupHeader("Map")
                 Group {
                     ListRow("Map text size", null, onClick = screen("textsize"))
-                    ListRow("Map language", "Local names, English when available", onClick = screen("maplanguage"))
+                    ListRow("Map language", "Which language place names use", onClick = screen("maplanguage"))
                     ListRow("What the map colours mean", null, divider = false, onClick = screen("legend"))
                 }
             }
@@ -243,7 +256,8 @@ fun SettingsPage(page: String, onBack: () -> Unit, onOpen: (String) -> Unit) {
                 Group {
                     ListRow("Downloaded maps", null, onClick = { onOpen(Routes.OFFLINE) })
                     ListRow("Where maps are kept", null, onClick = screen("storage"))
-                    ListRow("Map server", "CoMaps (default)", divider = false, onClick = screen("mapserver"))
+                    val server by prefs.flow(Prefs.MapServer).collectAsState(initial = "")
+                    ListRow("Map server", server.ifBlank { "CoMaps (default)" }, divider = false, onClick = screen("mapserver"))
                 }
             }
             "notifications" -> {
@@ -251,13 +265,22 @@ fun SettingsPage(page: String, onBack: () -> Unit, onOpen: (String) -> Unit) {
                 Group {
                     toggle("New maps are ready", Prefs.NotifyMaps)
                     toggle("App updates", Prefs.NotifyApp, "New Plenty Maps releases on GitHub")
-                    toggle("Sync finished", Prefs.NotifySync, divider = false)
+                    toggle("Sync finished", Prefs.NotifySync, "After a background folder sync", divider = false)
+                }
+                Group(Modifier.padding(top = 12.dp)) {
+                    ListRow("Android notification settings", "Sounds, which ones show, and more", divider = false, onClick = {
+                        runCatching {
+                            context.startActivity(android.content.Intent(android.provider.Settings.ACTION_APP_NOTIFICATION_SETTINGS)
+                                .putExtra(android.provider.Settings.EXTRA_APP_PACKAGE, context.packageName)
+                                .addFlags(android.content.Intent.FLAG_ACTIVITY_NEW_TASK))
+                        }
+                    })
                 }
             }
             "accessibility" -> {
                 GroupHeader("Seeing")
                 Group {
-                    ListRow("Bigger text", "Follows your phone's text size", onClick = screen("textsize"))
+                    ListRow("Bigger map text", "Names on the map. The app follows your phone's text size", onClick = screen("textsize"))
                     toggle("Reduce motion", Prefs.ReduceMotion, "No map animations", divider = false)
                 }
                 GroupHeader("Hearing and touch")
@@ -280,7 +303,16 @@ fun SettingsPage(page: String, onBack: () -> Unit, onOpen: (String) -> Unit) {
             }
             "advanced" -> {
                 GroupHeader("Battery")
-                Group { toggle("Allow background map checks", Prefs.BackgroundChecks, "Needs battery optimisation off for this app", divider = false) }
+                Group {
+                    toggle("Allow background map checks", Prefs.BackgroundChecks, "Checks for new maps while the app is closed")
+                    ListRow("Battery optimisation", "If background checks or downloads stop, let Plenty Maps run in the background",
+                        divider = false, onClick = {
+                            runCatching {
+                                context.startActivity(android.content.Intent(android.provider.Settings.ACTION_IGNORE_BATTERY_OPTIMIZATION_SETTINGS)
+                                    .addFlags(android.content.Intent.FLAG_ACTIVITY_NEW_TASK))
+                            }
+                        })
+                }
                 GroupHeader("For testing")
                 Group {
                     ListRow("Logs", "Save and share logs to help fix bugs", onClick = screen("logs"))
@@ -302,13 +334,21 @@ fun SettingsPage(page: String, onBack: () -> Unit, onOpen: (String) -> Unit) {
                 }
                 GroupHeader("Credits")
                 Group {
-                    ListRow("CoMaps", "Map engine and the map servers your maps come from", onClick = { links.openUri(Links.COMAPS) })
+                    ListRow("CoMaps", "Map engine and the map servers your maps come from", logo = family.plenty.maps.R.drawable.ic_comaps_logo,
+                        onClick = { links.openUri(Links.COMAPS) })
                     ListRow("Organic Maps and MAPS.ME", "Where the engine started", onClick = { links.openUri(Links.ORGANIC_MAPS) })
-                    ListRow("OpenStreetMap contributors", "All the map data", divider = false, onClick = { links.openUri(Links.OSM_COPYRIGHT) })
+                    ListRow("OpenStreetMap contributors", "All the map data", divider = false, logo = family.plenty.maps.R.drawable.ic_osm_logo,
+                        onClick = { links.openUri(Links.OSM_COPYRIGHT) })
                 }
             }
             "support" -> {
                 Spacer(Modifier.height(8.dp))
+                Row(Modifier.padding(horizontal = 16.dp, vertical = 8.dp), verticalAlignment = Alignment.CenterVertically) {
+                    androidx.compose.foundation.Image(androidx.compose.ui.res.painterResource(family.plenty.maps.R.drawable.ic_comaps_logo),
+                        "CoMaps logo", Modifier.size(56.dp))
+                    Spacer(Modifier.width(14.dp))
+                    Text("CoMaps", style = MaterialTheme.typography.headlineMedium)
+                }
                 Group {
                     Text("Plenty Maps is free. The maps come from CoMaps, a non-profit team who turn OpenStreetMap into offline maps " +
                         "every week and pay for the servers. If you enjoy the maps, please help them keep going.",

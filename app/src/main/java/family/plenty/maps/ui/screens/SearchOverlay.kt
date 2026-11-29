@@ -42,6 +42,13 @@ import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.horizontalScroll
+import androidx.compose.material.icons.rounded.Search
+import androidx.compose.material.icons.rounded.MyLocation
+import androidx.compose.material.icons.rounded.Map
+import androidx.compose.material3.AssistChip
+import androidx.compose.material3.FilterChip
 import androidx.compose.material3.TextButton
 import androidx.compose.material3.TextField
 import androidx.compose.material3.TextFieldDefaults
@@ -98,17 +105,24 @@ fun SearchOverlay(
     quickPicks: List<QuickPick> = emptyList(),
     /** Called instead of [onClose] after a result is tapped (the map then shows it). */
     onPicked: (() -> Unit)? = null,
+    /** Offer "Show all on map" (not when picking a route point). */
+    allowMapResults: Boolean = true,
+    /** Start with this typed in (from voice search). */
+    initialText: String? = null,
 ) {
     val context = LocalContext.current
     val session = rememberSearchSession(context)
-    var text by remember { mutableStateOf(start?.label ?: "") }
+    var text by remember { mutableStateOf(start?.label ?: initialText ?: "") }
     var active by remember { mutableStateOf(start) }
     var recents by remember { mutableStateOf(session.recents()) }
+    var openOnly by remember { mutableStateOf(false) }
+    var nearest by remember { mutableStateOf(false) }
     val focus = remember { FocusRequester() }
     BackHandler(onBack = onClose)
 
     LaunchedEffect(Unit) {
-        if (start != null) session.search(start.query, start.category) else focus.requestFocus()
+        if (start != null) session.search(start.query, start.category)
+        else if (initialText.isNullOrBlank()) focus.requestFocus()
     }
     // Search as you type, after a short pause.
     LaunchedEffect(text) {
@@ -161,26 +175,64 @@ fun SearchOverlay(
                 }
             }
         } else {
-            if (session.searching && session.results.isEmpty()) {
-                Box(Modifier.fillMaxWidth().padding(32.dp), contentAlignment = Alignment.Center) { CircularProgressIndicator() }
-            } else if (session.results.isEmpty()) {
-                Text("Nothing found here. Try another word, or download the map for this area in Menu › Offline maps.",
-                    style = MaterialTheme.typography.bodyLarge, color = MaterialTheme.colorScheme.onSurfaceVariant, modifier = Modifier.padding(24.dp))
-            } else {
-                LazyColumn {
-                    items(session.results, key = { it.index }) { h ->
-                        ResultRow(Icons.Rounded.Place, h.title, listOf(h.kind, h.distance, h.region).filter { it.isNotBlank() }.joinToString(" · "),
-                            openText(h)) { session.show(h, text); (onPicked ?: onClose)() }
+            val coords = remember(text) { family.plenty.maps.data.Share.parsePlace(text) }
+            val here = remember { family.plenty.maps.engine.Engine.organicMaps.locationHelper.savedLocation }
+            val places = session.results.filter { it.suggestion == null }
+            val suggestions = session.results.filter { it.suggestion != null }
+            val shown = remember(places, openOnly, nearest) {
+                var l = places
+                if (openOnly) l = l.filter { it.openNow == SearchResult.OPEN_NOW_YES }
+                if (nearest && here != null) l = l.sortedBy { metresBetween(here.latitude, here.longitude, it.lat, it.lon) }
+                l
+            }
+            LazyColumn {
+                if (coords != null) item {
+                    ResultRow(Icons.Rounded.MyLocation, "Go to ${family.plenty.maps.data.Share.coordinates(coords.lat, coords.lon)}", "Coordinates", null) {
+                        family.plenty.maps.ui.Incoming.post(family.plenty.maps.ui.Incoming.Request.ShowPlace(coords.lat, coords.lon, coords.name))
+                        (onPicked ?: onClose)()
                     }
+                }
+                items(suggestions, key = { "s" + it.index }) { h ->
+                    ResultRow(Icons.Rounded.Search, h.title, "Search for this", null) { text = h.suggestion ?: h.title }
+                }
+                if (places.isNotEmpty()) item {
+                    Row(Modifier.horizontalScroll(rememberScrollState()).padding(horizontal = 12.dp, vertical = 6.dp),
+                        horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                        FilterChip(openOnly, { openOnly = !openOnly }, label = { Text("Open now") })
+                        if (here != null) FilterChip(nearest, { nearest = !nearest }, label = { Text("Nearest first") })
+                        if (allowMapResults) AssistChip(onClick = {
+                            session.showOnMap(session.lastQuery.ifBlank { text }, session.lastCategory); onClose()
+                        }, label = { Text("Show all on map") }, leadingIcon = { Icon(Icons.Rounded.Map, null, Modifier.size(18.dp)) })
+                    }
+                }
+                if (session.searching && session.results.isEmpty()) item {
+                    Box(Modifier.fillMaxWidth().padding(32.dp), contentAlignment = Alignment.Center) { CircularProgressIndicator() }
+                } else if (shown.isEmpty() && suggestions.isEmpty() && coords == null) item {
+                    Text(if (openOnly && places.isNotEmpty()) "Nothing here is open right now."
+                        else "Nothing found here. Try another word, or download the map for this area in Menu › Offline maps.",
+                        style = MaterialTheme.typography.bodyLarge, color = MaterialTheme.colorScheme.onSurfaceVariant, modifier = Modifier.padding(24.dp))
+                }
+                items(shown, key = { it.index }) { h ->
+                    ResultRow(Icons.Rounded.Place, h.title, listOf(h.kind, h.distance, h.region).filter { it.isNotBlank() }.joinToString(" · "),
+                        openText(h)) { session.show(h, text); (onPicked ?: onClose)() }
                 }
             }
         }
     }
 }
 
+/** Straight-line distance in metres, good enough for sorting. */
+fun metresBetween(lat1: Double, lon1: Double, lat2: Double, lon2: Double): Double {
+    val r = 6371000.0
+    val dLat = Math.toRadians(lat2 - lat1); val dLon = Math.toRadians(lon2 - lon1)
+    val a = Math.sin(dLat / 2).let { it * it } +
+        Math.cos(Math.toRadians(lat1)) * Math.cos(Math.toRadians(lat2)) * Math.sin(dLon / 2).let { it * it }
+    return 2 * r * Math.asin(Math.sqrt(a.coerceIn(0.0, 1.0)))
+}
+
 private fun openText(h: Hit): Pair<String, Boolean>? = when (h.openNow) {
-    SearchResult.OPEN_NOW_YES -> "Open now" to true
-    SearchResult.OPEN_NOW_NO -> "Closed" to false
+    SearchResult.OPEN_NOW_YES -> (if (h.minutesUntilClosed in 1..59) "Open now · closes in ${h.minutesUntilClosed} min" else "Open now") to true
+    SearchResult.OPEN_NOW_NO -> (if (h.minutesUntilOpen in 1..59) "Closed · opens in ${h.minutesUntilOpen} min" else "Closed") to false
     else -> null
 }
 

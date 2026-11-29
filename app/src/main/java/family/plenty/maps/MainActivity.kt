@@ -33,6 +33,7 @@ class MainActivity : ComponentActivity() {
         enableEdgeToEdge()
         super.onCreate(savedInstanceState)
         Engine.start()
+        family.plenty.maps.car.CarDisplay.attachDevice()
         if (savedInstanceState == null) handle(intent)
         // The map asks for location when you tap "my location" without having allowed it.
         lifecycleScope.launch {
@@ -46,11 +47,25 @@ class MainActivity : ComponentActivity() {
         setContent {
             val accentName by prefs.flow(Prefs.Accent).collectAsState(initial = Prefs.Accent.default)
             val theme by prefs.flow(Prefs.Theme).collectAsState(initial = Prefs.Theme.default)
+            val trueBlack by prefs.flow(Prefs.TrueBlack).collectAsState(initial = false)
             val dark = when (theme) { "light" -> false; "dark" -> true; else -> isSystemInDarkTheme() }
-            PlentyTheme(accent = Accent.entries.firstOrNull { it.name == accentName } ?: Accent.Plenty, dark = dark) {
+            // Status and navigation bar icons follow the app's theme, not just the phone's.
+            androidx.compose.runtime.DisposableEffect(dark) {
+                val style = if (dark) androidx.activity.SystemBarStyle.dark(android.graphics.Color.TRANSPARENT)
+                    else androidx.activity.SystemBarStyle.light(android.graphics.Color.TRANSPARENT, android.graphics.Color.TRANSPARENT)
+                enableEdgeToEdge(statusBarStyle = style, navigationBarStyle = style)
+                onDispose { }
+            }
+            PlentyTheme(accent = Accent.entries.firstOrNull { it.name == accentName } ?: Accent.Plenty, dark = dark,
+                trueBlack = dark && trueBlack) {
                 AppRoot()
             }
         }
+    }
+
+    override fun onDestroy() {
+        if (!isChangingConfigurations) family.plenty.maps.car.CarDisplay.detachDevice()
+        super.onDestroy()
     }
 
     override fun onNewIntent(intent: Intent) {
@@ -62,6 +77,7 @@ class MainActivity : ComponentActivity() {
     /** Links, files, shortcuts, widgets and notifications all arrive here. */
     private fun handle(intent: Intent?) {
         intent ?: return
+        if (family.plenty.maps.ui.ScreenshotHook.handle(this, intent)) return
         val req: Incoming.Request? = when (intent.action) {
             ACTION_STOP_RECORDING -> Incoming.Request.StopRecording
             ACTION_RECORD -> Incoming.Request.StartRecording

@@ -82,22 +82,42 @@ val PlentyShapes = Shapes(
 )
 
 @Composable
-fun PlentyTheme(accent: Accent = Accent.Plenty, dark: Boolean = isSystemInDarkTheme(), content: @Composable () -> Unit) {
-    val scheme = if (dark) darkColorScheme(
+fun PlentyTheme(accent: Accent = Accent.Plenty, dark: Boolean = isSystemInDarkTheme(), trueBlack: Boolean = false,
+                content: @Composable () -> Unit) {
+    val scheme = if (dark && trueBlack) darkColorScheme(
+        primary = accent.dark, onPrimary = Color(0xFF10261A), primaryContainer = accent.darkContainer,
+        onPrimaryContainer = Color(0xFFDDEFE0), surface = Color.Black, onSurface = Color(0xFFECEEF0),
+        surfaceContainer = Color(0xFF101214), surfaceContainerHigh = Color(0xFF16191C), surfaceContainerLow = Color(0xFF0A0B0C),
+        surfaceContainerHighest = Color(0xFF1C2024), surfaceVariant = Color(0xFF1C2024), background = Color.Black,
+        onBackground = Color(0xFFECEEF0), onSurfaceVariant = Color(0xFFB4BAC2), outline = Color(0xFF5E666F),
+        outlineVariant = Color(0xFF2A2F35), inverseSurface = Color(0xFFE8EAED), inverseOnSurface = Color(0xFF16191C),
+    ) else if (dark) darkColorScheme(
         primary = accent.dark, onPrimary = Color(0xFF10261A), primaryContainer = accent.darkContainer,
         onPrimaryContainer = Color(0xFFDDEFE0), surface = Color(0xFF1E2226), onSurface = Color(0xFFE8EAED),
-        surfaceContainer = Color(0xFF2A2F35), surfaceContainerHigh = Color(0xFF30363C), background = Color(0xFF16191C),
-        onSurfaceVariant = Color(0xFFB4BAC2), outline = Color(0xFF6B737C), outlineVariant = Color(0xFF3A4048),
+        surfaceContainer = Color(0xFF2A2F35), surfaceContainerHigh = Color(0xFF30363C), surfaceContainerLow = Color(0xFF1A1E21),
+        surfaceContainerHighest = Color(0xFF353B42), surfaceVariant = Color(0xFF30363C), background = Color(0xFF16191C),
+        onBackground = Color(0xFFE8EAED), onSurfaceVariant = Color(0xFFB4BAC2), outline = Color(0xFF6B737C),
+        outlineVariant = Color(0xFF3A4048), inverseSurface = Color(0xFFE8EAED), inverseOnSurface = Color(0xFF16191C),
     ) else lightColorScheme(
         primary = accent.light, onPrimary = Color.White, primaryContainer = accent.container,
         onPrimaryContainer = Color(0xFF1E4426), surface = Color.White, onSurface = Color(0xFF16181D),
         surfaceContainer = Color(0xFFF6F7F4), surfaceContainerHigh = Color(0xFFF0F2EE), background = Color(0xFFF6F7F4),
         onSurfaceVariant = Color(0xFF545B66), outline = Color(0xFF8A9089), outlineVariant = Color(0xFFE3E5E1),
+        onBackground = Color(0xFF16181D), surfaceVariant = Color(0xFFF0F2EE), surfaceContainerLow = Color(0xFFFAFBF9),
+        surfaceContainerHighest = Color(0xFFE9ECE7),
     )
-    val extra = if (dark) PlentyColors(Color(0xFFB4BAC2), Color(0xFF2E3338), Color(0xFF16191C), Color(0xFF243329),
+    val extra = if (dark && trueBlack) PlentyColors(Color(0xFFB4BAC2), Color(0xFF22262A), Color.Black, Color(0xFF14201A),
+        Color(0xFF7FD08F), Color(0xFFF0B45E), Color(0xFFF2B8B5), Color(0xFF4A1C1A), Color(0xFF7FB2F0))
+    else if (dark) PlentyColors(Color(0xFFB4BAC2), Color(0xFF2E3338), Color(0xFF16191C), Color(0xFF243329),
         Color(0xFF7FD08F), Color(0xFFF0B45E), Color(0xFFF2B8B5), Color(0xFF5A2320), Color(0xFF7FB2F0))
     else LocalPlentyColors.current
-    androidx.compose.runtime.CompositionLocalProvider(LocalPlentyColors provides extra) {
-        MaterialTheme(colorScheme = scheme, typography = PlentyType, shapes = PlentyShapes, content = content)
+    MaterialTheme(colorScheme = scheme, typography = PlentyType, shapes = PlentyShapes) {
+        // Text and icons that aren't inside a Surface would otherwise default to black, which is
+        // what made some text unreadable in dark mode.
+        androidx.compose.runtime.CompositionLocalProvider(
+            LocalPlentyColors provides extra,
+            androidx.compose.material3.LocalContentColor provides scheme.onSurface,
+            content = content,
+        )
     }
 }

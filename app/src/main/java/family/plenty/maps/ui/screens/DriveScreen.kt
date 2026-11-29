@@ -28,6 +28,7 @@ import androidx.compose.material.icons.rounded.LocalParking
 import androidx.compose.material.icons.rounded.Navigation
 import androidx.compose.material.icons.rounded.Search
 import androidx.compose.material.icons.rounded.Warning
+import androidx.compose.material.icons.rounded.ZoomOutMap
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Icon
 import androidx.compose.material3.LinearProgressIndicator
@@ -120,6 +121,7 @@ fun BoxScope.DriveScreen(state: Routing.State, onSteps: () -> Unit, onAlongTheWa
         val voice = remember(state.version) { Routing.voiceOn }
         RoundMapButton(if (voice) Icons.AutoMirrored.Rounded.VolumeUp else Icons.AutoMirrored.Rounded.VolumeOff,
             if (voice) "Mute voice" else "Unmute voice", 48.dp) { Routing.setVoice(!voice) }
+        RoundMapButton(Icons.Rounded.ZoomOutMap, "See the whole route", 48.dp) { Routing.overview() }
         if (locMode != LocationState.FOLLOW_AND_ROTATE) {
             Surface(onClick = { LocationState.nativeSwitchToNextMode() }, shape = RoundedCornerShape(24.dp),
                 color = MaterialTheme.colorScheme.surface, shadowElevation = 4.dp) {

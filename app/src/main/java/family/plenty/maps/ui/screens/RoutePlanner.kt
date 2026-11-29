@@ -40,6 +40,8 @@ import androidx.compose.material.icons.rounded.Place
 import androidx.compose.material.icons.rounded.SwapVert
 import androidx.compose.material.icons.rounded.TripOrigin
 import androidx.compose.material.icons.rounded.Tune
+import androidx.compose.material.icons.rounded.Straighten
+import androidx.compose.material.icons.rounded.ZoomOutMap
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
@@ -88,6 +90,7 @@ fun Routing.Mode.icon(): ImageVector = when (this) {
     Routing.Mode.Walk -> Icons.AutoMirrored.Rounded.DirectionsWalk
     Routing.Mode.Cycle -> Icons.AutoMirrored.Rounded.DirectionsBike
     Routing.Mode.Transit -> Icons.Rounded.DirectionsBus
+    Routing.Mode.Measure -> Icons.Rounded.Straighten
 }
 
 fun Routing.Point?.label(empty: String): String {
@@ -203,7 +206,7 @@ fun RoutePlannerBottom(
                             { Routing.downloadMissingMaps() }, icon = Icons.Rounded.Download)
                         Text("The route will be worked out again once they're in.", style = MaterialTheme.typography.bodySmall,
                             color = MaterialTheme.colorScheme.onSurfaceVariant, modifier = Modifier.padding(top = 6.dp))
-                    } else if (state.mode == Routing.Mode.Drive) {
+                    } else if (Routing.avoidOptions(state.mode).isNotEmpty()) {
                         Spacer(Modifier.height(8.dp))
                         Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                             ActionPill(Icons.Rounded.Tune, "What to avoid", onClick = onOptions)
@@ -215,6 +218,15 @@ fun RoutePlannerBottom(
                     Spacer(Modifier.height(12.dp))
                     if (state.progress in 1..99) LinearProgressIndicator(progress = { state.progress / 100f }, modifier = Modifier.fillMaxWidth())
                     else LinearProgressIndicator(Modifier.fillMaxWidth())
+                }
+                state.mode == Routing.Mode.Measure -> {
+                    val info = state.info
+                    Text(info?.distToTarget?.toString(context) ?: "Measuring…",
+                        style = MaterialTheme.typography.headlineMedium.copy(fontWeight = FontWeight.Bold), color = extra.good)
+                    Text("In a straight line" + if (state.stops.isNotEmpty()) ", through ${state.stops.size} point${if (state.stops.size == 1) "" else "s"}" else "",
+                        style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                    Text("Add more points with Add a stop. Pick a way to travel above to get directions instead.",
+                        style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant, modifier = Modifier.padding(top = 8.dp))
                 }
                 else -> {
                     val info = state.info
@@ -233,8 +245,9 @@ fun RoutePlannerBottom(
                             if (state.stops.isNotEmpty()) append(" · ${state.stops.size} stop${if (state.stops.size == 1) "" else "s"}")
                         }, style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
                     }
-                    if (state.mode == Routing.Mode.Drive && Routing.Avoid.entries.any { Routing.avoids(it) }) {
-                        Text("Avoiding " + Routing.Avoid.entries.filter { Routing.avoids(it) }.joinToString(", ") { it.label.lowercase() },
+                    val avoiding = remember(state.version, state.mode) { Routing.avoidOptions(state.mode).filter { Routing.avoids(it, state.mode) } }
+                    if (avoiding.isNotEmpty()) {
+                        Text("Avoiding " + avoiding.joinToString(", ") { it.label.lowercase() },
                             style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
                     }
                     Spacer(Modifier.height(14.dp))
@@ -251,9 +264,12 @@ fun RoutePlannerBottom(
                             style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant,
                             modifier = Modifier.padding(top = 8.dp))
                     }
-                    if (state.mode == Routing.Mode.Drive) {
-                        TextButton(onClick = onOptions) {
+                    Row {
+                        if (Routing.avoidOptions(state.mode).isNotEmpty()) TextButton(onClick = onOptions) {
                             Icon(Icons.Rounded.Tune, null, Modifier.size(18.dp)); Spacer(Modifier.width(6.dp)); Text("Route options")
+                        }
+                        TextButton(onClick = { Routing.overview() }) {
+                            Icon(Icons.Rounded.ZoomOutMap, null, Modifier.size(18.dp)); Spacer(Modifier.width(6.dp)); Text("See whole route")
                         }
                     }
                 }
@@ -268,7 +284,7 @@ fun PlanningPlaceCard(p: MapObject, canAddStop: Boolean, onDone: () -> Unit, mod
     Surface(modifier.fillMaxWidth().padding(12.dp), shape = RoundedCornerShape(20.dp), shadowElevation = 8.dp) {
         Column(Modifier.padding(start = 16.dp, end = 4.dp, top = 8.dp, bottom = 12.dp)) {
             Row(verticalAlignment = Alignment.CenterVertically) {
-                Text((p.title ?: "").ifBlank { "Dropped pin" }, style = MaterialTheme.typography.titleLarge,
+                Text(remember(p) { PlaceFacts.of(p).title }, style = MaterialTheme.typography.titleLarge,
                     maxLines = 1, overflow = TextOverflow.Ellipsis, modifier = Modifier.weight(1f))
                 IconButton(onClick = onDone) { Icon(Icons.Rounded.Close, "Close") }
             }
@@ -325,26 +341,28 @@ private fun StepRow(s: RouteStepInfo, context: android.content.Context) {
 
 /** Toll roads, motorways, ferries and unpaved roads, on or off. Used in the planner and in Settings. */
 @Composable
-fun AvoidSwitches(onChanged: () -> Unit = {}) {
+fun AvoidSwitches(mode: Routing.Mode = Routing.Mode.Drive, onChanged: () -> Unit = {}) {
     var tick by remember { mutableIntStateOf(0) }
-    Routing.Avoid.entries.forEachIndexed { i, a ->
-        val on = remember(tick) { Routing.avoids(a) }
-        SwitchRow("Avoid " + a.label.lowercase(), on, { on -> Routing.setAvoid(a, on); tick++; onChanged() },
-            divider = i < Routing.Avoid.entries.lastIndex)
+    val options = Routing.avoidOptions(mode)
+    options.forEachIndexed { i, a ->
+        val on = remember(tick, mode) { Routing.avoids(a, mode) }
+        SwitchRow("Avoid " + a.label.lowercase(), on, { v -> Routing.setAvoid(a, v, mode); tick++; onChanged() },
+            if (a == Routing.Avoid.Paved) "For off-road and 4WD trips" else null,
+            divider = i < options.lastIndex)
     }
 }
 
 /** The "Route options" sheet in the planner. */
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-fun RouteOptionsSheet(onDismiss: () -> Unit) {
+fun RouteOptionsSheet(mode: Routing.Mode = Routing.Mode.Drive, onDismiss: () -> Unit) {
     ModalBottomSheet(onDismissRequest = onDismiss, sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true),
         dragHandle = { SheetHandle() }) {
         Text("Route options", style = MaterialTheme.typography.titleLarge, modifier = Modifier.padding(horizontal = 16.dp))
-        Text("For driving. These stay on until you change them here or in Settings › Navigation.",
+        Text("For ${mode.label.lowercase()}. These stay on until you change them here or in Settings › Navigation.",
             style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant,
             modifier = Modifier.padding(horizontal = 16.dp, vertical = 4.dp))
-        AvoidSwitches()
+        AvoidSwitches(mode)
         Spacer(Modifier.navigationBarsPadding().height(16.dp))
     }
 }

@@ -19,6 +19,8 @@ class Prefs(private val context: Context) {
     object SetupDone : Key<Boolean>(booleanPreferencesKey("setup_done"), false)
     object Accent : Key<String>(stringPreferencesKey("accent"), "Plenty")
     object Theme : Key<String>(stringPreferencesKey("theme"), "system") // system | light | dark
+    /** Pure black backgrounds in dark mode (saves battery on OLED screens). */
+    object TrueBlack : Key<Boolean>(booleanPreferencesKey("true_black"), false)
     object MapStyle : Key<String>(stringPreferencesKey("map_style"), "plenty") // plenty | classic | contrast | outdoors
     object UpdateCheck : Key<String>(stringPreferencesKey("update_check"), "weekly") // weekly | daily | never
     object UpdateMode : Key<String>(stringPreferencesKey("update_mode"), "notify") // notify | wifi | wifi_charging
@@ -40,6 +42,8 @@ class Prefs(private val context: Context) {
     object ParkedCar : Key<String>(stringPreferencesKey("parked_car"), "")
     /** Turn your speed red when you go over the limit. */
     object SpeedWarning : Key<Boolean>(booleanPreferencesKey("speed_warning"), true)
+    /** A dark map while navigating after sunset. */
+    object NightNavigation : Key<Boolean>(booleanPreferencesKey("night_navigation"), true)
     object SpeedCams : Key<String>(stringPreferencesKey("speed_cams"), "auto") // auto | always | never
     /** Places whose card you opened, newest first, one Place per line. Only kept if Keep recent places is on. */
     object RecentPlaces : Key<String>(stringPreferencesKey("recent_places"), "")
@@ -59,6 +63,10 @@ class Prefs(private val context: Context) {
     object WebDavUser : Key<String>(stringPreferencesKey("webdav_user"), "")
     object WebDavPassword : Key<String>(stringPreferencesKey("webdav_password"), "")
     object LastFolderSync : Key<String>(stringPreferencesKey("last_folder_sync"), "")
+    /** How each list looks and is sorted in Saved: JSON {listId: {"colour": n, "icon": "name", "sort": "name"}}. */
+    object ListStyles : Key<String>(stringPreferencesKey("list_styles"), "{}")
+    /** Maps whose download was paused (or is waiting for Wi-Fi), comma-separated ids. */
+    object PausedDownloads : Key<String>(stringPreferencesKey("paused_downloads"), "")
     /** Your own map server, or empty for CoMaps' servers. */
     object MapServer : Key<String>(stringPreferencesKey("map_server"), "")
     /** Light, dark, or follow the app's theme. */

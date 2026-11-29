@@ -21,6 +21,8 @@ android {
         versionName = rootProject.extra["versionName"] as String
         buildConfigField("String", "FILE_PROVIDER_AUTHORITY", "\"$appId.provider\"")
         buildConfigField("String", "REPO", "\"d-plenty/plenty-maps\"")
+        // Only the CI screenshot check builds with -Pscreenshots. Released apps never have it.
+        buildConfigField("boolean", "SCREENSHOTS", if (project.hasProperty("screenshots")) "true" else "false")
         manifestPlaceholders["fileProviderAuthority"] = "$appId.provider"
     }
 
@@ -109,6 +111,9 @@ dependencies {
     implementation(libs.androidx.appcompat)
     implementation(libs.androidx.documentfile)
     implementation(libs.androidx.lifecycle.process)
+    // Android Auto (beta), the same library version CoMaps uses.
+    implementation(libs.androidx.car.app)
+    implementation(libs.androidx.car.app.projected)
     coreLibraryDesugaring(libs.android.tools.desugar)
 
     testImplementation(libs.junit)

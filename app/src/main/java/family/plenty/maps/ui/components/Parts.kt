@@ -77,7 +77,7 @@ fun PlentyLogo(size: Dp = 30.dp) {
 
 /** Floating search bar on the map (tap to open search). */
 @Composable
-fun SearchPill(placeholder: String, onClick: () -> Unit, onVoice: () -> Unit, modifier: Modifier = Modifier) {
+fun SearchPill(placeholder: String, onClick: () -> Unit, onVoice: (() -> Unit)?, modifier: Modifier = Modifier) {
     Surface(
         onClick = onClick,
         shape = RoundedCornerShape(28.dp),
@@ -90,7 +90,7 @@ fun SearchPill(placeholder: String, onClick: () -> Unit, onVoice: () -> Unit, mo
             Spacer(Modifier.width(12.dp))
             Text(placeholder, style = MaterialTheme.typography.bodyLarge, color = MaterialTheme.colorScheme.onSurfaceVariant,
                 maxLines = 1, overflow = TextOverflow.Ellipsis, modifier = Modifier.weight(1f))
-            IconButton(onClick = onVoice) { Icon(Icons.Rounded.Mic, contentDescription = "Search by voice") }
+            if (onVoice != null) IconButton(onClick = onVoice) { Icon(Icons.Rounded.Mic, contentDescription = "Search by voice") }
         }
     }
 }
@@ -205,7 +205,10 @@ fun RowIcon(icon: ImageVector, tint: Color = MaterialTheme.colorScheme.primary, 
     }
 }
 
-/** A tappable row: optional icon, title, optional summary, and whatever goes on the right (default: a chevron). */
+/** The default right-hand side of a [ListRow]: a chevron, shown only when the row does something. */
+val Chevron: @Composable () -> Unit = { Icon(Icons.AutoMirrored.Rounded.KeyboardArrowRight, null, tint = MaterialTheme.colorScheme.outline) }
+
+/** A row: optional icon, title, optional summary, and whatever goes on the right (a chevron if it can be tapped). */
 @Composable
 fun ListRow(
     title: String,
@@ -214,12 +217,19 @@ fun ListRow(
     divider: Boolean = true,
     enabled: Boolean = true,
     onClick: (() -> Unit)? = null,
-    trailing: (@Composable () -> Unit)? = { Icon(Icons.AutoMirrored.Rounded.KeyboardArrowRight, null, tint = Color(0xFF9AA0A8)) },
+    trailing: (@Composable () -> Unit)? = Chevron,
+    /** A picture (like a project's logo) instead of [icon]. */
+    logo: Int? = null,
 ) {
+    // Rows that only show information don't get a chevron, so they don't look like buttons.
+    val trailing = if (trailing === Chevron && (onClick == null || !enabled)) null else trailing
     val mod = if (onClick != null && enabled) Modifier.clickable(onClick = onClick) else Modifier
     Column(mod.fillMaxWidth()) {
         Row(Modifier.fillMaxWidth().heightIn(min = 56.dp).padding(horizontal = 16.dp, vertical = 12.dp), verticalAlignment = Alignment.CenterVertically) {
-            if (icon != null) { RowIcon(icon); Spacer(Modifier.width(14.dp)) }
+            if (logo != null) {
+                androidx.compose.foundation.Image(androidx.compose.ui.res.painterResource(logo), null, Modifier.size(36.dp))
+                Spacer(Modifier.width(14.dp))
+            } else if (icon != null) { RowIcon(icon); Spacer(Modifier.width(14.dp)) }
             Column(Modifier.weight(1f)) {
                 Text(title, style = MaterialTheme.typography.bodyLarge.copy(fontWeight = FontWeight.Medium),
                     color = if (enabled) MaterialTheme.colorScheme.onSurface else MaterialTheme.colorScheme.onSurfaceVariant)

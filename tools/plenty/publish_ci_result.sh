@@ -28,8 +28,21 @@ report="$kind/latest.md"
   echo '```'
 } > "$report"
 for extra in "$@"; do
-  [ -f "$GITHUB_WORKSPACE/$extra" ] && cp "$GITHUB_WORKSPACE/$extra" "$kind/$(basename "$extra")"
+  if [ -d "$GITHUB_WORKSPACE/$extra" ]; then
+    # A folder (screenshots): replace the old one completely.
+    rm -rf "$kind/$(basename "$extra")"
+    cp -r "$GITHUB_WORKSPACE/$extra" "$kind/$(basename "$extra")"
+  elif [ -f "$GITHUB_WORKSPACE/$extra" ]; then
+    cp "$GITHUB_WORKSPACE/$extra" "$kind/$(basename "$extra")"
+  fi
 done
 git add -A
 git -c user.name="Plenty Maps CI" -c user.email="ci@users.noreply.github.com" commit -q -m "$kind $status ${GITHUB_SHA:0:9}" || exit 0
-git push -q origin HEAD:ci-results || true
+if [ "${CI_RESULTS_FRESH:-}" = "1" ]; then
+  # Screenshots are big: keep the branch to a single commit so it doesn't grow with every run.
+  git checkout -q --orphan fresh
+  git -c user.name="Plenty Maps CI" -c user.email="ci@users.noreply.github.com" commit -q -m "$kind $status ${GITHUB_SHA:0:9}"
+  git push -q -f origin HEAD:ci-results || true
+else
+  git push -q origin HEAD:ci-results || true
+fi

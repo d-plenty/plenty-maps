@@ -35,6 +35,12 @@ import androidx.compose.material.icons.rounded.LocalParking
 import androidx.compose.material.icons.rounded.Map
 import androidx.compose.material.icons.rounded.LocalPharmacy
 import androidx.compose.material.icons.rounded.Menu
+import androidx.compose.foundation.layout.size
+import androidx.compose.material3.TextButton
+import family.plenty.maps.ui.components.PrimaryButton
+import androidx.compose.material.icons.rounded.DirectionsCar
+import androidx.compose.material.icons.rounded.Straighten
+import androidx.compose.material.icons.rounded.QrCodeScanner
 import androidx.compose.material.icons.rounded.MyLocation
 import androidx.compose.material.icons.rounded.Navigation
 import androidx.compose.material.icons.rounded.Restaurant
@@ -98,7 +104,7 @@ import family.plenty.maps.ui.theme.LocalPlentyColors
 private enum class Tab { Explore, Saved }
 
 /** Search opened from the bar (no category) or from a chip. */
-private data class SearchStart(val category: SearchCategory?)
+private data class SearchStart(val category: SearchCategory?, val text: String? = null)
 
 /** The main screen: the map with search on top, map buttons, and the Explore / Saved / Menu bar. */
 @OptIn(ExperimentalMaterial3Api::class)
@@ -127,7 +133,7 @@ fun HomeScreen(onOpen: (String) -> Unit) {
     var toast by remember { mutableStateOf<String?>(null) }
     val routing = route.phase != Routing.Phase.Idle
     fun goTo(p: Prefs.Place?, label: String) {
-        if (p == null) { toast = "Tap a place on the map, then $label"; return }
+        if (p == null) { toast = "Tap a place on the map, tap Save, then $label"; return }
         tab = Tab.Explore
         // Open its card too, so you can get directions or share it straight away.
         if (!MapActions.showPin(p.lat, p.lon, p.name.ifBlank { null })) MapActions.zoomTo(p.lat, p.lon)
@@ -136,12 +142,20 @@ fun HomeScreen(onOpen: (String) -> Unit) {
     // Light or dark map (Settings › Map display, or the layers button).
     val look by prefs.flow(Prefs.MapLook).collectAsState(initial = "auto")
     val darkUi = MaterialTheme.colorScheme.surface.luminance() < 0.5f
-    LaunchedEffect(engine, look, darkUi) {
+    val nightNav by prefs.flow(Prefs.NightNavigation).collectAsState(initial = true)
+    LaunchedEffect(engine, look, darkUi, route.phase, nightNav) {
         if (engine != Engine.State.Ready) return@LaunchedEffect
-        val dark = when (look) { "dark" -> true; "light" -> false; else -> darkUi }
-        runCatching {
-            val want = if (dark) app.organicmaps.sdk.MapAppearance.Dark else app.organicmaps.sdk.MapAppearance.Light
-            if (app.organicmaps.sdk.MapAppearance.get() != want) app.organicmaps.sdk.MapAppearance.set(want)
+        while (true) {
+            // While navigating at night, the map goes dark so it doesn't dazzle (Settings › Navigation).
+            val night = route.phase == Routing.Phase.Navigating && nightNav && look != "light" &&
+                Engine.organicMaps.locationHelper.savedLocation?.let { Routing.isNight(it.latitude, it.longitude) } == true
+            val dark = night || when (look) { "dark" -> true; "light" -> false; else -> darkUi }
+            runCatching {
+                val want = if (dark) app.organicmaps.sdk.MapAppearance.Dark else app.organicmaps.sdk.MapAppearance.Light
+                if (app.organicmaps.sdk.MapAppearance.get() != want) app.organicmaps.sdk.MapAppearance.set(want)
+            }
+            if (route.phase != Routing.Phase.Navigating) break
+            kotlinx.coroutines.delay(5 * 60 * 1000L)
         }
     }
 
@@ -174,6 +188,21 @@ fun HomeScreen(onOpen: (String) -> Unit) {
     }
 
     val recStart by Recorder.startedAt.collectAsState()
+    // Search by voice, if this phone has speech recognition (de-Googled phones may not).
+    val speechAvailable = remember { android.speech.SpeechRecognizer.isRecognitionAvailable(context) }
+    val voiceSearch = androidx.activity.compose.rememberLauncherForActivityResult(
+        androidx.activity.result.contract.ActivityResultContracts.StartActivityForResult()) { r ->
+        val heard = r.data?.getStringArrayListExtra(android.speech.RecognizerIntent.EXTRA_RESULTS)?.firstOrNull()
+        if (!heard.isNullOrBlank()) { tab = Tab.Explore; search = SearchStart(null, heard) }
+    }
+    val onCar by family.plenty.maps.car.CarDisplay.onCar.collectAsState()
+    val mapSearch by family.plenty.maps.engine.MapSearch.active.collectAsState()
+    val worldState by family.plenty.maps.engine.WorldMap.state.collectAsState()
+    var mapsVersion by remember { mutableStateOf(0) }
+    val noMaps = remember(engine, mapsVersion, worldState) {
+        engine == Engine.State.Ready && runCatching { family.plenty.maps.engine.OfflineMaps.downloadedNow().isEmpty() }.getOrDefault(false)
+    }
+    LaunchedEffect(engine) { if (engine == Engine.State.Ready) family.plenty.maps.engine.WorldMap.check() }
     var stopRecording by remember { mutableStateOf(false) }
     fun startRecording() {
         if (Recorder.isRecording) { stopRecording = true; return }
@@ -185,6 +214,7 @@ fun HomeScreen(onOpen: (String) -> Unit) {
     val incoming by Incoming.pending.collectAsState()
     LaunchedEffect(incoming, engine) {
         val req = incoming ?: return@LaunchedEffect
+        if (req is Incoming.Request.Open && !req.route.startsWith("home")) return@LaunchedEffect // the app's own screens
         if (engine != Engine.State.Ready) return@LaunchedEffect
         Incoming.consume(req)
         Recorder.refresh()
@@ -203,10 +233,17 @@ fun HomeScreen(onOpen: (String) -> Unit) {
             Incoming.Request.Search -> { tab = Tab.Explore; search = SearchStart(null) }
             Incoming.Request.OfflineMaps -> onOpen(Routes.OFFLINE)
             Incoming.Request.Directions -> directions(null)
+            is Incoming.Request.Open -> when (req.route) {
+                "home/saved" -> { search = null; menuOpen = false; tab = Tab.Saved }
+                "home/menu" -> { search = null; tab = Tab.Explore; menuOpen = true }
+                "home/search" -> { menuOpen = false; tab = Tab.Explore; search = SearchStart(null) }
+                "home/measure" -> { menuOpen = false; tab = Tab.Explore; Routing.planTo(null, Routing.Mode.Measure) }
+                else -> { search = null; menuOpen = false; tab = Tab.Explore; if (route.phase != Routing.Phase.Idle) Routing.cancel(context) }
+            }
             is Incoming.Request.DirectionsTo -> {
                 val saved = Prefs.Place.decode(if (req.where == "home") homeText else workText)
                     ?: Prefs.Place.decode(prefs.flowOnce(if (req.where == "home") Prefs.HomePlace else Prefs.WorkPlace))
-                if (saved == null) toast = "Set your ${req.where.replaceFirstChar { it.uppercase() }} first: tap a place, then Set as ${req.where.replaceFirstChar { it.uppercase() }}"
+                if (saved == null) toast = "Set your ${req.where.replaceFirstChar { it.uppercase() }} first: tap a place, tap Save, then Make this ${req.where.replaceFirstChar { it.uppercase() }}"
                 else directions(Routing.mapObjectAt(saved.lat, saved.lon, if (req.where == "home") "Home" else "Work"))
             }
         }
@@ -218,7 +255,8 @@ fun HomeScreen(onOpen: (String) -> Unit) {
 
     Box(Modifier.fillMaxSize()) {
         when (engine) {
-            Engine.State.Ready -> MapSurface(Modifier.fillMaxSize(), compassTop = if (routing) 200.dp else 150.dp, onPlace = { mo ->
+            Engine.State.Ready -> if (onCar) CarPlaceholder() else MapSurface(Modifier.fillMaxSize(), compassTop = if (routing) 200.dp else 150.dp,
+                bottomWidgets = if (routing) 210.dp else 92.dp, onPlace = { mo ->
                 val pick = pendingPick
                 if (mo != null && pick != null && routing) {
                     pendingPick = null
@@ -236,7 +274,7 @@ fun HomeScreen(onOpen: (String) -> Unit) {
             Engine.State.Failed -> Placeholder("The map couldn't start. Try closing and opening Plenty Maps.")
         }
 
-        when {
+        if (!onCar) when {
             route.phase == Routing.Phase.Navigating -> {
                 DriveScreen(route, onSteps = { stepsOpen = true }, onAlongTheWay = { search = SearchStart(null) })
                 place?.let { p ->
@@ -275,12 +313,13 @@ fun HomeScreen(onOpen: (String) -> Unit) {
             tab == Tab.Explore -> {
                 Column(Modifier.statusBarsPadding().padding(top = 12.dp)) {
                     recStart?.let { started -> RecordingBar(started, onStop = { stopRecording = true }) }
-                    SearchPill("Search here", onClick = { search = SearchStart(null) }, onVoice = { search = SearchStart(null) },
+                    SearchPill("Search here", onClick = { search = SearchStart(null) },
+                        onVoice = if (speechAvailable) ({ runCatching { voiceSearch.launch(speechIntent()) } }) else null,
                         modifier = Modifier.padding(horizontal = 12.dp))
                     Spacer(Modifier.height(10.dp))
                     ChipRow {
-                        MapChip(Icons.Rounded.Home, "Home") { goTo(Prefs.Place.decode(homeText), "Set as Home") }
-                        MapChip(Icons.Rounded.Work, "Work") { goTo(Prefs.Place.decode(workText), "Set as Work") }
+                        MapChip(Icons.Rounded.Home, "Home") { goTo(Prefs.Place.decode(homeText), "Make this Home") }
+                        MapChip(Icons.Rounded.Work, "Work") { goTo(Prefs.Place.decode(workText), "Make this Work") }
                         if (Prefs.Place.decode(parkedText) != null) {
                             MapChip(Icons.Rounded.LocalParking, "Parked car") {
                                 Prefs.Place.decode(parkedText)?.let { MapActions.zoomTo(it.lat, it.lon, 17) }
@@ -288,6 +327,17 @@ fun HomeScreen(onOpen: (String) -> Unit) {
                             }
                         }
                         searchCategories.forEach { c -> MapChip(c.icon, c.label) { search = SearchStart(c) } }
+                    }
+                    mapSearch?.let { ms ->
+                        Surface(shape = RoundedCornerShape(20.dp), color = MaterialTheme.colorScheme.surface, shadowElevation = 4.dp,
+                            modifier = Modifier.padding(start = 12.dp, end = 12.dp, top = 10.dp)) {
+                            Row(Modifier.padding(start = 16.dp, end = 4.dp), verticalAlignment = Alignment.CenterVertically) {
+                                Text(searchCategories.firstOrNull { it.query == ms.query }?.label ?: ms.query, style = MaterialTheme.typography.titleSmall,
+                                    maxLines = 1, overflow = androidx.compose.ui.text.style.TextOverflow.Ellipsis, modifier = Modifier.weight(1f))
+                                TextButton(onClick = { family.plenty.maps.engine.MapSearch.searchThisArea(context) }) { Text("Search this area") }
+                                IconButton(onClick = { family.plenty.maps.engine.MapSearch.clear() }) { Icon(Icons.Rounded.Close, "Clear the search") }
+                            }
+                        }
                     }
                     Column(Modifier.fillMaxWidth().padding(top = 12.dp, end = 12.dp), horizontalAlignment = Alignment.End,
                         verticalArrangement = Arrangement.spacedBy(10.dp)) {
@@ -301,14 +351,33 @@ fun HomeScreen(onOpen: (String) -> Unit) {
                         BigAction(Icons.Rounded.Directions, "Directions", onClick = { directions(null) })
                     }
                 }
+                // Nothing downloaded yet: say so, instead of an empty map.
+                if (place == null && arrival == null && !parkedOpen && (noMaps || worldState is family.plenty.maps.engine.WorldMap.State.Needed ||
+                        worldState is family.plenty.maps.engine.WorldMap.State.Downloading)) {
+                    Surface(shape = RoundedCornerShape(24.dp), shadowElevation = 8.dp, color = MaterialTheme.colorScheme.surface,
+                        modifier = Modifier.align(Alignment.BottomCenter).navigationBarsPadding().padding(start = 12.dp, end = 12.dp, bottom = 180.dp)) {
+                        Column(Modifier.padding(16.dp)) {
+                            Text(if (noMaps) "Download a map to get started" else "One more thing", style = MaterialTheme.typography.titleMedium)
+                            Text(if (noMaps) "Plenty Maps works offline, so it needs the map for your area on this phone."
+                                else "The world map shows every country when you zoom out.",
+                                style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                            Spacer(Modifier.height(10.dp))
+                            WorldMapCard(compact = true)
+                            if (noMaps) {
+                                Spacer(Modifier.height(10.dp))
+                                PrimaryButton("Choose maps to download", { onOpen(Routes.OFFLINE); mapsVersion++ }, icon = Icons.Rounded.Download)
+                            }
+                        }
+                    }
+                }
                 val parked = Prefs.Place.decode(parkedText)
                 val tapped = place
                 if (tapped != null) {
                     val p = tapped
                     PlaceSheet(p, onClose = { MapActions.deselect(); place = null },
                         onDirections = { directions(p) },
-                        onSetHome = { scope.launch { prefs.set(Prefs.HomePlace, Prefs.Place(p.lat, p.lon, p.title ?: "").encode()) }; toast = "Saved as Home" },
-                        onSetWork = { scope.launch { prefs.set(Prefs.WorkPlace, Prefs.Place(p.lat, p.lon, p.title ?: "").encode()) }; toast = "Saved as Work" },
+                        onSetHome = { scope.launch { prefs.set(Prefs.HomePlace, Prefs.Place(p.lat, p.lon, PlaceFacts.of(p).title).encode()) }; toast = "This is now Home" },
+                        onSetWork = { scope.launch { prefs.set(Prefs.WorkPlace, Prefs.Place(p.lat, p.lon, PlaceFacts.of(p).title).encode()) }; toast = "This is now Work" },
                         onToast = { toast = it },
                         onFixOnOsm = { openWeb(context, Links.osmNote(p.lat, p.lon)) },
                         modifier = Modifier.align(Alignment.BottomCenter))
@@ -339,7 +408,7 @@ fun HomeScreen(onOpen: (String) -> Unit) {
             )
         }
 
-        if (!routing) {
+        if (!routing && !onCar) {
             NavigationBar(Modifier.align(Alignment.BottomCenter), containerColor = MaterialTheme.colorScheme.surface) {
                 NavigationBarItem(selected = tab == Tab.Explore, onClick = { tab = Tab.Explore },
                     icon = { Icon(if (tab == Tab.Explore) Icons.Rounded.Explore else Icons.Rounded.ExploreOff, null) }, label = { Text("Explore") })
@@ -352,7 +421,7 @@ fun HomeScreen(onOpen: (String) -> Unit) {
         if (!routing) arrival?.let { a -> ArrivalCard(a, Modifier.align(Alignment.BottomCenter)) }
     }
 
-    search?.let { start -> SearchOverlay(start.category, onClose = { search = null }) }
+    search?.let { start -> SearchOverlay(start.category, onClose = { search = null }, initialText = start.text) }
 
     pickSearch?.let { pick ->
         val home = Prefs.Place.decode(homeText)
@@ -372,7 +441,7 @@ fun HomeScreen(onOpen: (String) -> Unit) {
             })
             add(QuickPick("Choose on the map", Icons.Rounded.Map, "Tap a place, or press and hold anywhere") { pickSearch = null })
         }
-        SearchOverlay(null, onClose = { pickSearch = null; pendingPick = null }, hint = pick.hint, quickPicks = picks,
+        SearchOverlay(null, onClose = { pickSearch = null; pendingPick = null }, hint = pick.hint, quickPicks = picks, allowMapResults = false,
             onPicked = { pickSearch = null })
     }
 
@@ -386,7 +455,7 @@ fun HomeScreen(onOpen: (String) -> Unit) {
         onDiscard = { stopRecording = false; Recorder.discard(context); toast = "Recording deleted" },
         onKeepGoing = { stopRecording = false },
     )
-    if (optionsOpen) RouteOptionsSheet(onDismiss = { optionsOpen = false })
+    if (optionsOpen) RouteOptionsSheet(route.mode, onDismiss = { optionsOpen = false })
 
     toast?.let { msg ->
         LaunchedEffect(msg) { kotlinx.coroutines.delay(2500); toast = null }
@@ -413,6 +482,10 @@ fun HomeScreen(onOpen: (String) -> Unit) {
             ListRow("Offline maps", "Download maps, check for updates", Icons.Rounded.Download, onClick = { go(Routes.OFFLINE) })
             ListRow(if (recStart != null) "Stop recording" else "Record a track",
                 if (recStart != null) "Save the track you're recording" else "Save where you walk, ride or drive", Icons.Rounded.FiberManualRecord, onClick = { menuOpen = false; startRecording() })
+            ListRow("Measure distance", "In a straight line, between points you pick", Icons.Rounded.Straighten, onClick = {
+                menuOpen = false; tab = Tab.Explore; Routing.planTo(null, Routing.Mode.Measure); pendingPick = PickFor.End; pickSearch = PickFor.End
+            })
+            ListRow("Scan a QR code", "A place someone shared, or a device to pair", Icons.Rounded.QrCodeScanner, onClick = { go(Routes.screen("scan")) })
             ListRow("Add a place to OpenStreetMap", "Missing a shop, track or toilet? Add it", Icons.Rounded.AddLocationAlt, onClick = { go(Routes.screen("addplace")) })
             ListRow("Share my location", "Send where you are right now", Icons.Rounded.Share, onClick = { go(Routes.screen("sharelocation")) })
             ListRow("Settings", "Your data, sync, navigation, map display, help and legal", Icons.Rounded.Settings, divider = false,
@@ -488,3 +561,23 @@ private fun StopRecordingDialog(onSave: (String) -> Unit, onDiscard: () -> Unit,
         dismissButton = { androidx.compose.material3.TextButton(onClick = onKeepGoing) { Text("Keep recording") } },
     )
 }
+
+/** Shown on the phone while the map is on the car's screen. */
+@Composable
+private fun CarPlaceholder() {
+    Box(Modifier.fillMaxSize().background(LocalPlentyColors.current.ground), contentAlignment = Alignment.Center) {
+        Column(Modifier.padding(32.dp), horizontalAlignment = Alignment.CenterHorizontally) {
+            Icon(Icons.Rounded.DirectionsCar, null, tint = MaterialTheme.colorScheme.primary, modifier = Modifier.size(56.dp))
+            Spacer(Modifier.height(16.dp))
+            Text("The map is on your car's screen", style = MaterialTheme.typography.titleLarge)
+            Text("Plenty Maps can only show the map in one place at a time.", style = MaterialTheme.typography.bodyMedium,
+                color = MaterialTheme.colorScheme.onSurfaceVariant, modifier = Modifier.padding(top = 8.dp))
+            Spacer(Modifier.height(16.dp))
+            PrimaryButton("Show it on the phone instead", { family.plenty.maps.car.CarDisplay.useDevice() })
+        }
+    }
+}
+
+private fun speechIntent() = android.content.Intent(android.speech.RecognizerIntent.ACTION_RECOGNIZE_SPEECH)
+    .putExtra(android.speech.RecognizerIntent.EXTRA_LANGUAGE_MODEL, android.speech.RecognizerIntent.LANGUAGE_MODEL_FREE_FORM)
+    .putExtra(android.speech.RecognizerIntent.EXTRA_PROMPT, "Say a place or address")

@@ -22,6 +22,8 @@ object Incoming {
         /** "home" or "work". */
         data class DirectionsTo(val where: String) : Request
         data object Directions : Request
+        /** Open a screen by its route. "home/…" opens something on the map screen itself. Screenshot builds only. */
+        data class Open(val route: String) : Request
     }
 
     private val _pending = MutableStateFlow<Request?>(null)

@@ -73,6 +73,12 @@ import app.organicmaps.sdk.bookmarks.data.MapObject
 import app.organicmaps.sdk.bookmarks.data.Metadata.MetadataType
 import family.plenty.maps.data.Share
 import family.plenty.maps.engine.Saved
+import app.organicmaps.sdk.Framework
+import androidx.compose.foundation.border
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.semantics
+import family.plenty.maps.ui.components.GroupHeader
 import family.plenty.maps.ui.components.ActionPill
 import family.plenty.maps.ui.components.ListRow
 import family.plenty.maps.ui.components.PrimaryButton
@@ -100,10 +106,16 @@ data class PlaceFacts(
         fun of(p: MapObject): PlaceFacts {
             fun m(t: MetadataType) = try { p.getMetadata(t) } catch (e: Exception) { "" }
             val web = try { p.getWebsiteUrl(false, MetadataType.FMD_WEBSITE) } catch (e: Exception) { "" }
+            val rawTitle = (p.title ?: "").trim()
+            // The engine calls an unnamed point "Map Point": call it what people expect.
+            val unnamed = rawTitle.isBlank() || rawTitle.equals("Map Point", true) || rawTitle.equals("Map point", true)
+            val address = (p.address ?: "").ifBlank {
+                if (unnamed) runCatching { Framework.nativeGetAddress(p.lat, p.lon) }.getOrNull().orEmpty() else ""
+            }
             return PlaceFacts(
-                title = (p.title ?: "").ifBlank { "Dropped pin" },
-                kind = p.subtitle ?: "",
-                address = p.address ?: "",
+                title = if (unnamed) "Dropped pin" else rawTitle,
+                kind = (p.subtitle ?: "").let { if (it.equals("Map Point", true)) "" else it },
+                address = address,
                 hours = m(MetadataType.FMD_OPEN_HOURS),
                 phone = m(MetadataType.FMD_PHONE_NUMBER).split(';').firstOrNull()?.trim() ?: "",
                 website = web,
@@ -117,6 +129,25 @@ data class PlaceFacts(
             )
         }
     }
+}
+
+/** "Open now · closes 5:00 pm" or "Closed · opens 9:00 am", worked out from the opening hours. */
+fun openNow(context: android.content.Context, raw: String): Pair<String, Boolean>? {
+    if (raw.isBlank()) return null
+    return try {
+        if (raw.trim() == "24/7") return "Open 24 hours" to true
+        val tt = app.organicmaps.sdk.editor.OpeningHours.nativeTimetablesFromString(raw) ?: return null
+        val st = app.organicmaps.sdk.editor.OpeningHours.nativeCurrentState(tt)
+        val fmt = android.text.format.DateFormat.getTimeFormat(context)
+        fun at(sec: Long) = fmt.format(java.util.Date(sec * 1000))
+        when (st.state) {
+            app.organicmaps.sdk.editor.OhState.State.Open ->
+                (if (st.nextTimeClosed > 0) "Open now · closes ${at(st.nextTimeClosed)}" else "Open now") to true
+            app.organicmaps.sdk.editor.OhState.State.Closed ->
+                (if (st.nextTimeOpen > 0) "Closed · opens ${at(st.nextTimeOpen)}" else "Closed now") to false
+            else -> null
+        }
+    } catch (e: Throwable) { null }
 }
 
 /** Opening hours as OpenStreetMap writes them, one rule per line and a little friendlier. */
@@ -144,6 +175,7 @@ fun PlaceSheet(
     var expanded by remember(p) { mutableStateOf(false) }
     var saving by remember { mutableStateOf(false) }
     var sharing by remember { mutableStateOf(false) }
+    var editing by remember { mutableStateOf(false) }
     val savedVersion by Saved.version.collectAsState()
     val savedId = remember(p, savedVersion) { Saved.savedIdOf(p) }
     val links = androidx.compose.ui.platform.LocalUriHandler.current
@@ -157,9 +189,19 @@ fun PlaceSheet(
                     val sub = listOf(facts.kind, facts.address).filter { it.isNotBlank() }.joinToString(" · ")
                     if (sub.isNotEmpty()) Text(sub, style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant,
                         maxLines = if (expanded) 3 else 1, overflow = TextOverflow.Ellipsis)
-                    if (facts.hours.isNotBlank() && !expanded) {
+                    val now = remember(facts.hours) { openNow(context, facts.hours) }
+                    if (now != null) {
+                        Text(now.first, style = MaterialTheme.typography.labelMedium,
+                            color = if (now.second) LocalPlentyColors.current.good else LocalPlentyColors.current.danger,
+                            maxLines = 1, overflow = TextOverflow.Ellipsis)
+                    } else if (facts.hours.isNotBlank() && !expanded) {
                         Text(friendlyHours(facts.hours).lineSequence().first(), style = MaterialTheme.typography.labelMedium,
-                            color = LocalPlentyColors.current.good, maxLines = 1, overflow = TextOverflow.Ellipsis)
+                            color = MaterialTheme.colorScheme.onSurfaceVariant, maxLines = 1, overflow = TextOverflow.Ellipsis)
+                    }
+                    if (savedId != null) {
+                        val note = remember(savedId, savedVersion) { Saved.noteOf(savedId) }
+                        if (note.isNotBlank()) Text(note, style = MaterialTheme.typography.bodySmall, maxLines = if (expanded) 6 else 2,
+                            overflow = TextOverflow.Ellipsis, modifier = Modifier.padding(top = 4.dp))
                     }
                 }
                 IconButton(onClick = { expanded = !expanded }) {
@@ -179,8 +221,6 @@ fun PlaceSheet(
                     context.startActivity(Intent(Intent.ACTION_DIAL, Uri.parse("tel:" + facts.phone)).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK))
                 }
                 if (facts.website.isNotBlank()) ActionPill(Icons.Rounded.Language, "Website") { openWeb(context, facts.website) }
-                ActionPill(Icons.Rounded.Home, "Set as Home", onClick = onSetHome)
-                ActionPill(Icons.Rounded.Work, "Set as Work", onClick = onSetWork)
             }
             if (expanded) {
                 Column(Modifier.verticalScroll(rememberScrollState())) {
@@ -225,7 +265,11 @@ fun PlaceSheet(
         },
         onRemove = if (savedId != null) ({ saving = false; Saved.deletePlace(savedId); onToast("Removed from Saved") }) else null,
         onDismiss = { saving = false },
+        onHome = { saving = false; onSetHome() },
+        onWork = { saving = false; onSetWork() },
+        onEdit = if (savedId != null) ({ saving = false; editing = true }) else null,
     )
+    if (editing && savedId != null) EditPlaceDialog(savedId, facts.title, onDismiss = { editing = false }, onToast = onToast)
     if (sharing) ShareSheet(facts.title, facts.lat, facts.lon, onDismiss = { sharing = false }, onToast = onToast)
 }
 
@@ -251,7 +295,8 @@ fun openWeb(context: android.content.Context, url: String) {
 /** Pick which list to save a place into, or make a new one. */
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-fun SaveToListSheet(savedId: Long?, onPick: (Long) -> Unit, onRemove: (() -> Unit)?, onDismiss: () -> Unit) {
+fun SaveToListSheet(savedId: Long?, onPick: (Long) -> Unit, onRemove: (() -> Unit)?, onDismiss: () -> Unit,
+                    onHome: (() -> Unit)? = null, onWork: (() -> Unit)? = null, onEdit: (() -> Unit)? = null) {
     val version by Saved.version.collectAsState()
     val lists = remember(version) { Saved.lists() }
     var naming by remember { mutableStateOf(false) }
@@ -260,11 +305,15 @@ fun SaveToListSheet(savedId: Long?, onPick: (Long) -> Unit, onRemove: (() -> Uni
         Text(if (savedId != null) "Move to a list" else "Save to a list", style = MaterialTheme.typography.titleLarge,
             modifier = Modifier.padding(horizontal = 16.dp))
         Spacer(Modifier.height(8.dp))
+        if (onHome != null) ListRow("Make this Home", "Your Home button and \"Directions home\"", Icons.Rounded.Home, onClick = onHome, trailing = null)
+        if (onWork != null) ListRow("Make this Work", "Your Work button and \"Directions to work\"", Icons.Rounded.Work, onClick = onWork, trailing = null)
+        if (onEdit != null) ListRow("Name, note and colour", null, Icons.Rounded.Edit, onClick = onEdit, trailing = null)
+        if (onHome != null || onWork != null || onEdit != null) GroupHeader(if (savedId != null) "Move to" else "Lists")
         lists.forEach { l ->
-            ListRow(l.name, "${l.places} places", Icons.Rounded.Star, onClick = { onPick(l.id) })
+            ListRow(l.name, countLine(l.places, l.tracks), Icons.Rounded.Star, onClick = { onPick(l.id) }, trailing = null)
         }
-        ListRow("New list", null, Icons.Rounded.Add, divider = onRemove != null, onClick = { naming = true })
-        if (onRemove != null) ListRow("Remove from Saved", null, Icons.Rounded.Close, divider = false, onClick = onRemove)
+        ListRow("New list", null, Icons.Rounded.Add, divider = onRemove != null, onClick = { naming = true }, trailing = null)
+        if (onRemove != null) ListRow("Remove from Saved", null, Icons.Rounded.Close, divider = false, onClick = onRemove, trailing = null)
         Spacer(Modifier.navigationBarsPadding().height(12.dp))
     }
     if (naming) NameDialog("New list", "", "Create", onDone = { name -> naming = false; onPick(Saved.createList(name)) },
@@ -305,6 +354,48 @@ fun ShareSheet(title: String, lat: Double, lon: Double, onDismiss: () -> Unit, o
             SecondaryButton("Copy coordinates", { Share.copy(context, "Coordinates", Share.coordinates(lat, lon)); onToast("Coordinates copied") },
                 icon = Icons.Rounded.ContentCopy)
             Spacer(Modifier.navigationBarsPadding().height(16.dp))
+        }
+    }
+}
+
+/** Rename a saved place, give it a note, and pick its colour on the map. */
+@Composable
+fun EditPlaceDialog(id: Long, fallbackName: String, onDismiss: () -> Unit, onToast: (String) -> Unit) {
+    val current = remember(id) { Saved.allPlaces().firstOrNull { it.id == id } }
+    var name by remember { mutableStateOf(current?.name?.ifBlank { fallbackName } ?: fallbackName) }
+    var note by remember { mutableStateOf(Saved.noteOf(id)) }
+    var colour by remember { mutableStateOf(Saved.colourOf(id)) }
+    val colours = remember { Saved.colours() }
+    AlertDialog(
+        onDismissRequest = onDismiss,
+        title = { Text("Edit saved place") },
+        text = {
+            Column {
+                OutlinedTextField(name, { name = it }, singleLine = true, label = { Text("Name") }, modifier = Modifier.fillMaxWidth())
+                Spacer(Modifier.height(8.dp))
+                OutlinedTextField(note, { note = it }, label = { Text("Note") }, minLines = 2, maxLines = 5, modifier = Modifier.fillMaxWidth())
+                if (colours.isNotEmpty()) {
+                    Text("Colour on the map", style = MaterialTheme.typography.labelLarge, modifier = Modifier.padding(top = 12.dp, bottom = 6.dp))
+                    ColourChoices(colours, colour) { colour = it }
+                }
+            }
+        },
+        confirmButton = { TextButton(onClick = { Saved.editPlace(id, name, note, colour); onToast("Saved"); onDismiss() }) { Text("Save") } },
+        dismissButton = { TextButton(onClick = onDismiss) { Text("Cancel") } },
+    )
+}
+
+/** A row of colour dots; the chosen one has a ring. [colours] are (engine index, ARGB). */
+@OptIn(androidx.compose.foundation.layout.ExperimentalLayoutApi::class)
+@Composable
+fun ColourChoices(colours: List<Pair<Int, Int>>, chosen: Int, onPick: (Int) -> Unit) {
+    androidx.compose.foundation.layout.FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+        colours.forEach { (index, argb) ->
+            val picked = index == chosen
+            Box(Modifier.size(34.dp).clip(androidx.compose.foundation.shape.CircleShape).background(Color(argb))
+                .then(if (picked) Modifier.border(3.dp, MaterialTheme.colorScheme.onSurface, androidx.compose.foundation.shape.CircleShape) else Modifier)
+                .clickable { onPick(index) }
+                .semantics { contentDescription = if (picked) "Colour ${index}, chosen" else "Colour $index" })
         }
     }
 }
