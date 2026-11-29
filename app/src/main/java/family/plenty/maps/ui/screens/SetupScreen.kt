@@ -180,7 +180,7 @@ private fun MapsPage(onNext: () -> Unit) {
                 else if (wantArea && area != null) add(area!!.id)
             }
             // On mobile data, the bigger maps wait for Wi-Fi by themselves.
-            if (MapDownloads.onMeteredNetwork(context)) MapDownloads.queueForWifi(context, ids) else MapDownloads.download(context, ids)
+            if (MapDownloads.onMeteredNetwork(context)) MapDownloads.queueForWifi(context, ids) else WorldMap.downloadAfter(ids)
             onNext()
         }, secondary = "Skip for now", onSecondary = onNext) {
         Column(Modifier.padding(top = 16.dp)) {

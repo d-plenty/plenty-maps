@@ -353,7 +353,7 @@ fun MapsBrowserScreen(onBack: () -> Unit) {
                         onUpdate = { MapDownloads.update(context, c.id) },
                         onCancel = { MapDownloads.cancel(c.id) },
                         onDelete = { maps.delete(c.id) },
-                        onOpen = if (c.childCount > 0) ({ query = ""; path = path + c }) else null)
+                        onOpen = if (c.totalChildCount > 1) ({ query = ""; path = path + c }) else null)
                 }
             }
             item { Explain("Tap a country to see its states or regions. Big countries are split up so you only download what you need.") }

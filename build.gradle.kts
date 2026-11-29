@@ -6,6 +6,6 @@ plugins {
 }
 
 // Plenty Maps version. versionCode keeps climbing from the old 0.x releases so updates install over them.
-val plentyVersion = "0.2.0"
+val plentyVersion = "0.2.1"
 rootProject.extra["versionName"] = plentyVersion
 rootProject.extra["versionCode"] = 1000 + plentyVersion.split(".").map { it.toInt() }.let { it[0] * 10000 + it[1] * 100 + it[2] }

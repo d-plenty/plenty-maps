@@ -10,7 +10,7 @@
 
 Plenty Maps is a modern, easy offline maps app. Download the area you need once, then search, get directions and navigate with no signal at all. Everything you save stays on your phone, and you decide exactly what to export, share or sync.
 
-> **Status:** 0.2.0. Android only for now; an iPhone and iPad version comes later. Android Auto is in beta.
+> **Status:** 0.2.1. Android only for now; an iPhone and iPad version comes later. Android Auto is in beta.
 
 ## Features
 

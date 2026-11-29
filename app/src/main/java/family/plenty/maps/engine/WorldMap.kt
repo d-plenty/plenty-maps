@@ -50,6 +50,18 @@ object WorldMap {
         }
     }
 
+    private val afterWorld = linkedSetOf<String>()
+
+    /**
+     * Download these maps, but only once the world map is in if it's downloading now: finishing the world
+     * map empties the engine's download queue, so maps started at the same time would be lost.
+     */
+    fun downloadAfter(ids: List<String>) {
+        if (ids.isEmpty()) return
+        if (_state.value is State.Downloading) afterWorld += ids
+        else MapDownloads.download(Engine.appContext, ids)
+    }
+
     /** Start (or carry on) downloading the world map. */
     fun download() {
         if (Engine.state.value != Engine.State.Ready || _state.value is State.Downloading) return
@@ -74,11 +86,18 @@ object WorldMap {
             val carryOn = runCatching { MapDownloads.queued() }.getOrDefault(emptyList())
             try { Framework.nativeReloadWorldMaps() } catch (e: Throwable) { Log.w(TAG, "Reload", e) }
             _state.value = State.Ready
-            if (carryOn.isNotEmpty()) runCatching { MapDownloads.download(Engine.appContext, carryOn) }
-                .onFailure { Log.w(TAG, "Couldn't restart map downloads", it) }
+            startWaiting(carryOn)
         } else {
             _state.value = State.Failed(message(code))
+            startWaiting(emptyList()) // don't hold other maps back because the world map failed
         }
+    }
+
+    private fun startWaiting(carryOn: List<String>) {
+        val ids = (carryOn + afterWorld).distinct()
+        afterWorld.clear()
+        if (ids.isEmpty()) return
+        runCatching { MapDownloads.download(Engine.appContext, ids) }.onFailure { Log.w(TAG, "Couldn't start map downloads", it) }
     }
 
     fun cancel() {

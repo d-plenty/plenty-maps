@@ -84,7 +84,7 @@ object MapDownloads {
             MapManager.nativeListItems(parent, 0.0, 0.0, false, true, items)
             for (c in items) {
                 if (c.id == root || c.id == parent || !busy(c)) continue
-                if (c.childCount > 0 && depth < 4) walk(c.id, depth + 1) else out += c.id
+                if (c.totalChildCount > 1 && depth < 4) walk(c.id, depth + 1) else out += c.id
             }
         }
         runCatching { walk(null, 0) }

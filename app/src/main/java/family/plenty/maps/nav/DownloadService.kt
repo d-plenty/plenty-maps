@@ -67,7 +67,7 @@ class DownloadService : Service(), MapManager.StorageCallback {
     override fun onProgress(countryId: String, localSize: Long, remoteSize: Long) {
         val item = CountryItem(countryId)
         MapManager.nativeGetAttributes(item)
-        if (item.childCount > 1) return // a whole country: its regions report on their own
+        if (item.totalChildCount > 1) return // a whole country: its regions report on their own
         sizes[countryId] = localSize to remoteSize
         val now = System.currentTimeMillis()
         if (now - lastNotify < 800) return
