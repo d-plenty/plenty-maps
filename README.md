@@ -1,10 +1,36 @@
-<p align="center"><img src="docs/plenty/plenty-maps-icon.svg" width="112" height="112" alt="Plenty Maps icon"></p>
-<h1 align="center">Plenty Maps</h1>
-<p align="center"><b>Plenty to explore.</b></p>
-<p align="center">Free · Open source · No ads · No account · No tracking</p>
-<p align="center"><a href="https://github.com/d-plenty/plenty-maps/releases"><img alt="Latest version" src="https://img.shields.io/github/v/release/d-plenty/plenty-maps?include_prereleases&label=version&color=0B6E4F"></a> <img alt="Licence GPL-3.0" src="https://img.shields.io/badge/licence-GPL--3.0-0F1F3A"> <img alt="Android 8 and newer" src="https://img.shields.io/badge/Android-8%2B-0F1F3A"></p>
+<p align="center">
+  <img src="docs/plenty/plenty-maps-icon.svg" width="112" alt="Plenty Maps icon">
+</p>
 
----
+<h1 align="center">Plenty Maps</h1>
+
+<p align="center">
+  <strong>Plenty to explore.</strong><br>
+  Free and open source, for Android. Private by design: no account, no ads, no tracking.
+</p>
+
+<p align="center">
+  <a href="https://github.com/d-plenty/plenty-maps/releases"><img alt="Testing version" src="https://img.shields.io/github/v/release/d-plenty/plenty-maps?include_prereleases&label=testing&color=ffcd00"></a>
+  <img alt="Android 8.0 or newer" src="https://img.shields.io/badge/Android-8.0%2B-0B6E4F">
+  <img alt="Licence: GPL-3.0" src="https://img.shields.io/badge/licence-GPL--3.0-0F1F3A">
+  <img alt="No account, no ads, no tracking" src="https://img.shields.io/badge/no%20account%20·%20no%20ads%20·%20no%20tracking-grey">
+</p>
+
+<p align="center">
+  <a href="https://github.com/d-plenty/plenty-maps/releases/latest"><img alt="Download the APK from GitHub" src="docs/badge-download-apk.svg" height="54"></a>
+  <a href="https://d-plenty.github.io/plenty-fdroid/maps/#install"><img alt="Get it on F-Droid from the Plenty Apps repo" src="docs/badge-fdroid.svg" height="54"></a>
+  <a href="https://apps.obtainium.imranr.dev/redirect?r=obtainium://add/https://github.com/d-plenty/plenty-maps"><img alt="Get it on Obtainium" src="https://raw.githubusercontent.com/ImranR98/Obtainium/main/assets/graphics/badge_obtainium.png" height="62"></a>
+</p>
+
+<p align="center">
+  <a href="#install">Get it</a> ·
+  <a href="#what-it-does">What it does</a> ·
+  <a href="#privacy">Privacy</a> ·
+  <a href="SECURITY.md">Security</a> ·
+  <a href="https://d-plenty.github.io/plenty-fdroid/maps/">Website</a> ·
+  <a href="#part-of-plenty-apps">All Plenty apps</a>
+</p>
+
 
 Plenty Maps is a modern, easy offline maps app. Download the area you need once, then search, get directions and navigate with no signal at all. Everything you save stays on your phone, and you decide exactly what to export, share or sync.
 
