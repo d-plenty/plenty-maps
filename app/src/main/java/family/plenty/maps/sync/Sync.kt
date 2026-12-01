@@ -241,7 +241,7 @@ object Sync {
                             .put("nonce", n1).put("pairing", pairing))
                         val ch = JSONObject(readLine(input))
                         require(ch.optString("t") == "challenge") { ch.optString("error", "The other device said no.") }
-                        require(ch.optString("proof") == hmac(peer.secret, n1)) { "The other device didn't prove it's the one you paired with." }
+                        require(same(ch.optString("proof"), hmac(peer.secret, n1))) { "The other device didn't prove it's the one you paired with." }
                         line(output, JSONObject().put("t", "proof").put("proof", hmac(peer.secret, ch.getString("nonce"))))
                         val key = keyFor(peer.secret)
                         val mine = withContext(Dispatchers.Main) { Snapshot.mine(context) }
@@ -276,7 +276,7 @@ object Sync {
                 line(output, JSONObject().put("t", "challenge").put("id", Identity.id(context)).put("name", Identity.name(context))
                     .put("nonce", n2).put("proof", hmac(secret, hello.getString("nonce"))))
                 val proof = JSONObject(readLine(input))
-                if (proof.optString("proof") != hmac(secret, n2)) return
+                if (!same(proof.optString("proof"), hmac(secret, n2))) return
                 val peer = Peer(theirId, hello.optString("name", "Another device"), secret, sock.inetAddress.hostAddress ?: "", known?.port ?: 0,
                     known?.lastSync ?: 0)
                 if (known == null) { upsert(context, peer); pendingPairSecret = null; _status.value = _status.value.copy(pairedJustNow = peer.name, pairCode = null) }
@@ -311,6 +311,9 @@ object Sync {
         val mac = Mac.getInstance("HmacSHA256"); mac.init(SecretKeySpec(secret.toByteArray(), "HmacSHA256"))
         return Base64.encodeToString(mac.doFinal(msg.toByteArray()), Base64.NO_WRAP)
     }
+
+    /** Compared in constant time, so a proof can't be guessed a piece at a time. */
+    private fun same(a: String, b: String) = MessageDigest.isEqual(a.toByteArray(), b.toByteArray())
 
     private fun keyFor(secret: String) = SecretKeySpec(MessageDigest.getInstance("SHA-256").digest((secret + "|plenty-sync-key").toByteArray()), "AES")
 

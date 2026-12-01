@@ -94,7 +94,8 @@ object FolderSync {
     /** Plain WebDAV with an index file, so it only needs GET and PUT. */
     private class DavStore(base: String, val user: String, val password: String) : Store {
         val root = if (base.endsWith("/")) base else "$base/"
-        init { require(root.startsWith("https://") || root.startsWith("http://")) { "The address must start with https://" } }
+        // The user name and password go with every request, so plain http is only allowed on your own network.
+        init { require(root.startsWith("https://") || (root.startsWith("http://") && LocalNet.isLocal(Uri.parse(root).host.orEmpty()))) { "The address must start with https:// (http:// only works for a server on your own network)" } }
 
         private fun open(name: String, method: String): HttpURLConnection {
             val c = URL(root + Uri.encode(name)).openConnection() as HttpURLConnection
@@ -143,5 +144,24 @@ class FolderSyncWorker(context: Context, params: WorkerParameters) : CoroutineWo
                 android.content.Intent(applicationContext, family.plenty.maps.MainActivity::class.java))
         }
         return if (msg.startsWith("Folder sync failed")) Result.retry() else Result.success()
+    }
+}
+
+/** An address on your own network: private, link-local, loopback, Tailscale, or a local name. */
+internal object LocalNet {
+    fun isLocal(host: String): Boolean {
+        val h = host.trim().trim('[', ']').lowercase().trimEnd('.')
+        if (h.isEmpty()) return false
+        if (h == "localhost" || h.endsWith(".local") || h.endsWith(".lan") || h.endsWith(".home.arpa") || h.endsWith(".internal") || h.endsWith(".ts.net")) return true
+        val literal = Regex("^[0-9.]+$").matches(h) || h.contains(':')
+        if (!literal) return !h.contains('.')
+        val ip = try { java.net.InetAddress.getByName(h) } catch (_: Exception) { return false }
+        if (ip.isLoopbackAddress || ip.isLinkLocalAddress || ip.isSiteLocalAddress) return true
+        val b = ip.address
+        return when (ip) {
+            is java.net.Inet4Address -> (b[0].toInt() and 0xFF) == 100 && (b[1].toInt() and 0xC0) == 64
+            is java.net.Inet6Address -> (b[0].toInt() and 0xFE) == 0xFC
+            else -> false
+        }
     }
 }
