@@ -24,7 +24,7 @@
 
 <p align="center">
   <a href="#install">Get it</a> ·
-  <a href="#what-it-does">What it does</a> ·
+  <a href="#features">What it does</a> ·
   <a href="#privacy">Privacy</a> ·
   <a href="SECURITY.md">Security</a> ·
   <a href="https://d-plenty.github.io/plenty-fdroid/maps/">Website</a> ·
