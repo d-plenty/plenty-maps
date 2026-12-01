@@ -17,7 +17,7 @@ Your location, searches, saved places, lists, tracks, Home and Work, and setting
 
 ## Sharing, syncing and backups
 
-Nothing is shared unless you do it, and you choose exactly what's included. Phone-to-phone sync happens directly between the two devices on your Wi-Fi or hotspot, never through a server. Pairing uses a secret inside the QR code; every sync after that proves both devices know it and is encrypted with it. Paired devices find each other with mDNS (the same way printers are found), only while the app is open. Backups and folder sync go only to the folder or server you choose.
+Nothing is shared unless you do it, and you choose exactly what's included. Phone-to-phone sync happens directly between the two devices on your Wi-Fi or hotspot, never through a server. Pairing uses a secret inside the QR code; every sync after that proves both devices know it and is encrypted with it. Paired devices find each other with mDNS (the same way printers are found), only while the app is open. Backups and folder sync go only to the folder or server you choose. Those files aren't encrypted by Plenty Maps, so anyone who can open that folder can read them: pick a folder only you (and your other devices) can reach. A WebDAV address has to be https:// unless the server is on your own network, so your password is never sent in the open.
 
 **Android Auto (beta):** the map and directions are drawn by Plenty Maps on your phone and shown on the car's screen through the Android Auto app. Plenty Maps sends nothing about your trips anywhere.
 
