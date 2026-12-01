@@ -1,0 +1,39 @@
+name: Old page moved
+# Plenty Maps used to have its own F-Droid repo here. It now lives in the Plenty Apps repo with every other Plenty app,
+# so this page just points people there.
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/pages.yml']
+permissions:
+  pages: write
+  id-token: write
+jobs:
+  pages:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - name: Build the page
+        run: |
+          mkdir -p site/fdroid
+          for f in site/index.html site/fdroid/index.html; do cat > "$f" <<'HTML'
+          <!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+          <title>Plenty Maps has moved</title>
+          <meta http-equiv="refresh" content="0; url=https://d-plenty.github.io/plenty-fdroid/maps/">
+          <link rel="canonical" href="https://d-plenty.github.io/plenty-fdroid/maps/"></head>
+          <body style="font-family:system-ui,sans-serif;max-width:600px;margin:40px auto;padding:0 20px;line-height:1.5">
+          <h1>Plenty Maps has moved</h1>
+          <p>Plenty Maps is now in the Plenty Apps F-Droid repo, with every other Plenty app. Same app, same signing key.</p>
+          <p><a href="https://d-plenty.github.io/plenty-fdroid/maps/">Go to Plenty Maps</a></p>
+          <p>If you added the old Plenty Maps repo to F-Droid, remove it and add the Plenty Apps repo instead.</p>
+          </body></html>
+          HTML
+          done
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: site
+      - id: deploy
+        uses: actions/deploy-pages@v4
