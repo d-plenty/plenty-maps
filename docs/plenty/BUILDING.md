@@ -6,7 +6,7 @@
 app/            Plenty Maps: every screen and feature (Kotlin, Jetpack Compose)
 engine/         The CoMaps map engine, a Git submodule pinned to one CoMaps commit (unchanged)
 tools/plenty/   Plenty map colours (applied to the engine's styles at build time) and CI helpers
-fdroid/         Metadata for the Plenty Maps F-Droid repository
+(F-Droid: Plenty Maps is in the Plenty Apps repo, d-plenty/plenty-fdroid)
 ```
 
 The engine's Android library (`engine/android/sdk`) is included as the Gradle module `:sdk`. Its library versions are read
