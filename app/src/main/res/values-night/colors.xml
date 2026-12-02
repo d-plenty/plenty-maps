@@ -10,14 +10,14 @@
   <color name="divider">#1EFFFFFF</color>
 
   <!-- Backgrounds -->
-  <color name="bg_window">#FF32363A</color>
+  <color name="bg_window">#FF10140F</color>
   <color name="bg_primary">#37653F</color>
-  <color name="bg_cards">#FF3C4044</color>
+  <color name="bg_cards">#FF1D231C</color>
   <color name="bg_panel">@color/bg_window</color>
   <color name="bg_primary_dark">#FF588157</color>
   <color name="bg_app">#10140F</color>
 
-  <color name="bg_menu">#CC2D3237</color>
+  <color name="bg_menu">#E61D231C</color>
 
   <color name="bg_statusbar">#004120</color>
 

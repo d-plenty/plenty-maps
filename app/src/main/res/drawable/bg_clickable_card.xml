@@ -1,15 +1,22 @@
 <?xml version="1.0" encoding="utf-8"?>
-<ripple
-  xmlns:android="http://schemas.android.com/apk/res/android"
-  android:color="?colorControlHighlight">
-  <item>
-    <shape>
-      <solid android:color="?appBackground" />
-    </shape>
-  </item>
-  <item android:id="@android:id/mask">
-    <shape>
-      <solid android:color="@android:color/white" />
-    </shape>
-  </item>
-</ripple>
+<!-- Plenty: list rows (saved places, lists, tracks) as rounded cards on the page, like the Plenty settings cards -->
+<inset xmlns:android="http://schemas.android.com/apk/res/android"
+  android:insetLeft="12dp"
+  android:insetRight="12dp"
+  android:insetTop="3dp"
+  android:insetBottom="3dp">
+  <ripple android:color="?colorControlHighlight">
+    <item>
+      <shape>
+        <solid android:color="?cardBackground" />
+        <corners android:radius="16dp" />
+      </shape>
+    </item>
+    <item android:id="@android:id/mask">
+      <shape>
+        <solid android:color="@android:color/white" />
+        <corners android:radius="16dp" />
+      </shape>
+    </item>
+  </ripple>
+</inset>
