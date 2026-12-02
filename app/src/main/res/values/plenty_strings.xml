@@ -127,4 +127,7 @@
   <string name="pm_comaps_also">Also thanks to</string>
   <string name="pm_comaps_organic">Organic Maps, where CoMaps began</string>
   <string name="pm_osm_title">OpenStreetMap account</string>
+  <string name="pm_search_hint">Search Plenty Maps</string>
+  <string name="pm_nav_avoid_none">None</string>
+  <string name="pm_nav_avoid_some">Some</string>
 </resources>

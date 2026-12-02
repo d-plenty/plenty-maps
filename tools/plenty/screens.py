@@ -56,7 +56,7 @@ def to_map():
         pkg, act = top_package()
         if pkg == PKG and act.endswith("MwmActivity"):
             r = dump()
-            if find(r, "Search Plenty Maps") is not None:
+            if any(n.get("resource-id", "").endswith("btn_search_card") for n in nodes(r)):
                 return
         if pkg != PKG:
             start()
