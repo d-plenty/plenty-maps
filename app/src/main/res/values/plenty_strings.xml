@@ -68,4 +68,11 @@
   <string name="plenty_bin_list">A list of saved places</string>
   <string name="plenty_bin_track">A track</string>
   <string name="plenty_bin_place">A saved place</string>
+  <string name="pm_sync_places">Saved places</string>
+  <string name="pm_household">Share lists with the household</string>
+  <string name="pm_household_desc">Pick which of your lists everyone on your Plenty Connect server can see. Lists others share show up in Saved as "… · Household".</string>
+  <string name="pm_household_label">Your lists</string>
+  <string name="pm_household_none">You haven\'t made any lists yet.</string>
+  <string name="pm_household_note">Shared lists are view-only for others: they change them on their own phone. Your other lists still go to your server (as a backup and on its web page), private to you.</string>
+  <string name="pm_household_join">Join your household\'s Plenty Connect server first (Settings, Plenty Connect).</string>
 </resources>

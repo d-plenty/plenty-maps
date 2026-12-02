@@ -1227,6 +1227,9 @@ public class MwmActivity extends BaseMwmFragmentActivity
   protected void onResume()
   {
     super.onResume();
+    // Plenty: saved places with Plenty Connect (when joined; at most every 15 minutes)
+    family.plenty.maps.PlentyMapsSync.INSTANCE.maybeSync(this, false, null);
+    family.plenty.bin.PlentyBin.INSTANCE.tellIfPending(this);
     ThemeSwitcher.INSTANCE.restart(mMapController.isRenderingActive());
     refreshSearchToolbar();
     setFullscreen(isFullscreen());
