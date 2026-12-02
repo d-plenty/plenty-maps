@@ -66,4 +66,7 @@
   <color name="transport">#2F6499</color>
   <color name="water">#0A6074</color>
   <color name="plenty_tile_soft">#337CBC7B</color>
+  <color name="plenty_field_text">#FFEEF2EC</color>
+  <color name="plenty_field_hint">#FF9AA597</color>
+  <color name="plenty_field_icon">#FFC5CEC2</color>
 </resources>

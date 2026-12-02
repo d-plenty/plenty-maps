@@ -21,7 +21,7 @@
     android:layout_width="48dp"
     android:layout_height="48dp"
     android:background="?selectableItemBackgroundBorderless"
-    app:tint="?iconTint"
+    app:tint="@color/plenty_field_icon"
     app:srcCompat="@drawable/ic_arrow_back"
     android:scaleType="center"
     android:contentDescription="@string/back"/>
@@ -38,6 +38,8 @@
     android:textAlignment="viewStart"
     android:inputType="text"
     android:padding="@dimen/margin_half_plus"
+    android:textColor="@color/plenty_field_text"
+    android:textColorHint="@color/plenty_field_hint"
     android:textCursorDrawable="@drawable/cursor_drawable" />
 
   <com.google.android.material.progressindicator.CircularProgressIndicator
@@ -61,7 +63,7 @@
     android:background="?selectableItemBackgroundBorderless"
     android:contentDescription="@string/clear_the_search"
     android:scaleType="center"
-    app:tint="?iconTint"
+    app:tint="@color/plenty_field_icon"
     app:srcCompat="@drawable/ic_close"/>
 
   <com.google.android.material.imageview.ShapeableImageView

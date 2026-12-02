@@ -96,8 +96,8 @@
 
   <!-- Plenty: the search field is a rounded white field in the bar, with dark text -->
   <style name="MwmTextAppearance.Toolbar.Search">
-    <item name="android:textColor">?android:textColorPrimary</item>
-    <item name="android:textColorHint">?android:textColorSecondary</item>
+    <item name="android:textColor">@color/plenty_field_text</item>
+    <item name="android:textColorHint">@color/plenty_field_hint</item>
     <item name="android:textSize">17sp</item>
   </style>
 

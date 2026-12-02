@@ -263,6 +263,9 @@ def main():
         shot(f"{out}/1-{name}.png")
         say(f"- {name}: " + ("opened" if ok else "**button not found**"))
         note_crash(name)
+        # the keyboard, then the screen itself
+        shell("input keyevent KEYCODE_BACK")
+        time.sleep(1)
         shell("input keyevent KEYCODE_BACK")
         time.sleep(1)
     # Settings and each of its pages
