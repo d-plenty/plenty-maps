@@ -14,4 +14,18 @@
   <string name="plenty_place_clear">Clear %1$s</string>
   <string name="plenty_place_no_location">Your location isn\'t known yet. Turn on location, or pick another way.</string>
   <string name="plenty_place_none_saved">You haven\'t saved any places yet.</string>
+  <string name="plenty_restore_title">Restore from a backup</string>
+  <string name="plenty_restore_how">Pick the folder with your backup: a copy of Plenty Maps or CoMaps from another phone (its "files" folder), or a folder of saved-place files. Maps you\'d already downloaded come in so you don\'t download them again, and so do your saved places and tracks (.kml, .kmz, .gpx).</string>
+  <string name="plenty_restore_pick">Pick the folder</string>
+  <string name="plenty_restore_copying">Copying your maps and places… Big maps take a minute.</string>
+  <string name="plenty_restore_done">Brought in %1$d maps and %2$d files of saved places. Your places appear once the map opens.</string>
+  <string name="plenty_restore_nothing">There were no maps or saved places in that folder. You can try another one later in Settings, or download maps from the menu.</string>
+  <string name="plenty_restore_failed">That folder couldn\'t be read. Try another one, or start fresh.</string>
+  <string name="plenty_restore_adding">Adding saved places from %1$d files…</string>
+  <string name="plenty_welcome_restore_title">Start with what you have?</string>
+  <string name="plenty_welcome_restore_body">If you\'ve used Plenty Maps or CoMaps before, bring in your downloaded maps and saved places from a backup folder, and you\'re ready straight away. Or start fresh: the world map (about 50 MB) downloads next, then you choose the areas you want.</string>
+  <string name="plenty_welcome_restore_fresh">Download the world map</string>
+  <string name="plenty_welcome_restore_yes">Restore from a backup</string>
+  <string name="plenty_welcome_maps_title">Maps come from CoMaps</string>
+  <string name="plenty_welcome_maps">Maps download from the CoMaps map servers (or your own household server), which sees only which map file is asked for. Searching, directions and navigation work entirely on your phone.</string>
 </resources>

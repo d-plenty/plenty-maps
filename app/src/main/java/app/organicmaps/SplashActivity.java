@@ -52,6 +52,8 @@ public class SplashActivity extends AppCompatActivity
   @NonNull
   private final Runnable mInitCoreDelayedTask = this::init;
 
+  private boolean mWelcomeShown;
+
   @Override
   protected void onCreate(@Nullable Bundle savedInstanceState)
   {
@@ -90,6 +92,18 @@ public class SplashActivity extends AppCompatActivity
     super.onResume();
     if (mCanceled)
       return;
+    // Plenty: the welcome (what Plenty Maps is, our privacy promise, restore or start fresh) comes first, once
+    if (!family.plenty.welcome.PlentyWelcome.INSTANCE.done(this))
+    {
+      if (!mWelcomeShown)
+      {
+        mWelcomeShown = true;
+        family.plenty.welcome.PlentyWelcome.INSTANCE.maybeShow(this);
+      }
+      else
+        finish(); // backed out of the welcome
+      return;
+    }
     if (!Config.isLocationRequested() && !LocationUtils.checkLocationPermission(this))
     {
       Logger.d(TAG, "Requesting location permissions");
