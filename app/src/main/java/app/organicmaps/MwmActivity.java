@@ -310,6 +310,9 @@ public class MwmActivity extends BaseMwmFragmentActivity
     if (!Map.isEngineCreated())
       throw new AssertionError("Must be called with initialized Drape");
 
+    // Plenty: saved places and tracks brought in by "Restore from a backup" on first start
+    family.plenty.maps.PlentyRestore.INSTANCE.importPending(this);
+
     final Intent intent = getIntent();
     if (intent == null || intent.getBooleanExtra(EXTRA_CONSUMED, false))
       return;

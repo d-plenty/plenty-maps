@@ -380,6 +380,12 @@
         android:screenOrientation="fullUser"
         android:windowSoftInputMode="stateAlwaysHidden|adjustPan"/>
 
+    <!-- Plenty: restore maps and saved places from a folder (first start) -->
+    <activity
+        android:name="family.plenty.maps.PlentyRestoreActivity"
+        android:exported="false"
+        android:theme="@style/Plenty.Transparent" />
+
     <activity-alias
         android:name="${applicationId}.ManageSpaceActivity"
         android:exported="true"

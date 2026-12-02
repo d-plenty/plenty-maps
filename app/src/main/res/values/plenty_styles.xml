@@ -25,4 +25,12 @@
     <item name="android:textColor">?android:textColorSecondary</item>
     <item name="android:importantForAccessibility">no</item>
   </style>
+  <!-- Plenty: screens that are only a dialog over what's behind -->
+  <style name="Plenty.Transparent" parent="Theme.Material3.DayNight.NoActionBar">
+    <item name="android:windowIsTranslucent">true</item>
+    <item name="android:windowBackground">@android:color/transparent</item>
+    <item name="android:windowNoTitle">true</item>
+    <item name="android:backgroundDimEnabled">false</item>
+    <item name="colorPrimary">@color/base_accent</item>
+  </style>
 </resources>
