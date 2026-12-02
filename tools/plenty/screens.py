@@ -63,7 +63,11 @@ def to_map():
             continue
         shell("input keyevent KEYCODE_BACK")
         time.sleep(1.2)
+    STACKS.append(shell("dumpsys activity activities | grep -E 'Hist #|topResumedActivity' | head -12"))
     start()
+
+
+STACKS = []
 
 
 def type_text(words):
@@ -467,6 +471,17 @@ def main():
     if not ANRS:
         say("None.")
     say()
+    say("## Couldn't get back to the map (activity stacks)")
+    say("```")
+    for st in STACKS[:5]:
+        say(st)
+        say("--")
+    say("```")
+    say("## Activity manager (Plenty Maps)")
+    say("```")
+    say("\n".join(l for l in adb("logcat", "-d", "-s", "ActivityTaskManager:I", "ActivityManager:I", "WindowManager:W", timeout=120).splitlines()
+                   if PKG in l)[-8000:])
+    say("```")
     say("## App log (warnings and errors)")
     say("```")
     pid = shell(f"pidof {PKG}").strip()
