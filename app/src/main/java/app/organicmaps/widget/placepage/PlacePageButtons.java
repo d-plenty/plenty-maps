@@ -109,7 +109,7 @@ public final class PlacePageButtons extends Fragment implements Observer<List<Pl
     LayoutInflater inflater = LayoutInflater.from(requireContext());
     View parent = inflater.inflate(R.layout.place_page_button, mButtonsContainer, false);
 
-    ShapeableImageView icon = parent.findViewById(R.id.icon);
+    android.widget.ImageView icon = parent.findViewById(R.id.icon);
     MaterialTextView title = parent.findViewById(R.id.title);
 
     title.setText(current.getTitle());
@@ -127,7 +127,7 @@ public final class PlacePageButtons extends Fragment implements Observer<List<Pl
     // for where a route starts and ends
     if (current.getType() == ButtonType.ROUTE_TO)
     {
-      icon.setBackgroundResource(R.drawable.plenty_round_tile_accent);
+      parent.findViewById(R.id.icon_tile).setBackgroundResource(R.drawable.plenty_round_tile_accent);
       icon.setImageResource(R.drawable.plenty_ic_directions);
       icon.setImageTintList(android.content.res.ColorStateList.valueOf(androidx.core.content.ContextCompat.getColor(requireContext(), R.color.plenty_on_accent)));
     }
