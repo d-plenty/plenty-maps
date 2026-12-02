@@ -32,6 +32,7 @@ public class WalkingOptionsFragment extends Fragment
   {
     View root = inflater.inflate(R.layout.fragment_walking_options, container, false);
     initViews(root);
+    family.plenty.maps.PlentyRows.cards(root);
     return root;
   }
 
