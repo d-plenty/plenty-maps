@@ -126,4 +126,5 @@
   <string name="pm_comaps_code">CoMaps source code</string>
   <string name="pm_comaps_also">Also thanks to</string>
   <string name="pm_comaps_organic">Organic Maps, where CoMaps began</string>
+  <string name="pm_osm_title">OpenStreetMap account</string>
 </resources>

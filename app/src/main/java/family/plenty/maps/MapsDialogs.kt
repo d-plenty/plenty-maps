@@ -1,0 +1,51 @@
+package family.plenty.maps
+
+import android.app.Activity
+import android.view.View
+import android.view.ViewGroup
+import android.widget.ArrayAdapter
+import android.widget.TextView
+import androidx.appcompat.app.AlertDialog
+import family.plenty.ui.PlentyUi
+import family.plenty.ui.showPlenty
+import org.fossify.commons.extensions.getProperTextColor
+
+/**
+ * Dialogs in the Plenty look wherever they open (the map or the Plenty settings pages): a rounded card in the
+ * page's colours, the words in the page's text colour, the main button filled with the accent colour.
+ */
+object MapsDialogs {
+    fun builder(activity: Activity): AlertDialog.Builder = AlertDialog.Builder(activity)
+
+    /** A list to pick one from, with an optional Cancel. */
+    fun list(activity: Activity, title: String, items: List<String>, pick: (Int) -> Unit): AlertDialog {
+        val text = activity.getProperTextColor()
+        val pad = PlentyUi.dp(activity, 24)
+        val adapter = object : ArrayAdapter<String>(activity, android.R.layout.simple_list_item_1, items) {
+            override fun getView(position: Int, convertView: View?, parent: ViewGroup): View {
+                val v = super.getView(position, convertView, parent) as TextView
+                v.setTextColor(text)
+                v.textSize = 16f
+                v.setPadding(pad, v.paddingTop, pad, v.paddingBottom)
+                return v
+            }
+        }
+        return builder(activity)
+            .setTitle(title)
+            .setAdapter(adapter) { _, i -> pick(i) }
+            .setNegativeButton(android.R.string.cancel, null)
+            .showPlenty(activity)
+    }
+
+    /** A message with a main button and an optional second one. */
+    fun message(
+        activity: Activity, title: String, message: String, yes: String, onYes: () -> Unit,
+        no: String? = null, onNo: () -> Unit = {}, cancelable: Boolean = true,
+    ): AlertDialog {
+        val b = builder(activity).setTitle(title).setMessage(message).setCancelable(cancelable)
+            .setPositiveButton(yes) { _, _ -> onYes() }
+        if (no != null) b.setNegativeButton(no) { _, _ -> onNo() }
+        if (cancelable) b.setOnCancelListener { onNo() }
+        return b.showPlenty(activity)
+    }
+}

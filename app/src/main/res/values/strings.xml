@@ -428,8 +428,8 @@
     <string name="wikimedia_commons">Wikimedia Commons</string>
     <string name="p2p_your_location">Your location</string>
     <string name="p2p_start">Start</string>
-    <string name="p2p_from_here">Route from</string>
-    <string name="p2p_to_here">Route to</string>
+    <string name="p2p_from_here">Start from here</string>
+    <string name="p2p_to_here">Directions</string>
     <string name="p2p_only_from_current">Navigation is only available from your current location</string>
     <string name="p2p_reroute_from_current">Do you want to plan a route from your current location?</string>
     <!-- Edit open hours/set time and minutes dialog -->
@@ -481,12 +481,12 @@
     <!-- Used on the place page for the last checked date, eg. "Existence confirmed two weeks ago" -->
     <string name="existence_confirmed_time_ago">Existence confirmed %s</string>
     <string name="edit_opening_hours">Edit business hours</string>
-    <string name="no_osm_account">Don\'t have an OpenStreetMap account?</string>
-    <string name="register_at_openstreetmap">Register at OpenStreetMap</string>
-    <string name="login">Login</string>
+    <string name="no_osm_account">New to OpenStreetMap?</string>
+    <string name="register_at_openstreetmap">Create an OpenStreetMap account</string>
+    <string name="login">Sign in</string>
     <!-- Status message indicating that user did not login to OSM profile yet. -->
     <string name="not_signed_in">Not signed in</string>
-    <string name="login_osm">Login to OpenStreetMap</string>
+    <string name="login_osm">Sign in to OpenStreetMap</string>
     <string name="logout">Log out</string>
     <string name="edit_place">Edit place</string>
     <string name="add_language">Add a language</string>
@@ -531,9 +531,8 @@
     <!-- Text in About and OSM Login screens. First %@ is replaced by a local, human readable date. -->
     <string name="osm_presentation">Community-created OpenStreetMap data as of %s. Learn more about how to edit and update the map at OpenStreetMap.org</string>
     <!-- OSM explanation on Android login screen -->
-    <string name="login_osm_presentation">OpenStreetMap.org (OSM) is a community project to build a free and open map. It\'s the main source of map data in Plenty Maps and works similar to Wikipedia. You can add or edit places and they become available to millions of users all over the World.
-\nJoin the community and help to make a better map for everyone!</string>
-    <string name="login_to_make_edits_visible">Create an OpenStreetMap account or log in to publish your map edits to the world</string>
+    <string name="login_osm_presentation">OpenStreetMap is a free map made by people everywhere, a bit like Wikipedia. It\'s where Plenty Maps gets its map. When you add a shop or fix an opening time, it\'s shared with millions of people.\n\nSigning in is optional. Plenty Maps works the same without it.</string>
+    <string name="login_to_make_edits_visible">Sign in so the places you add and fix show up for everyone.</string>
     <!-- Downloaded 10 **of** 20 <- it is that "of" -->
     <string name="downloader_of">%1$d of %2$d</string>
     <string name="download_over_mobile_header">Download over a cellular network connection?</string>
