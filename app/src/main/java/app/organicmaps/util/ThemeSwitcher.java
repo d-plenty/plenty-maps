@@ -24,10 +24,16 @@ public enum ThemeSwitcher
   private static final long PHONE_CHECK_INTERVAL_MS = 5 * 1000;
   private String mLastPhoneTheme = null;
 
-  /** The phone's own dark theme setting (the system's, not this app's, which is set to match the map). */
-  private static boolean phoneIsDark()
+  /** Set while "Follow phone" is on: the app itself is left to follow the phone's dark theme. */
+  private boolean mFollowPhone = false;
+
+  /**
+   * The phone's own dark theme setting. With Follow phone the app's night mode is set to follow the system, so
+   * the application's own configuration is the phone's.
+   */
+  private boolean phoneIsDark()
   {
-    return (android.content.res.Resources.getSystem().getConfiguration().uiMode
+    return (mContext.getApplicationContext().getResources().getConfiguration().uiMode
             & android.content.res.Configuration.UI_MODE_NIGHT_MASK) == android.content.res.Configuration.UI_MODE_NIGHT_YES;
   }
 
@@ -50,6 +56,15 @@ public enum ThemeSwitcher
         // Plenty: "Follow phone" goes light or dark with the phone itself (checked often, as the app's own
         // night mode hides the phone's change from it)
         UiThread.runLater(mAutoThemeChecker, PHONE_CHECK_INTERVAL_MS);
+        if (!mFollowPhone)
+        {
+          // let the app follow the phone again (it was set to light or dark to match the map)
+          mFollowPhone = true;
+          UiModeManager ui = (UiModeManager) mContext.getSystemService(Context.UI_MODE_SERVICE);
+          if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S)
+            ui.setApplicationNightMode(UiModeManager.MODE_NIGHT_AUTO);
+          AppCompatDelegate.setDefaultNightMode(AppCompatDelegate.MODE_NIGHT_FOLLOW_SYSTEM);
+        }
         theme = phoneIsDark() ? Config.UiTheme.NIGHT : Config.UiTheme.DEFAULT;
         if (theme.equals(mLastPhoneTheme) && theme.equals(Config.UiTheme.getCurrent()))
           return;
@@ -102,7 +117,14 @@ public enum ThemeSwitcher
     String oldTheme = Config.UiTheme.getCurrent();
 
     MapAppearance mapAppearance;
-    if (Config.UiTheme.isNight(theme))
+    final boolean followPhone = ThemeUtils.isAutoTheme() && !(RoutingController.get().isNavigating() && ThemeUtils.isNavAutoTheme());
+    if (!followPhone)
+      mFollowPhone = false;
+    if (followPhone)
+    {
+      mapAppearance = Config.UiTheme.isNight(theme) ? MapAppearance.Dark : MapAppearance.Light;
+    }
+    else if (Config.UiTheme.isNight(theme))
     {
       if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S)
         uiModeManager.setApplicationNightMode(UiModeManager.MODE_NIGHT_YES);
