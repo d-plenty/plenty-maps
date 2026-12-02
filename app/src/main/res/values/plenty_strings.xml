@@ -3,4 +3,15 @@
   <string name="plenty_search_here">Search here</string>
   <string name="plenty_explore">Explore</string>
   <string name="plenty_saved">Saved</string>
+  <string name="plenty_home">Home</string>
+  <string name="plenty_work">Work</string>
+  <string name="plenty_place_tap_to_set">Tap to set</string>
+  <string name="plenty_place_directions">Tap for directions</string>
+  <string name="plenty_place_set">Set %1$s</string>
+  <string name="plenty_place_here">Where I am now</string>
+  <string name="plenty_place_map_centre">The middle of the map</string>
+  <string name="plenty_place_saved">One of my saved places</string>
+  <string name="plenty_place_clear">Clear %1$s</string>
+  <string name="plenty_place_no_location">Your location isn\'t known yet. Turn on location, or pick another way.</string>
+  <string name="plenty_place_none_saved">You haven\'t saved any places yet.</string>
 </resources>

@@ -91,6 +91,7 @@ import app.organicmaps.sdk.MapRenderingListener;
 import app.organicmaps.sdk.PlacePageActivationListener;
 import app.organicmaps.sdk.Router;
 import app.organicmaps.sdk.bookmarks.data.BookmarkManager;
+import app.organicmaps.sdk.bookmarks.data.FeatureId;
 import app.organicmaps.sdk.bookmarks.data.MapObject;
 import app.organicmaps.sdk.display.DisplayChangedListener;
 import app.organicmaps.sdk.display.DisplayManager;
@@ -313,6 +314,18 @@ public class MwmActivity extends BaseMwmFragmentActivity
     if (intent == null || intent.getBooleanExtra(EXTRA_CONSUMED, false))
       return;
     intent.putExtra(EXTRA_CONSUMED, true);
+
+    // Plenty: directions to Home, Work or another place of yours (from Saved)
+    if (intent.hasExtra(family.plenty.maps.PlentyPlaces.EXTRA_ROUTE_LAT))
+    {
+      final double lat = intent.getDoubleExtra(family.plenty.maps.PlentyPlaces.EXTRA_ROUTE_LAT, 0);
+      final double lon = intent.getDoubleExtra(family.plenty.maps.PlentyPlaces.EXTRA_ROUTE_LON, 0);
+      final String name = intent.getStringExtra(family.plenty.maps.PlentyPlaces.EXTRA_ROUTE_NAME);
+      RoutingController.get().prepare(
+          MwmApplication.from(this).getLocationHelper().getMyPosition(),
+          MapObject.createMapObject(FeatureId.EMPTY, MapObject.API_POINT, name == null ? "" : name, "", lat, lon));
+      return;
+    }
 
     final long categoryId = intent.getLongExtra(EXTRA_CATEGORY_ID, -1);
     final long bookmarkId = intent.getLongExtra(EXTRA_BOOKMARK_ID, -1);

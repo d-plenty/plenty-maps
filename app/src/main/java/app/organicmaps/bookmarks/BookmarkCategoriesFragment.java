@@ -131,6 +131,9 @@ public class BookmarkCategoriesFragment extends BaseMwmRecyclerFragment<Bookmark
   {
     super.onViewCreated(view, savedInstanceState);
 
+    // Plenty: Home and Work at the top
+    family.plenty.maps.PlentyPlaces.INSTANCE.bind(requireActivity(), view);
+
     getAdapter().setOnClickListener(this);
     getAdapter().setOnLongClickListener(this);
     getAdapter().setOnMoreClickListener(this);
