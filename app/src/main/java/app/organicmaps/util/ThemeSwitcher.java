@@ -21,6 +21,15 @@ public enum ThemeSwitcher
   INSTANCE;
 
   private static final long CHECK_INTERVAL_MS = 30 * 60 * 1000;
+  private static final long PHONE_CHECK_INTERVAL_MS = 5 * 1000;
+  private String mLastPhoneTheme = null;
+
+  /** The phone's own dark theme setting (the system's, not this app's, which is set to match the map). */
+  private static boolean phoneIsDark()
+  {
+    return (android.content.res.Resources.getSystem().getConfiguration().uiMode
+            & android.content.res.Configuration.UI_MODE_NIGHT_MASK) == android.content.res.Configuration.UI_MODE_NIGHT_YES;
+  }
 
   private final Runnable mAutoThemeChecker = new Runnable() {
     @Override
@@ -31,10 +40,20 @@ public enum ThemeSwitcher
       UiThread.cancelDelayedTasks(mAutoThemeChecker);
 
       String theme;
-      if (navAuto || ThemeUtils.isAutoTheme())
+      if (navAuto)
       {
         UiThread.runLater(mAutoThemeChecker, CHECK_INTERVAL_MS);
         theme = calcAutoTheme();
+      }
+      else if (ThemeUtils.isAutoTheme())
+      {
+        // Plenty: "Follow phone" goes light or dark with the phone itself (checked often, as the app's own
+        // night mode hides the phone's change from it)
+        UiThread.runLater(mAutoThemeChecker, PHONE_CHECK_INTERVAL_MS);
+        theme = phoneIsDark() ? Config.UiTheme.NIGHT : Config.UiTheme.DEFAULT;
+        if (theme.equals(mLastPhoneTheme) && theme.equals(Config.UiTheme.getCurrent()))
+          return;
+        mLastPhoneTheme = theme;
       }
       else
       {
@@ -68,6 +87,7 @@ public enum ThemeSwitcher
     String theme = Config.UiTheme.getUiThemeSettings();
     if (ThemeUtils.isAutoTheme() || ThemeUtils.isNavAutoTheme())
     {
+      mLastPhoneTheme = null;
       mAutoThemeChecker.run();
       return;
     }

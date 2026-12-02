@@ -123,7 +123,18 @@ public final class PlacePageButtons extends Fragment implements Observer<List<Pl
     else
       // Plenty: every button's icon in the accent colour, on its soft round tile
       tint = androidx.appcompat.R.attr.colorAccent;
-    icon.setImageDrawable(Graphics.tint(getContext(), current.getIcon(), tint));
+    // Plenty: Directions stands out (a filled accent tile, like the main button everywhere else); clear icons
+    // for where a route starts and ends
+    if (current.getType() == ButtonType.ROUTE_TO)
+    {
+      icon.setBackgroundResource(R.drawable.plenty_round_tile_accent);
+      icon.setImageResource(R.drawable.plenty_ic_directions);
+      icon.setImageTintList(android.content.res.ColorStateList.valueOf(androidx.core.content.ContextCompat.getColor(requireContext(), R.color.plenty_on_accent)));
+    }
+    else if (current.getType() == ButtonType.ROUTE_FROM)
+      icon.setImageDrawable(Graphics.tint(getContext(), R.drawable.plenty_ic_start_here, tint));
+    else
+      icon.setImageDrawable(Graphics.tint(getContext(), current.getIcon(), tint));
     parent.setOnClickListener((view) -> {
       if (current.getType() == ButtonType.MORE)
         showMoreBottomSheet();

@@ -171,5 +171,6 @@
   <color name="plenty_field_text">#FF1B2A1E</color>
   <color name="plenty_field_hint">#FF6B7568</color>
   <color name="plenty_field_icon">#FF4A5547</color>
+  <color name="plenty_on_accent">#FFFFFFFF</color>
 </resources>
 
