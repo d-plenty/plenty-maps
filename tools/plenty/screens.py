@@ -52,7 +52,7 @@ def start():
 
 def to_map():
     """Back to the map itself: Back out of whatever is open on top of it (settings, lists, a place)."""
-    for _ in range(8):
+    for _ in range(12):
         pkg, act = top_package()
         if pkg == PKG and act.endswith("MwmActivity"):
             r = dump()
@@ -339,7 +339,7 @@ def main():
     for mode in ("light", "dark"):
         say(f"## More screens ({mode})")
         shell("cmd uimode night " + ("yes" if mode == "dark" else "no"))
-        time.sleep(3)
+        time.sleep(10)  # Plenty Maps notices within a few seconds and redraws
         to_map()
         time.sleep(2)
         tag = "4" if mode == "light" else "5"
