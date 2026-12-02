@@ -133,7 +133,9 @@ def find(root, text):
 
 
 def tap_text(text, wait=1.5):
-    n = find(dump(), text)
+    r = dump()
+    # a button that says it (or holds words that do), before any other words that happen to match
+    n = next((x for x in nodes(r) if x.get("clickable") == "true" and text.lower() in label(x).lower()), None) or find(r, text)
     if n is None:
         return False
     tap(n)
@@ -221,9 +223,11 @@ def main():
     for k in range(8):
         r = dump()
         hit = None
+        clickable = [n for n in nodes(r) if n.get("clickable") == "true" and n.get("package") == PKG or
+                     n.get("clickable") == "true" and n.get("package", "").startswith("com.android.permissioncontroller")]
         for word in ["Download", "Accept", "Agree", "Continue", "Allow", "OK", "Got it", "Next", "Done", "Start"]:
-            n = find(r, word)
-            if n is not None and n.get("clickable") in ("true", None):
+            n = next((x for x in clickable if word.lower() in label(x).lower()), None)
+            if n is not None:
                 hit = (word, n)
                 break
         if hit is None:
