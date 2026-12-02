@@ -2484,7 +2484,8 @@ public class MwmActivity extends BaseMwmFragmentActivity
 
   private void onOpenSettings()
   {
-    Intent intent = new Intent(this, SettingsActivity.class);
+    // Plenty: Plenty's settings screen, the same as every Plenty app (CoMaps' pages open from it)
+    Intent intent = new Intent(this, family.plenty.maps.MapsSettingsActivity.class);
     mSettingsLauncher.launch(intent);
   }
 
