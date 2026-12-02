@@ -67,7 +67,7 @@ jobs:
           set -o pipefail
           # The engine's own lint is skipped: it needs files only a full engine build makes.
           ./gradlew --continue :app:compileReleaseKotlin :app:compileReleaseJavaWithJavac :app:lintRelease \
-            -x :sdk:lintAnalyzeRelease -x :sdk:lintAnalyzeReleaseUnitTest 2>&1 | tee build.log
+            -x :sdk:lintAnalyzeRelease 2>&1 | tee build.log
 
       - name: Save the result for checking
         if: always()
