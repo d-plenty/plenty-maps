@@ -15,7 +15,12 @@ object PlentyMaps {
         PlentyMapsShare.setUpBin()
         PlentyWelcome.privacyNote = app.getString(R.string.plenty_welcome_maps_title) to app.getString(R.string.plenty_welcome_maps)
         PlentyWelcome.privacyUrl = PRIVACY_URL
-        PlentyWelcome.offerJoin = false
+        // the welcome's last step joins Plenty Connect (or says Welcome back, if another Plenty app is joined)
+        PlentyWelcome.offerJoin = true
+        PlentyWelcome.connectKinds = listOf(PlentyMapsSync.PLACES to app.getString(R.string.pm_sync_places))
+        // background sync at the phone's interval (the same for every Plenty app), soon after changes
+        family.plenty.connect.ConnectSync.register(app) { c, force, done -> PlentyMapsSync.maybeSync(c, force, done) }
+        family.plenty.connect.Connect.onLeft = { c -> PlentyMapsSync.forget(c) }
         PlentyWelcome.restore = PlentyWelcome.Restore(
             title = app.getString(R.string.plenty_welcome_restore_title),
             body = app.getString(R.string.plenty_welcome_restore_body),
