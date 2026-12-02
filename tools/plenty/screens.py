@@ -229,7 +229,8 @@ def main():
             # the button that says just that first, then one that starts with it; never a tick box
             plain = [x for x in clickable if not x.get("class", "").endswith("CheckBox") and x.get("checkable") != "true"]
             n = next((x for x in plain if label(x).lower() == word.lower()), None) or \
-                next((x for x in plain if label(x).lower().startswith(word.lower())), None)
+                next((x for x in plain if label(x).lower().startswith(word.lower())), None) or \
+                next((x for x in plain if word.lower() in label(x).lower()), None)
             if n is not None:
                 hit = (word, n)
                 break
