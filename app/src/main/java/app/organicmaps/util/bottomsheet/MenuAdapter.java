@@ -49,6 +49,19 @@ public class MenuAdapter extends RecyclerView.Adapter<MenuAdapter.ViewHolder>
     iv.setImageResource(item.iconRes);
     viewHolder.getContainer().setOnClickListener((v) -> onMenuItemClick(item));
     viewHolder.getTitleTextView().setText(item.titleRes);
+    // Plenty: a line about what each menu item does
+    final MaterialTextView sub = viewHolder.itemView.findViewById(R.id.bottom_sheet_menu_item_sub);
+    final int about = family.plenty.maps.PlentyMenu.INSTANCE.about(item.titleRes);
+    if (sub != null)
+    {
+      if (about != 0)
+      {
+        sub.setText(about);
+        sub.setVisibility(View.VISIBLE);
+      }
+      else
+        sub.setVisibility(View.GONE);
+    }
     MaterialTextView badge = viewHolder.getBadgeTextView();
     if (item.badgeCount > 0)
     {

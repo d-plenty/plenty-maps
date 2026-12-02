@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Plenty: Home or Work as a round tile in the bar along the bottom (PlentyPlaces.bind fills it in) -->
+<LinearLayout
+  xmlns:android="http://schemas.android.com/apk/res/android"
+  xmlns:app="http://schemas.android.com/apk/res-auto"
+  style="@style/Plenty.QuickTile">
+  <FrameLayout style="@style/Plenty.QuickTileCircle" android:background="@drawable/plenty_round_tile">
+    <ImageView
+      android:id="@+id/plenty_place_icon"
+      style="@style/Plenty.QuickTileIcon"
+      app:tint="@android:color/white" />
+  </FrameLayout>
+  <TextView android:id="@+id/plenty_place_title" style="@style/Plenty.QuickTileLabel" />
+  <TextView android:id="@+id/plenty_place_subtitle" style="@style/Plenty.QuickTileSub" />
+</LinearLayout>

@@ -21,13 +21,16 @@
     <include
       layout="@layout/plenty_search_card"
       android:layout_width="match_parent"
-      android:layout_height="wrap_content" />
+      android:layout_height="56dp"
+      android:layout_marginHorizontal="4dp"
+      android:layout_marginTop="6dp" />
     <include
       layout="@layout/map_buttons_layers"
       android:layout_width="wrap_content"
       android:layout_height="wrap_content"
       android:layout_gravity="end"
-      android:layout_marginTop="@dimen/margin_half" />
+      android:layout_marginTop="12dp"
+      android:layout_marginEnd="4dp" />
   </LinearLayout>
   <include
     layout="@layout/map_status_track_recording"

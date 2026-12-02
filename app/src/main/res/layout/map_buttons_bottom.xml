@@ -1,35 +1,50 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Plenty: the bar along the bottom: Explore (the map), Saved (lists, places, tracks) and Menu. -->
+<!-- Plenty: the card along the bottom of the map: Home and Work (tap to go, hold to change), Saved and Menu.
+     Rounded at the top like a sheet; it runs under the phone's navigation bar. -->
 <LinearLayout
   xmlns:android="http://schemas.android.com/apk/res/android"
   xmlns:app="http://schemas.android.com/apk/res-auto"
   android:id="@+id/map_buttons_bottom"
   android:layout_width="match_parent"
   android:layout_height="wrap_content"
-  android:background="?cardBackground"
-  android:elevation="8dp"
-  android:orientation="horizontal"
-  android:paddingTop="6dp"
-  android:paddingBottom="6dp">
+  android:background="@drawable/plenty_sheet_top"
+  android:elevation="12dp"
+  android:orientation="vertical"
+  android:paddingHorizontal="8dp">
+  <View
+    android:layout_width="36dp"
+    android:layout_height="4dp"
+    android:layout_gravity="center_horizontal"
+    android:layout_marginTop="2dp"
+    android:background="@drawable/plenty_sheet_handle"
+    android:importantForAccessibility="no" />
   <LinearLayout
-    android:id="@+id/btn_explore"
-    style="@style/Plenty.BottomBarItem"
-    android:contentDescription="@string/plenty_explore">
-    <ImageView style="@style/Plenty.BottomBarIcon" app:srcCompat="@drawable/ic_explore" app:tint="?colorAccent" />
-    <TextView style="@style/Plenty.BottomBarLabel" android:text="@string/plenty_explore" android:textColor="?colorAccent" />
-  </LinearLayout>
-  <LinearLayout
-    android:id="@+id/btn_bookmarks"
-    style="@style/Plenty.BottomBarItem"
-    android:contentDescription="@string/plenty_saved">
-    <ImageView style="@style/Plenty.BottomBarIcon" app:srcCompat="@drawable/ic_bookmarks" app:tint="?iconTint" />
-    <TextView style="@style/Plenty.BottomBarLabel" android:text="@string/plenty_saved" />
-  </LinearLayout>
-  <LinearLayout
-    android:id="@+id/menu_button"
-    style="@style/Plenty.BottomBarItem"
-    android:contentDescription="@string/menu">
-    <ImageView style="@style/Plenty.BottomBarIcon" app:srcCompat="@drawable/ic_menu_open" app:tint="?iconTint" />
-    <TextView style="@style/Plenty.BottomBarLabel" android:text="@string/menu" />
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:baselineAligned="false"
+    android:orientation="horizontal"
+    android:paddingTop="6dp">
+    <include android:id="@+id/plenty_home" layout="@layout/plenty_quick_place" />
+    <include android:id="@+id/plenty_work" layout="@layout/plenty_quick_place" />
+    <LinearLayout
+      android:id="@+id/btn_bookmarks"
+      style="@style/Plenty.QuickTile"
+      android:contentDescription="@string/plenty_saved">
+      <FrameLayout style="@style/Plenty.QuickTileCircle" android:background="@drawable/plenty_round_tile_soft">
+        <ImageView style="@style/Plenty.QuickTileIcon" app:srcCompat="@drawable/ic_bookmarks" app:tint="?colorAccent" />
+      </FrameLayout>
+      <TextView style="@style/Plenty.QuickTileLabel" android:text="@string/plenty_saved" />
+      <TextView style="@style/Plenty.QuickTileSub" android:text="@string/plenty_saved_sub" />
+    </LinearLayout>
+    <LinearLayout
+      android:id="@+id/menu_button"
+      style="@style/Plenty.QuickTile"
+      android:contentDescription="@string/menu">
+      <FrameLayout style="@style/Plenty.QuickTileCircle" android:background="@drawable/plenty_round_tile_soft">
+        <ImageView style="@style/Plenty.QuickTileIcon" app:srcCompat="@drawable/ic_menu_open" app:tint="?colorAccent" />
+      </FrameLayout>
+      <TextView style="@style/Plenty.QuickTileLabel" android:text="@string/menu" />
+      <TextView style="@style/Plenty.QuickTileSub" android:text="@string/plenty_menu_sub" />
+    </LinearLayout>
   </LinearLayout>
 </LinearLayout>
