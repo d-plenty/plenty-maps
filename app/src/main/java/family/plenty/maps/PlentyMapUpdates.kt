@@ -7,6 +7,7 @@ import android.content.IntentFilter
 import android.net.ConnectivityManager
 import android.net.NetworkCapabilities
 import android.os.BatteryManager
+import app.organicmaps.R
 
 /**
  * Updating your downloaded maps by themselves (off to start with): when the app opens and CoMaps has newer maps,
