@@ -1,34 +1,35 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Android Auto (beta): shown on the phone when the car needs location permission. -->
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
+    android:background="?appBackground"
     android:gravity="center"
-    android:orientation="vertical"
-    android:padding="32dp">
+    android:orientation="vertical">
 
-  <ImageView
-      android:id="@+id/img_location"
-      android:layout_width="96dp"
-      android:layout_height="96dp"
-      android:layout_marginBottom="32dp"
-      android:contentDescription="@null"
-      android:src="@drawable/ic_location_crosshair" />
-
-  <TextView
+  <com.google.android.material.imageview.ShapeableImageView
       android:layout_width="wrap_content"
       android:layout_height="wrap_content"
+      android:layout_margin="32dp"
+      app:srcCompat="@drawable/ic_location_permission_request" />
+
+  <com.google.android.material.textview.MaterialTextView
+      android:layout_width="wrap_content"
+      android:layout_height="wrap_content"
+      android:layout_marginEnd="32dp"
+      android:layout_marginStart="32dp"
       android:text="@string/aa_request_permission_activity_text"
       android:textAlignment="center"
-      android:textAppearance="?android:attr/textAppearanceLarge"
+      android:textAppearance="@style/MwmTextAppearance.Headline4"
       android:textStyle="bold" />
 
-  <Button
+  <com.google.android.material.button.MaterialButton
       android:id="@+id/btn_grant_permissions"
+      style="@style/MwmWidget.M3.Button.Primary"
       android:layout_width="match_parent"
       android:layout_height="wrap_content"
+      android:layout_marginEnd="32dp"
+      android:layout_marginStart="32dp"
       android:layout_marginTop="24dp"
-      android:backgroundTint="@color/plenty_green"
-      android:text="@string/aa_grant_permissions"
-      android:textColor="#FFFFFF" />
+      android:text="@string/aa_grant_permissions" />
 </LinearLayout>
