@@ -71,6 +71,7 @@ class MapsSettingsActivity : BaseSimpleActivity() {
         ABOUT -> about()
         ABOUT_COMAPS -> aboutCoMaps()
         HOUSEHOLD -> household()
+        DATA -> data()
         family.plenty.settings.ConnectPage.ID -> family.plenty.settings.ConnectPage.page(
             activity = this,
             kinds = listOf(PlentyMapsSync.PLACES to s(R.string.pm_sync_places)),
@@ -109,11 +110,11 @@ class MapsSettingsActivity : BaseSimpleActivity() {
                 SettingsSection(
                     s(R.string.pm_settings_maps), listOf(
                         SettingsRow.Page(s(R.string.pm_settings_navigation), org.fossify.commons.R.drawable.plenty_ic_send, MapsPages.NAVIGATION),
-                        SettingsRow.Page(s(R.string.pref_tts_enable_title), org.fossify.commons.R.drawable.plenty_ic_bell, MapsPages.VOICE),
+                        SettingsRow.Page(s(R.string.pref_tts_enable_title), R.drawable.plenty_ic_voice, MapsPages.VOICE),
                         SettingsRow.Page(s(R.string.pm_settings_map_look), org.fossify.commons.R.drawable.plenty_ic_palette, MapsPages.MAP_LOOK),
                         SettingsRow.Page(s(R.string.pm_settings_screen), org.fossify.commons.R.drawable.plenty_ic_accessibility, MapsPages.BUTTONS),
                         SettingsRow.Page(s(R.string.pm_settings_offline), org.fossify.commons.R.drawable.plenty_ic_backup, MapsPages.OFFLINE),
-                        SettingsRow.Page(s(R.string.pm_settings_battery), org.fossify.commons.R.drawable.plenty_ic_bell, MapsPages.BATTERY),
+                        SettingsRow.Page(s(R.string.pm_settings_battery), R.drawable.plenty_ic_battery, MapsPages.BATTERY),
                     )
                 ),
                 SettingsSection(
@@ -133,10 +134,8 @@ class MapsSettingsActivity : BaseSimpleActivity() {
             syncRows = listOf(
                 SettingsRow.Page(s(R.string.pm_household), org.fossify.commons.R.drawable.plenty_ic_home, HOUSEHOLD,
                     summary = { PlentyMapsSync.shared(this).size.takeIf { it > 0 }?.toString() }),
-                SettingsRow.Action(s(R.string.plenty_restore_title), s(R.string.plenty_restore_how), icon = org.fossify.commons.R.drawable.plenty_ic_backup) { a ->
-                    a.startActivity(Intent(a, PlentyRestoreActivity::class.java))
-                },
             ),
+            dataPage = DATA,
             helpUrl = "$REPO#readme",
             aboutPage = ABOUT,
             extraHelp = listOf(
@@ -145,6 +144,18 @@ class MapsSettingsActivity : BaseSimpleActivity() {
             ),
         )
     }
+
+    /** Your data: Move your data and Export everything (the same in every app), then Maps' own saved places. */
+    private fun data() = SharedPages.yourData(this, listOf(
+        SettingsSection(s(R.string.pm_data_places), listOf(
+            SettingsRow.Action(s(R.string.pm_data_lists), s(R.string.pm_data_lists_info), icon = org.fossify.commons.R.drawable.plenty_ic_archive) { a ->
+                a.startActivity(Intent(a, app.organicmaps.bookmarks.BookmarkCategoriesActivity::class.java))
+            },
+            SettingsRow.Action(s(R.string.plenty_restore_title), s(R.string.pm_data_restore_info), icon = org.fossify.commons.R.drawable.plenty_ic_backup) { a ->
+                a.startActivity(Intent(a, PlentyRestoreActivity::class.java))
+            },
+        )),
+    ), id = DATA)
 
     /** Which of your lists the household sees (through Plenty Connect). */
     private fun household(): SettingsPage {
@@ -218,6 +229,7 @@ class MapsSettingsActivity : BaseSimpleActivity() {
         const val ABOUT = "about"
         const val ABOUT_COMAPS = "about_comaps"
         const val HOUSEHOLD = "household"
+        const val DATA = "maps_data"
         private const val REPO = "https://github.com/d-plenty/plenty-maps"
     }
 }

@@ -71,7 +71,7 @@ class MapsPages(private val a: Activity, private val redraw: () -> Unit) {
                     }),
             )),
             SettingsSection(s(R.string.pm_nav_driving), listOf(
-                SettingsRow.Page(s(R.string.pref_tts_enable_title), CR.drawable.plenty_ic_bell, VOICE,
+                SettingsRow.Page(s(R.string.pref_tts_enable_title), R.drawable.plenty_ic_voice, VOICE,
                     summary = { s(if (Config.TTS.isEnabled()) R.string.on else R.string.off) }),
                 SettingsRow.Toggle(s(R.string.pref_map_3d_title), s(R.string.pm_nav_3d_info),
                     get = { val m = Framework.Params3dMode(); safe { Framework.nativeGet3dMode(m) }; m.enabled },
@@ -159,7 +159,7 @@ class MapsPages(private val a: Activity, private val redraw: () -> Unit) {
                 Toast.makeText(a, R.string.pref_tts_no_system_tts, Toast.LENGTH_LONG).show()
             }
         })
-        return SettingsPage(VOICE, s(R.string.pref_tts_enable_title), CR.drawable.plenty_ic_bell, s(R.string.pm_voice_desc), listOf(SettingsSection(null, rows)))
+        return SettingsPage(VOICE, s(R.string.pref_tts_enable_title), R.drawable.plenty_ic_voice, s(R.string.pm_voice_desc), listOf(SettingsSection(null, rows)))
     }
 
     // ------------------------------------------------------------------ How the map looks
@@ -244,7 +244,7 @@ class MapsPages(private val a: Activity, private val redraw: () -> Unit) {
     // ------------------------------------------------------------------ Battery
 
     private fun battery() = SettingsPage(
-        BATTERY, s(R.string.pm_settings_battery), CR.drawable.plenty_ic_bell, s(R.string.pm_settings_battery_info), listOf(
+        BATTERY, s(R.string.pm_settings_battery), R.drawable.plenty_ic_battery, s(R.string.pm_settings_battery_info), listOf(
             SettingsSection(null, listOf(
                 SettingsRow.Choice(s(R.string.power_managment_title), s(R.string.pm_battery_info),
                     options = {
