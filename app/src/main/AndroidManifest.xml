@@ -380,6 +380,16 @@
         android:screenOrientation="fullUser"
         android:windowSoftInputMode="stateAlwaysHidden|adjustPan"/>
 
+    <!-- Plenty: the shared Plenty screens use the Plenty look (they're built on Fossify's) -->
+    <activity android:name="family.plenty.share.PlentyScanActivity" android:theme="@style/AppTheme" tools:node="merge" />
+    <activity android:name="family.plenty.bin.PlentyBinActivity" android:theme="@style/AppTheme" tools:node="merge" />
+    <activity android:name="family.plenty.welcome.PlentyWelcomeActivity" android:theme="@style/AppTheme" tools:node="merge" />
+    <activity android:name="family.plenty.settings.PlentySettingsFileActivity" android:theme="@style/AppTheme" tools:node="merge" />
+    <activity android:name="family.plenty.share.PlentyTransferActivity" android:theme="@style/AppTheme" tools:node="merge" />
+    <activity android:name="family.plenty.connect.ConnectJoinActivity" android:theme="@style/AppTheme" tools:node="merge" />
+    <activity android:name="org.fossify.commons.activities.LicenseActivity" android:theme="@style/AppTheme" tools:node="merge" />
+    <activity android:name="org.fossify.commons.activities.AppLockActivity" android:theme="@style/AppTheme" tools:node="merge" />
+
     <!-- Plenty: restore maps and saved places from a folder (first start) -->
     <activity
         android:name="family.plenty.maps.PlentyRestoreActivity"
