@@ -130,6 +130,9 @@ public class MwmApplication extends Application implements Application.ActivityL
 
     sInstance = this;
 
+    // Plenty: from Plenty Maps 0.2 (its own app) to CoMaps' own app: carry Home and Work over, tidy up.
+    family.plenty.maps.PlentyUpgrade.INSTANCE.run(this);
+
     PreferenceManager.setDefaultValues(this, R.xml.prefs_main, false);
     mOrganicMaps = new OrganicMaps(getApplicationContext(), BuildConfig.FLAVOR, BuildConfig.APPLICATION_ID,
                                    BuildConfig.VERSION_CODE, BuildConfig.VERSION_NAME,

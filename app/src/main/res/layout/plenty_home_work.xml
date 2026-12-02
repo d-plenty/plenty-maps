@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Plenty: Home and Work, big buttons at the top of Saved. Tap to go there; hold to change. -->
+<LinearLayout
+  xmlns:android="http://schemas.android.com/apk/res/android"
+  xmlns:app="http://schemas.android.com/apk/res-auto"
+  android:layout_width="match_parent"
+  android:layout_height="wrap_content"
+  android:orientation="horizontal"
+  android:paddingHorizontal="12dp"
+  android:paddingTop="12dp"
+  android:paddingBottom="4dp">
+  <include
+    android:id="@+id/plenty_home"
+    layout="@layout/plenty_home_work_card"
+    android:layout_width="0dp"
+    android:layout_height="wrap_content"
+    android:layout_marginEnd="6dp"
+    android:layout_weight="1" />
+  <include
+    android:id="@+id/plenty_work"
+    layout="@layout/plenty_home_work_card"
+    android:layout_width="0dp"
+    android:layout_height="wrap_content"
+    android:layout_marginStart="6dp"
+    android:layout_weight="1" />
+</LinearLayout>
