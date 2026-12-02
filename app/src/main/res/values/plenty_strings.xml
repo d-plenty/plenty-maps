@@ -1,6 +1,13 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-  <string name="plenty_search_here">Search here</string>
+  <string name="plenty_search_here">Search Plenty Maps</string>
+  <string name="plenty_saved_sub">Lists, tracks</string>
+  <string name="plenty_menu_sub">Maps, more</string>
+  <string name="plenty_menu_about_maps">Download maps for offline use, and update them</string>
+  <string name="plenty_menu_about_track">Record where you go, with distance and height</string>
+  <string name="plenty_menu_about_osm">Add a shop, a path or anything missing to OpenStreetMap</string>
+  <string name="plenty_menu_about_share">Send someone a link to where you are now</string>
+  <string name="plenty_menu_about_settings">Navigation, how the map looks, sync, your data and more</string>
   <string name="plenty_explore">Explore</string>
   <string name="plenty_saved">Saved</string>
   <string name="plenty_home">Home</string>

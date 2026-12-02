@@ -1,33 +1,58 @@
 <?xml version="1.0" encoding="utf-8"?>
+<!-- Plenty: a menu row like the Plenty settings rows: an icon on a soft round tile, a title and a line about it -->
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
   xmlns:app="http://schemas.android.com/apk/res-auto"
   xmlns:tools="http://schemas.android.com/tools"
   android:id="@+id/bottom_sheet_menu_item"
   android:layout_width="match_parent"
-  android:layout_height="@dimen/menu_list_item_height"
-  android:paddingStart="@dimen/margin_base"
-  android:paddingEnd="@dimen/margin_base"
+  android:layout_height="wrap_content"
+  android:minHeight="68dp"
+  android:background="?selectableItemBackground"
+  android:paddingStart="20dp"
+  android:paddingEnd="20dp"
+  android:paddingTop="8dp"
+  android:paddingBottom="8dp"
   android:gravity="center_vertical"
   android:orientation="horizontal">
 
-  <com.google.android.material.imageview.ShapeableImageView
-    android:id="@+id/bottom_sheet_menu_item_icon"
-    android:layout_width="@dimen/bookmark_icon_size"
-    android:layout_height="match_parent"
-    android:layout_gravity="center_vertical"
-    tools:src="@drawable/ic_menu_download"
-    app:tint="?android:textColorSecondary"/>
-  <com.google.android.material.textview.MaterialTextView
-    android:id="@+id/bottom_sheet_menu_item_text"
-    android:textAppearance="@style/MwmTextAppearance.Body1"
+  <FrameLayout
+    android:layout_width="44dp"
+    android:layout_height="44dp"
+    android:background="@drawable/plenty_round_tile_soft"
+    android:importantForAccessibility="no">
+    <com.google.android.material.imageview.ShapeableImageView
+      android:id="@+id/bottom_sheet_menu_item_icon"
+      android:layout_width="24dp"
+      android:layout_height="24dp"
+      android:layout_gravity="center"
+      tools:src="@drawable/ic_menu_download"
+      app:tint="?colorAccent"/>
+  </FrameLayout>
+  <LinearLayout
     android:layout_width="0dp"
+    android:layout_height="wrap_content"
     android:layout_weight="1"
-    android:layout_height="match_parent"
-    android:paddingStart="@dimen/margin_base"
-    android:paddingEnd="@dimen/margin_base"
-    android:gravity="center_vertical"
-    android:maxLines="1"
-    tools:text="Menu Item" />
+    android:paddingStart="16dp"
+    android:paddingEnd="8dp"
+    android:orientation="vertical">
+    <com.google.android.material.textview.MaterialTextView
+      android:id="@+id/bottom_sheet_menu_item_text"
+      android:layout_width="match_parent"
+      android:layout_height="wrap_content"
+      android:textSize="16sp"
+      android:textStyle="bold"
+      android:textColor="?android:textColorPrimary"
+      tools:text="Menu Item" />
+    <com.google.android.material.textview.MaterialTextView
+      android:id="@+id/bottom_sheet_menu_item_sub"
+      android:layout_width="match_parent"
+      android:layout_height="wrap_content"
+      android:layout_marginTop="2dp"
+      android:textSize="13sp"
+      android:textColor="?android:textColorSecondary"
+      android:visibility="gone"
+      tools:text="What it does" />
+  </LinearLayout>
   <com.google.android.material.textview.MaterialTextView
     android:id="@+id/bottom_sheet_menu_item_badge"
     style="@style/MwmWidget.Counter"

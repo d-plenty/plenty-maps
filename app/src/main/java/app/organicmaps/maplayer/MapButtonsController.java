@@ -491,6 +491,9 @@ public class MapButtonsController extends Fragment
   {
     super.onResume();
     mSearchWheel.onResume();
+    // Plenty: Home and Work in the card along the bottom (tap to go, hold to change)
+    if (mFrame.findViewById(R.id.plenty_home) != null)
+      family.plenty.maps.PlentyPlaces.INSTANCE.bind(requireActivity(), mFrame);
     updateMenuBadge();
     updateLayerButton();
     // Plenty: the bottom bar runs under the phone's navigation bar (its background fills that strip), so only
