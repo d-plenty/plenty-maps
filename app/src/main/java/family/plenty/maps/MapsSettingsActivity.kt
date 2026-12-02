@@ -28,6 +28,7 @@ class MapsSettingsActivity : BaseSimpleActivity() {
     override fun getRepositoryName() = null
 
     private lateinit var screen: PlentySettingsScreen
+    private val pages by lazy { MapsPages(this) { screen.draw() } }
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -68,6 +69,7 @@ class MapsSettingsActivity : BaseSimpleActivity() {
     private fun page(id: String): SettingsPage? = when (id) {
         PlentySettingsScreen.MAIN -> main()
         ABOUT -> about()
+        ABOUT_COMAPS -> aboutCoMaps()
         HOUSEHOLD -> household()
         family.plenty.settings.ConnectPage.ID -> family.plenty.settings.ConnectPage.page(
             activity = this,
@@ -83,7 +85,7 @@ class MapsSettingsActivity : BaseSimpleActivity() {
             },
             redraw = { screen.draw() },
         )
-        else -> SharedPages.shared(this, id) { screen.draw() }
+        else -> pages.page(id) ?: SharedPages.shared(this, id) { screen.draw() }
     }
 
     /** One of CoMaps' own settings pages, opened straight away. */
@@ -106,16 +108,12 @@ class MapsSettingsActivity : BaseSimpleActivity() {
             appSections = listOf(
                 SettingsSection(
                     s(R.string.pm_settings_maps), listOf(
-                        coMaps(R.string.pm_settings_navigation, "NavigationSettingsFragment", org.fossify.commons.R.drawable.plenty_ic_send,
-                            R.string.pm_settings_navigation_info),
-                        coMaps(R.string.pm_settings_map_look, "MapAppearanceSettingsFragment", org.fossify.commons.R.drawable.plenty_ic_palette,
-                            R.string.pm_settings_map_look_info),
-                        coMaps(R.string.pm_settings_screen, "InterfaceSettingsFragment", org.fossify.commons.R.drawable.plenty_ic_accessibility,
-                            R.string.pm_settings_screen_info),
-                        coMaps(R.string.pm_settings_offline, "DataManagementSettingsFragment", org.fossify.commons.R.drawable.plenty_ic_backup,
-                            R.string.pm_settings_offline_info),
-                        coMaps(R.string.pm_settings_battery, "PowerSettingsFragment", org.fossify.commons.R.drawable.plenty_ic_bell,
-                            R.string.pm_settings_battery_info),
+                        SettingsRow.Page(s(R.string.pm_settings_navigation), org.fossify.commons.R.drawable.plenty_ic_send, MapsPages.NAVIGATION),
+                        SettingsRow.Page(s(R.string.pref_tts_enable_title), org.fossify.commons.R.drawable.plenty_ic_bell, MapsPages.VOICE),
+                        SettingsRow.Page(s(R.string.pm_settings_map_look), org.fossify.commons.R.drawable.plenty_ic_palette, MapsPages.MAP_LOOK),
+                        SettingsRow.Page(s(R.string.pm_settings_screen), org.fossify.commons.R.drawable.plenty_ic_accessibility, MapsPages.BUTTONS),
+                        SettingsRow.Page(s(R.string.pm_settings_offline), org.fossify.commons.R.drawable.plenty_ic_backup, MapsPages.OFFLINE),
+                        SettingsRow.Page(s(R.string.pm_settings_battery), org.fossify.commons.R.drawable.plenty_ic_bell, MapsPages.BATTERY),
                     )
                 ),
                 SettingsSection(
@@ -142,10 +140,8 @@ class MapsSettingsActivity : BaseSimpleActivity() {
             helpUrl = "$REPO#readme",
             aboutPage = ABOUT,
             extraHelp = listOf(
-                coMaps(R.string.pm_settings_more, "PrivacySettingsFragment", org.fossify.commons.R.drawable.plenty_ic_lock,
-                    R.string.pm_settings_more_info),
-                coMaps(R.string.pm_settings_tinker, "AdvancedSettingsFragment", org.fossify.commons.R.drawable.plenty_ic_key,
-                    R.string.pm_settings_tinker_info),
+                SettingsRow.Page(s(R.string.pm_settings_more), org.fossify.commons.R.drawable.plenty_ic_lock, MapsPages.MORE),
+                SettingsRow.Page(s(R.string.pm_settings_tinker), org.fossify.commons.R.drawable.plenty_ic_key, MapsPages.TINKER),
             ),
         )
     }
@@ -187,12 +183,8 @@ class MapsSettingsActivity : BaseSimpleActivity() {
             SettingsSection(
                 s(R.string.pm_credits), listOf(
                     SettingsRow.Note(s(R.string.pm_credits_body)),
-                    SettingsRow.Action(s(R.string.pm_about_comaps), icon = org.fossify.commons.R.drawable.plenty_ic_info) { a ->
-                        a.startActivity(Intent(a, HelpActivity::class.java))
-                    },
-                    SettingsRow.Action(s(R.string.pm_support_comaps), icon = org.fossify.commons.R.drawable.plenty_ic_feedback) {
-                        open(it, "https://www.comaps.app/donate/")
-                    },
+                    // About CoMaps and Supporting it, on one page
+                    SettingsRow.Page(s(R.string.pm_about_comaps), org.fossify.commons.R.drawable.plenty_ic_info, ABOUT_COMAPS),
                     SettingsRow.Action(s(R.string.pm_osm_copyright), icon = org.fossify.commons.R.drawable.plenty_ic_globe) {
                         open(it, "https://www.openstreetmap.org/copyright")
                     },
@@ -201,10 +193,30 @@ class MapsSettingsActivity : BaseSimpleActivity() {
         )
     )
 
+    /** CoMaps, whose map engine and maps Plenty Maps uses: what it is, how to support it, its code and licence. */
+    private fun aboutCoMaps() = SettingsPage(
+        ABOUT_COMAPS, s(R.string.pm_about_comaps), org.fossify.commons.R.drawable.plenty_ic_info, s(R.string.pm_comaps_desc), listOf(
+            SettingsSection(null, listOf(
+                SettingsRow.Note(s(R.string.pm_comaps_body)),
+                SettingsRow.Action(s(R.string.pm_support_comaps), s(R.string.pm_support_comaps_info), icon = org.fossify.commons.R.drawable.plenty_ic_feedback) {
+                    open(it, "https://www.comaps.app/donate/")
+                },
+                SettingsRow.Action(s(R.string.pm_comaps_site), value = { "comaps.app" }) { open(it, "https://www.comaps.app/") },
+                SettingsRow.Action(s(R.string.pm_comaps_code), value = { "codeberg.org/comaps" }) { open(it, "https://codeberg.org/comaps/comaps") },
+                SettingsRow.Action(s(R.string.pm_licence), value = { "Apache-2.0" }) { open(it, "https://codeberg.org/comaps/comaps/src/branch/main/LICENSE") },
+            )),
+            SettingsSection(s(R.string.pm_comaps_also), listOf(
+                SettingsRow.Action(s(R.string.pm_comaps_organic)) { open(it, "https://organicmaps.app/") },
+                SettingsRow.Action(s(R.string.pm_osm_copyright)) { open(it, "https://www.openstreetmap.org/copyright") },
+            )),
+        )
+    )
+
     private fun open(activity: Activity, url: String) = SharedPages.openLink(activity, url)
 
     companion object {
         const val ABOUT = "about"
+        const val ABOUT_COMAPS = "about_comaps"
         const val HOUSEHOLD = "household"
         private const val REPO = "https://github.com/d-plenty/plenty-maps"
     }
