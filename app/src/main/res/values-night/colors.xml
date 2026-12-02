@@ -69,4 +69,5 @@
   <color name="plenty_field_text">#FFEEF2EC</color>
   <color name="plenty_field_hint">#FF9AA597</color>
   <color name="plenty_field_icon">#FFC5CEC2</color>
+  <color name="plenty_on_accent">#FF10140F</color>
 </resources>

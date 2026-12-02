@@ -98,8 +98,8 @@
   <string name="pm_voice_streets_info">Says the names of the streets to turn into.</string>
   <string name="pm_voice_system_info">Change the voice, or download more languages, in your phone\'s settings.</string>
   <string name="pm_look_dark_map">Dark map</string>
-  <string name="pm_look_dark_map_info">Auto follows the time of day; In navigation only darkens the map while you navigate.</string>
-  <string name="pm_look_follow_phone">Auto</string>
+  <string name="pm_look_dark_map_info">Follow phone goes light or dark with your phone\'s dark theme, like the other Plenty apps. At night when navigating darkens it only while you navigate, after sunset.</string>
+  <string name="pm_look_follow_phone">Follow phone</string>
   <string name="pm_look_buildings_info">Buildings stand up from the map when you tilt it.</string>
   <string name="pm_look_text_info">The size of names on the map. Bigger is easier to read while driving.</string>
   <string name="pm_look_text_normal">Normal</string>
