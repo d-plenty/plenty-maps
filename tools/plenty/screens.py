@@ -275,7 +275,7 @@ def main():
         pages = [label(n) for n in nodes(r) if n.get("package") == PKG and n.get("clickable") == "true" and label(n)]
         say(f"- settings: {len(pages)} rows")
         for k, page in enumerate(pages[:20]):
-            if SKIP.search(page):
+            if SKIP.search(page) or page.lower() in ("back", "navigate up", "search"):
                 continue
             if tap_text(page, wait=2):
                 shot(f"{out}/2-settings-{k + 1:02d}.png")
