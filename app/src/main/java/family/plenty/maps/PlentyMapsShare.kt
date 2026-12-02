@@ -162,7 +162,6 @@ object PlentyMapsShare {
             latch.await(10, TimeUnit.SECONDS)
             ok
         }
-        PlentyBin.opener = { a -> PlentyBin.open(a) }
     }
 
     /** Deleting a list (or a track): a copy goes to the recycle bin first, then [delete] runs. */
