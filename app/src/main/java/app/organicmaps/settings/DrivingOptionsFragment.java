@@ -32,6 +32,7 @@ public class DrivingOptionsFragment extends Fragment
   {
     View root = inflater.inflate(R.layout.fragment_driving_options, container, false);
     initViews(root);
+    family.plenty.maps.PlentyRows.cards(root);
     return root;
   }
 
