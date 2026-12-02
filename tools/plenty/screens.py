@@ -225,7 +225,7 @@ def main():
         hit = None
         clickable = [n for n in nodes(r) if n.get("clickable") == "true" and n.get("package") == PKG or
                      n.get("clickable") == "true" and n.get("package", "").startswith("com.android.permissioncontroller")]
-        for word in ["Download", "Accept", "Agree", "Continue", "Allow", "OK", "Got it", "Next", "Done", "Start"]:
+        for word in ["Download", "Not now", "Accept", "Agree", "Continue", "Allow", "OK", "Got it", "Next", "Done", "Start"]:
             # the button that says just that first, then one that starts with it; never a tick box
             plain = [x for x in clickable if not x.get("class", "").endswith("CheckBox") and x.get("checkable") != "true"]
             n = next((x for x in plain if label(x).lower() == word.lower()), None) or \
@@ -256,7 +256,7 @@ def main():
 
     # ---- The main places ----
     say("## Screens")
-    for name, text in [("search", "Search here"), ("saved", "Saved"), ("menu", "Menu")]:
+    for name, text in [("search", "Search Plenty Maps"), ("saved", "Saved"), ("menu", "Menu")]:
         start()
         time.sleep(2)
         ok = tap_text(text, wait=3)
