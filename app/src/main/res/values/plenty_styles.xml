@@ -33,4 +33,6 @@
     <item name="android:backgroundDimEnabled">false</item>
     <item name="colorPrimary">@color/base_accent</item>
   </style>
+  <!-- Plenty: the shared Plenty screens (welcome, settings pages, sharing) -->
+  <style name="AppTheme" parent="AppTheme.Base" />
 </resources>
