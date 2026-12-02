@@ -1,6 +1,7 @@
 package app.organicmaps.settings;
 
 import android.os.Bundle;
+import androidx.annotation.Nullable;
 import android.text.TextUtils;
 import androidx.fragment.app.Fragment;
 import androidx.preference.Preference;
@@ -13,10 +14,23 @@ public class SettingsActivity
     extends BaseToolbarActivity implements PreferenceFragmentCompat.OnPreferenceStartFragmentCallback,
                                            PreferenceFragmentCompat.OnPreferenceStartScreenCallback
 {
+  /** Plenty: open straight at one page (from Plenty's own settings screen): its fragment's class, and title. */
+  public static final String EXTRA_FRAGMENT = "plenty_fragment";
+  public static final String EXTRA_TITLE = "plenty_title";
+
+  @Override
+  protected void onSafeCreate(@Nullable Bundle savedInstanceState)
+  {
+    final String title = getIntent().getStringExtra(EXTRA_TITLE);
+    if (title != null)
+      setTitle(title);
+    super.onSafeCreate(savedInstanceState);
+  }
+
   @Override
   protected int getToolbarTitle()
   {
-    return R.string.settings;
+    return getIntent().getStringExtra(EXTRA_TITLE) != null ? 0 : R.string.settings;
   }
 
   @Override
@@ -26,8 +40,20 @@ public class SettingsActivity
   }
 
   @Override
+  @SuppressWarnings("unchecked")
   protected Class<? extends Fragment> getFragmentClass()
   {
+    final String page = getIntent().getStringExtra(EXTRA_FRAGMENT);
+    if (page != null && page.startsWith("app.organicmaps.settings."))
+    {
+      try
+      {
+        return (Class<? extends Fragment>) Class.forName(page);
+      }
+      catch (ClassNotFoundException ignored)
+      {
+      }
+    }
     return SettingsPrefsFragment.class;
   }
 

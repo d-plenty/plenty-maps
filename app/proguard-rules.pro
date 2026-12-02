@@ -28,3 +28,10 @@
 # R8 crypts the source line numbers in all log messages.
 # https://github.com/organicmaps/organicmaps/issues/6559#issuecomment-1812039926
 -dontoptimize
+
+# Plenty: settings pages are opened by class name (Plenty's settings screen opens CoMaps' pages directly)
+-keep class app.organicmaps.settings.** extends androidx.fragment.app.Fragment { <init>(); }
+# Plenty: the shared Plenty code reads some things by name (settings files, serialization)
+-keep class family.plenty.** { *; }
+-dontwarn org.fossify.**
+-dontwarn family.plenty.**

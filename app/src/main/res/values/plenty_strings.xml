@@ -28,4 +28,37 @@
   <string name="plenty_welcome_restore_yes">Restore from a backup</string>
   <string name="plenty_welcome_maps_title">Maps come from CoMaps</string>
   <string name="plenty_welcome_maps">Maps download from the CoMaps map servers (or your own household server), which sees only which map file is asked for. Searching, directions and navigation work entirely on your phone.</string>
+  <!-- Plenty Maps' settings screen -->
+  <string name="pm_settings_desc">How Plenty Maps looks and works, your places, and your data.</string>
+  <string name="pm_settings_maps">Maps and navigation</string>
+  <string name="pm_settings_navigation">Navigation</string>
+  <string name="pm_settings_navigation_info">Voice directions, what to avoid (tolls, ferries, motorways), speed cameras, and keeping the screen on while you drive.</string>
+  <string name="pm_settings_map_look">Map look</string>
+  <string name="pm_settings_map_look_info">Light or dark map, 3D buildings, contour lines, and what the map shows.</string>
+  <string name="pm_settings_screen">Map buttons</string>
+  <string name="pm_settings_screen_info">Zoom buttons, the extra map button, and tapping for full screen.</string>
+  <string name="pm_settings_offline">Offline maps and storage</string>
+  <string name="pm_settings_offline_info">Where maps are kept, updating them, and backups of your saved places.</string>
+  <string name="pm_settings_battery">Battery</string>
+  <string name="pm_settings_battery_info">Save power by simplifying the map when the battery\'s low.</string>
+  <string name="pm_settings_places">Your places</string>
+  <string name="pm_settings_osm">OpenStreetMap account</string>
+  <string name="pm_settings_osm_info">Sign in to fix the map and add places for everyone. Optional: Plenty Maps works without it.</string>
+  <string name="pm_settings_more">Map privacy</string>
+  <string name="pm_settings_more_info">What the map keeps (search history, recent places) and clearing it.</string>
+  <string name="pm_settings_tinker">Map engine</string>
+  <string name="pm_settings_tinker_info">For tinkerers: logs, your own map download server, and other technical settings.</string>
+  <string name="pm_not_set">Not set</string>
+  <string name="pm_set">Set</string>
+  <string name="pm_about_title">About Plenty Maps</string>
+  <string name="pm_about_desc">Plenty to explore. Free offline maps with no tracking.</string>
+  <string name="pm_version">Version</string>
+  <string name="pm_licence">Licence</string>
+  <string name="pm_source">Source code</string>
+  <string name="pm_privacy_policy">Privacy policy</string>
+  <string name="pm_credits">Thank you</string>
+  <string name="pm_credits_body">Plenty Maps is CoMaps\' app, map engine and map files, with Plenty\'s look and features on top. CoMaps grew out of Organic Maps, and the maps themselves are OpenStreetMap, made by millions of volunteers.</string>
+  <string name="pm_about_comaps">About CoMaps, help and licences</string>
+  <string name="pm_support_comaps">Support CoMaps</string>
+  <string name="pm_osm_copyright">© OpenStreetMap contributors</string>
 </resources>
