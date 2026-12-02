@@ -311,6 +311,26 @@ def main():
                     continue
                 shell("input keyevent KEYCODE_BACK")
                 time.sleep(1.5)
+        # the rest of Settings, further down
+        done = set(pages)
+        for turn in range(3):
+            shell("input swipe 540 1800 540 700 500")
+            time.sleep(1.5)
+            shot(f"{out}/2-settings-more-{turn + 1}.png")
+            r = dump()
+            more = [label(n) for n in nodes(r) if n.get("package") == PKG and n.get("clickable") == "true" and label(n)]
+            for page in more:
+                if page in done or SKIP.search(page) or page.lower() in ("back", "navigate up", "search", "search settings"):
+                    continue
+                done.add(page)
+                if tap_text(page, wait=2):
+                    safe = re.sub(r"[^a-z0-9]+", "-", page.lower())[:30]
+                    shot(f"{out}/2-settings-{safe}.png")
+                    say(f"  - {page}")
+                    if note_crash(f"settings › {page}"):
+                        break
+                    shell("input keyevent KEYCODE_BACK")
+                    time.sleep(1.5)
     else:
         say("- settings: **couldn't open**")
     say()
