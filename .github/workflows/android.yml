@@ -138,7 +138,7 @@ jobs:
           cat "$notes" > /tmp/release-notes.md
           [ -n "$fp" ] && printf '\n\nSigning certificate SHA-256: `%s`\n' "$fp" >> /tmp/release-notes.md || true
           gh release create "$GITHUB_REF_NAME" "${files[@]}" \
-            --title "Plenty Maps ${{ steps.apk.outputs.version }}" --notes-file /tmp/release-notes.md --latest
+            --title "Plenty Maps ${{ steps.apk.outputs.version }} (testing)" --notes-file /tmp/release-notes.md --latest
 
       - name: Save the build log for checking
         if: always()
