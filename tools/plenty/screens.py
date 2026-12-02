@@ -50,6 +50,27 @@ def start():
     clear_dialogs("start")
 
 
+def to_map():
+    """Back to the map itself: Back out of whatever is open on top of it (settings, lists, a place)."""
+    for _ in range(8):
+        pkg, act = top_package()
+        if pkg == PKG and act.endswith("MwmActivity"):
+            r = dump()
+            if find(r, "Search Plenty Maps") is not None:
+                return
+        if pkg != PKG:
+            start()
+            continue
+        shell("input keyevent KEYCODE_BACK")
+        time.sleep(1.2)
+    start()
+
+
+def type_text(words):
+    shell("input text " + words.replace(" ", "%s"))
+    time.sleep(3)
+
+
 def shot(path):
     clear_dialogs(os.path.basename(path))
     os.makedirs(os.path.dirname(path), exist_ok=True)
@@ -294,10 +315,92 @@ def main():
         say("- settings: **couldn't open**")
     say()
 
+    # ---- A place, directions, maps to download, layers (light, then dark) ----
+    for mode in ("light", "dark"):
+        say(f"## More screens ({mode})")
+        shell("cmd uimode night " + ("yes" if mode == "dark" else "no"))
+        time.sleep(3)
+        to_map()
+        time.sleep(2)
+        tag = "4" if mode == "light" else "5"
+        if mode == "dark":
+            shot(f"{out}/{tag}-map.png")
+            for name, text in [("saved", "Saved"), ("menu", "Menu")]:
+                to_map()
+                ok = tap_text(text, wait=3)
+                shot(f"{out}/{tag}-{name}.png")
+                say(f"- {name}: " + ("opened" if ok else "**not found**"))
+            to_map()
+            if tap_text("Menu", wait=2) and tap_text("Settings", wait=3):
+                shot(f"{out}/{tag}-settings.png")
+                if tap_text("Navigation", wait=2):
+                    shot(f"{out}/{tag}-settings-navigation.png")
+        # a place
+        to_map()
+        if tap_text("Search Plenty Maps", wait=2):
+            shot(f"{out}/{tag}-search-empty.png")
+            type_text("Townsville")
+            shot(f"{out}/{tag}-search-results.png")
+            r = dump()
+            hit = next((n for n in nodes(r) if n.get("package") == PKG and n.get("clickable") == "true"
+                        and "townsville" in label(n).lower() and n.get("class", "").endswith("EditText") is False), None)
+            if hit is not None:
+                shell("input keyevent KEYCODE_BACK")  # the keyboard
+                time.sleep(1)
+                tap(hit)
+                time.sleep(4)
+                shot(f"{out}/{tag}-place.png")
+                say("- place page: opened")
+                shell("input swipe 540 1900 540 600 600")
+                time.sleep(2)
+                shot(f"{out}/{tag}-place-full.png")
+                shell("input swipe 540 600 540 1500 600")
+                time.sleep(2)
+                if tap_text("Directions", wait=5):
+                    shot(f"{out}/{tag}-directions.png")
+                    say("- directions: opened")
+                    note_crash("directions")
+                    r = dump()
+                    opts = next((n for n in nodes(r) if n.get("resource-id", "").endswith("routing_options_btn")), None)
+                    if opts is not None:
+                        tap(opts)
+                        time.sleep(3)
+                        shot(f"{out}/{tag}-route-options.png")
+                        say("- route options: opened")
+                else:
+                    say("- directions: **button not found**")
+            else:
+                say("- place page: **no result to tap**")
+        note_crash("place")
+        # maps to download
+        to_map()
+        if tap_text("Menu", wait=2) and tap_text("Download maps", wait=4):
+            shot(f"{out}/{tag}-download-maps.png")
+            say("- download maps: opened")
+            note_crash("download maps")
+        # styles and layers
+        to_map()
+        if tap_text("Map styles and layers", wait=3):
+            shot(f"{out}/{tag}-layers.png")
+            say("- layers: opened")
+        # Saved, then the first list in it
+        to_map()
+        if tap_text("Saved", wait=3):
+            r = dump()
+            lst = next((n for n in nodes(r) if n.get("package") == PKG and n.get("resource-id", "").endswith("name")), None)
+            if lst is not None:
+                tap(lst)
+                time.sleep(3)
+                shot(f"{out}/{tag}-saved-list.png")
+                say("- a saved list: opened")
+        say()
+    shell("cmd uimode night no")
+    time.sleep(3)
+
     # ---- Every button on the map ----
     say("## Every button on the map")
     say()
-    start()
+    to_map()
     time.sleep(3)
     root = dump()
     before = signature(root)
@@ -316,8 +419,8 @@ def main():
         if SKIP.search(lab):
             say(f"- {shown}: skipped")
             continue
-        start()
-        time.sleep(2)
+        to_map()
+        time.sleep(1)
         shell(f"input tap {(b[0] + b[2]) // 2} {(b[1] + b[3]) // 2}")
         time.sleep(2.5)
         if note_crash(f"map button {shown}"):

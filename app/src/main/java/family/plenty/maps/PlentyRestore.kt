@@ -12,7 +12,7 @@ import androidx.appcompat.app.AppCompatActivity
 import app.organicmaps.R
 import app.organicmaps.sdk.bookmarks.data.BookmarkManager
 import app.organicmaps.sdk.settings.StoragePathManager
-import com.google.android.material.dialog.MaterialAlertDialogBuilder
+import family.plenty.ui.showPlenty
 import org.json.JSONObject
 import java.io.File
 
@@ -30,28 +30,25 @@ class PlentyRestoreActivity : AppCompatActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         if (savedInstanceState == null) {
-            MaterialAlertDialogBuilder(this)
-                .setTitle(R.string.plenty_restore_title)
-                .setMessage(R.string.plenty_restore_how)
-                .setPositiveButton(R.string.plenty_restore_pick) { _, _ ->
+            MapsDialogs.message(
+                this, getString(R.string.plenty_restore_title), getString(R.string.plenty_restore_how),
+                getString(R.string.plenty_restore_pick), {
                     try {
                         pick.launch(null)
                     } catch (_: Exception) {
                         finish()
                     }
-                }
-                .setNegativeButton(android.R.string.cancel) { _, _ -> finish() }
-                .setOnCancelListener { finish() }
-                .show()
+                }, getString(android.R.string.cancel), { finish() },
+            )
         }
     }
 
     private fun copy(tree: Uri) {
-        val wait = MaterialAlertDialogBuilder(this)
+        val wait = MapsDialogs.builder(this)
             .setTitle(R.string.plenty_restore_title)
             .setMessage(R.string.plenty_restore_copying)
             .setCancelable(false)
-            .show()
+            .showPlenty(this)
         Thread {
             val result = try {
                 PlentyRestore.copyFrom(applicationContext, tree)
@@ -67,12 +64,10 @@ class PlentyRestoreActivity : AppCompatActivity() {
                     result.first == 0 && result.second == 0 -> getString(R.string.plenty_restore_nothing)
                     else -> getString(R.string.plenty_restore_done, result.first, result.second)
                 }
-                MaterialAlertDialogBuilder(this)
-                    .setTitle(R.string.plenty_restore_title)
-                    .setMessage(msg)
-                    .setPositiveButton(android.R.string.ok) { _, _ -> finish() }
-                    .setOnCancelListener { finish() }
-                    .show()
+                MapsDialogs.message(
+                    this, getString(R.string.plenty_restore_title), msg, getString(android.R.string.ok), { finish() },
+                    onNo = { finish() },
+                )
             }
         }.start()
     }

@@ -27,5 +27,17 @@ object PlentyMaps {
             fresh = app.getString(R.string.plenty_welcome_restore_fresh),
             restore = app.getString(R.string.plenty_welcome_restore_yes),
         ) { activity -> activity.startActivity(Intent(activity, PlentyRestoreActivity::class.java)) }
+        // The map goes dark with the phone, like the rest of the Plenty apps (once; after that it's your choice)
+        android.os.Handler(android.os.Looper.getMainLooper()).post {
+            try {
+                val p = app.getSharedPreferences("plenty_maps", android.content.Context.MODE_PRIVATE)
+                if (!p.getBoolean("dark_follows_phone", false)) {
+                    p.edit().putBoolean("dark_follows_phone", true).apply()
+                    if (app.organicmaps.sdk.util.Config.UiTheme.getUiThemeSettings() == app.organicmaps.sdk.util.Config.UiTheme.DEFAULT)
+                        app.organicmaps.sdk.util.Config.UiTheme.setUiThemeSettings(app.organicmaps.sdk.util.Config.UiTheme.AUTO)
+                }
+            } catch (_: Throwable) {
+            }
+        }
     }
 }

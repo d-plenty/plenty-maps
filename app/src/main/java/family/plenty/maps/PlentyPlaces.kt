@@ -12,7 +12,6 @@ import app.organicmaps.MwmApplication
 import app.organicmaps.R
 import app.organicmaps.sdk.Framework
 import app.organicmaps.sdk.bookmarks.data.BookmarkManager
-import com.google.android.material.dialog.MaterialAlertDialogBuilder
 
 /**
  * Home and Work: two places of your own, shown as big buttons at the top of Saved. Tap one to get directions
@@ -99,9 +98,7 @@ object PlentyPlaces {
         )
         val isSet = get(activity, which) != null
         if (isSet) options.add(activity.getString(R.string.plenty_place_clear, name))
-        MaterialAlertDialogBuilder(activity)
-            .setTitle(activity.getString(R.string.plenty_place_set, name))
-            .setItems(options.toTypedArray()) { _, i ->
+        MapsDialogs.list(activity, activity.getString(R.string.plenty_place_set, name), options) { i ->
                 when (i) {
                     0 -> {
                         val me = MwmApplication.from(activity).locationHelper.myPosition
@@ -122,9 +119,7 @@ object PlentyPlaces {
                         done()
                     }
                 }
-            }
-            .setNegativeButton(android.R.string.cancel, null)
-            .show()
+        }
     }
 
     private fun pickSaved(activity: Activity, which: String, done: () -> Unit) {
@@ -143,13 +138,12 @@ object PlentyPlaces {
             return
         }
         found.sortBy { it.name.lowercase() }
-        MaterialAlertDialogBuilder(activity)
-            .setTitle(activity.getString(R.string.plenty_place_set, title(activity, which)))
-            .setItems(found.map { it.name.ifBlank { "${"%.4f".format(it.lat)}, ${"%.4f".format(it.lon)}" } }.toTypedArray()) { _, i ->
-                set(activity, which, found[i])
-                done()
-            }
-            .setNegativeButton(android.R.string.cancel, null)
-            .show()
+        MapsDialogs.list(
+            activity, activity.getString(R.string.plenty_place_set, title(activity, which)),
+            found.map { it.name.ifBlank { "${"%.4f".format(it.lat)}, ${"%.4f".format(it.lon)}" } },
+        ) { i ->
+            set(activity, which, found[i])
+            done()
+        }
     }
 }
