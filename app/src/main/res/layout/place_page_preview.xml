@@ -45,6 +45,8 @@
         android:hyphenationFrequency="fullFast"
         android:maxLines="@integer/pp_title_lines"
         android:textAppearance="@style/MwmTextAppearance.Title"
+        android:textSize="23sp"
+        android:textStyle="bold"
         android:focusable="true"
         tools:background="#C0800000"
         tools:ignore="UnusedAttribute"
