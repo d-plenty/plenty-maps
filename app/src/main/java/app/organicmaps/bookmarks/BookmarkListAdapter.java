@@ -66,7 +66,15 @@ public class BookmarkListAdapter extends RecyclerView.Adapter<Holders.BaseBookma
 
     boolean hasDescription()
     {
-      return (!mDataSource.getData().getAnnotation().isEmpty() || !mDataSource.getData().getDescription().isEmpty());
+      // Plenty: only when there's something to read (an empty "<p></p>" from another app showed an empty Notes header)
+      return hasText(mDataSource.getData().getAnnotation()) || hasText(mDataSource.getData().getDescription());
+    }
+
+    private boolean hasText(String html)
+    {
+      if (html == null || html.trim().isEmpty())
+        return false;
+      return !app.organicmaps.util.Utils.fromHtml(html).toString().trim().isEmpty();
     }
 
     void invalidate()

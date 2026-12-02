@@ -134,4 +134,11 @@
   <string name="pm_data_lists">Your lists and tracks</string>
   <string name="pm_data_lists_info">Bring in places from a KML, KMZ or GPX file, or save all of them to one</string>
   <string name="pm_data_restore_info">From a backup of Plenty Maps, CoMaps or Organic Maps: your downloaded maps, saved places and tracks</string>
+  <string name="pm_update_maps">Update maps by themselves</string>
+  <string name="pm_update_maps_info">When newer maps are out (CoMaps makes them about every week), your downloaded maps update when you open Plenty Maps. Never on mobile data.</string>
+  <string name="pm_update_off">Off</string>
+  <string name="pm_update_wifi">On Wi-Fi</string>
+  <string name="pm_update_wifi_charging">On Wi-Fi while charging</string>
+  <string name="pm_updating_maps">Updating %d maps in the background</string>
+  <string name="pm_search_contact">A contact\'s address</string>
 </resources>

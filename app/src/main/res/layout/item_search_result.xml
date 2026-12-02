@@ -5,9 +5,12 @@
   xmlns:tools="http://schemas.android.com/tools"
   android:layout_width="match_parent"
   android:layout_height="wrap_content"
-  android:background="?selectableItemBackground"
+  android:background="@drawable/bg_clickable_card"
   android:minHeight="@dimen/search_item_height"
-  android:padding="@dimen/margin_half_double_plus"
+  android:paddingStart="28dp"
+  android:paddingEnd="28dp"
+  android:paddingTop="16dp"
+  android:paddingBottom="16dp"
   tools:background="#20FF0000">
 
   <com.google.android.material.textview.MaterialTextView

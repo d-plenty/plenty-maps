@@ -97,14 +97,20 @@
       android:layout_gravity="bottom|center"
       android:layout_margin="@dimen/margin_base"/>
 
-    <com.google.android.material.floatingactionbutton.FloatingActionButton
+    <!-- Plenty: says what it does (directions to a contact's address), instead of an unlabelled round button -->
+    <com.google.android.material.floatingactionbutton.ExtendedFloatingActionButton
       android:id="@+id/open_contact_picker"
       android:layout_width="wrap_content"
       android:layout_height="wrap_content"
-      style="@style/MwmWidget.M3.FAB.Primary"
       android:layout_gravity="bottom|end"
       android:layout_margin="@dimen/margin_base"
-      app:srcCompat="@drawable/ic_contacts"/>
+      android:text="@string/pm_search_contact"
+      android:textAllCaps="false"
+      android:textStyle="bold"
+      app:backgroundTint="?colorSecondary"
+      android:textColor="?colorOnSecondary"
+      app:iconTint="?colorOnSecondary"
+      app:icon="@drawable/ic_contacts"/>
 
   </androidx.coordinatorlayout.widget.CoordinatorLayout>
 </FrameLayout>
