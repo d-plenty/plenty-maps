@@ -2,7 +2,6 @@ plugins {
     alias(libs.plugins.android.application) apply false
     alias(libs.plugins.android.library) apply false
     alias(libs.plugins.kotlin.android) apply false
-    alias(plenty.plugins.kotlin.compose) apply false
 }
 
 // Plenty Maps version. Raising it on main publishes a release (see .github/workflows/android.yml). versionCode keeps climbing from the old 0.x releases so updates install over them.

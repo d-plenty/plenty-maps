@@ -56,6 +56,12 @@ jobs:
       - name: Apply the Plenty map colours
         run: python3 tools/plenty/apply_palette.py engine
 
+      - name: Configure the engine
+        working-directory: engine
+        env:
+          SKIP_MAP_DOWNLOAD: "1"
+        run: ./configure.sh
+
       - name: Compile and lint
         run: |
           set -o pipefail
