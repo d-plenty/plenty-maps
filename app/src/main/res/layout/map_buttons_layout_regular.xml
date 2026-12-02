@@ -8,36 +8,40 @@
   android:clipChildren="false"
   android:clipToPadding="false"
   tools:background="@color/bg_primary">
-  <androidx.constraintlayout.widget.ConstraintLayout
+  <!-- Plenty: a search card across the top, like other map apps -->
+  <LinearLayout
     android:id="@+id/map_buttons_top"
-    android:layout_width="wrap_content"
+    android:layout_width="match_parent"
     android:layout_height="wrap_content"
     android:layout_alignParentTop="true"
-    android:layout_alignParentLeft="true"
     android:clipChildren="false"
     android:clipToPadding="false"
+    android:orientation="vertical"
     android:padding="@dimen/nav_frame_padding">
+    <include
+      layout="@layout/plenty_search_card"
+      android:layout_width="match_parent"
+      android:layout_height="wrap_content" />
     <include
       layout="@layout/map_buttons_layers"
       android:layout_width="wrap_content"
       android:layout_height="wrap_content"
-      android:layout_alignParentBottom="true"
-      app:layout_constraintStart_toStartOf="parent"
-      app:layout_constraintTop_toTopOf="parent" />
-  </androidx.constraintlayout.widget.ConstraintLayout>
+      android:layout_gravity="end"
+      android:layout_marginTop="@dimen/margin_half" />
+  </LinearLayout>
   <include
     layout="@layout/map_status_track_recording"
     android:layout_width="wrap_content"
     android:layout_height="wrap_content"
-    android:layout_alignParentTop="true"
-    android:layout_alignParentEnd="true"
+    android:layout_below="@id/map_buttons_top"
+    android:layout_alignParentStart="true"
     android:layout_margin="@dimen/nav_frame_padding" />
   <androidx.constraintlayout.widget.ConstraintLayout
     android:id="@+id/map_buttons_inner_right"
     android:layout_width="wrap_content"
     android:layout_height="match_parent"
     android:layout_marginTop="@dimen/action_bar_extended_height"
-    android:layout_marginBottom="@dimen/nav_menu_height"
+    android:layout_above="@id/map_buttons_bottom"
     android:layout_alignParentEnd="true"
     android:clipChildren="false"
     android:clipToPadding="false"
