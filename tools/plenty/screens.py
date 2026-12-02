@@ -2,12 +2,12 @@
 """
 Screenshot check for Plenty Maps, run by the "screens" workflow on an Android emulator.
 
-It walks through setup, opens every screen in light, dark and true black, and then taps every
-button on every screen (in light) to see what it does: opens something, changes something,
-opens another app, does nothing, or crashes. Everything goes in <out>/report.md.
+Since 0.4.0 Plenty Maps is CoMaps' own app with Plenty's changes, so this goes through it like a person:
+starts it, gets through first start (world map download), then opens the map, Search, Saved, Menu and every
+Settings page, taking a screenshot of each, and taps every button on the map screen to see what it does.
+Any crash is caught with its stack trace. Everything goes in <out>/report.md.
 
 Usage: screens.py <apk> <out dir>
-Needs an app built with -Pscreenshots (see app/src/main/java/family/plenty/maps/ui/ScreenshotHook.kt).
 """
 import os
 import re
@@ -17,15 +17,7 @@ import time
 import xml.etree.ElementTree as ET
 
 PKG = "family.plenty.maps"
-ACT = PKG + "/.MainActivity"
-
-SETTINGS = ["data", "sync", "navigation", "display", "offline", "notifications", "accessibility",
-            "advanced", "about", "support"]
-SCREENS = ["browsemaps", "voice", "data", "export", "import", "backups", "clearhistory", "deleteall",
-           "permissions", "sync", "pair", "foldersync", "legend", "textsize", "maplanguage", "storage",
-           "mapserver", "logs", "sharelocation", "addplace", "osm"]
-HOME = ["home", "home/saved", "home/menu", "home/search", "home/measure"]
-ROUTES = HOME + ["settings"] + ["settings/" + p for p in SETTINGS] + ["offline"] + ["screen/" + s for s in SCREENS]
+ACT = PKG + "/app.organicmaps.SplashActivity"
 
 # Never tapped by the button check: they'd wipe the test data, or are the system's own buttons.
 SKIP = re.compile(r"delete|clear|erase|reset|remove|forget|sign out|log out|cancel all|unpair|stop sharing", re.I)
@@ -51,13 +43,11 @@ def shell(cmd, timeout=60):
     return adb("shell", cmd, timeout=timeout)
 
 
-def start(**extras):
-    args = ["shell", "am", "start", "-n", ACT]
-    for k, v in extras.items():
-        args += ["--es", "plenty_" + k, v]
-    adb(*args)
-    time.sleep(0.5)
-    clear_dialogs(extras.get("open", "start"))
+def start():
+    """Opens Plenty Maps from the launcher, or brings it back to the front."""
+    adb("shell", "am", "start", "-n", ACT)
+    time.sleep(1)
+    clear_dialogs("start")
 
 
 def shot(path):
@@ -189,207 +179,158 @@ def main():
         print(line)
         report.append(line)
 
+    def note_crash(where):
+        c = crashes()
+        if c.strip():
+            say(f"### CRASH: {where}")
+            say("```")
+            say(c.strip()[-8000:])
+            say("```")
+            adb("logcat", "-b", "crash", "-c")
+            shot(f"{out}/crash-{len(report)}.png")
+            return True
+        return False
+
     adb("wait-for-device")
     for _ in range(60):
         if shell("getprop sys.boot_completed").strip() == "1":
             break
         time.sleep(5)
-    # The emulator is slow to settle after booting: hide system "not responding" boxes and give it a minute.
     shell("settings put global hide_error_dialogs 1")
     time.sleep(60)
     clear_dialogs("boot")
     adb("install", "-r", "-g", apk, timeout=300)
-    for p in ["ACCESS_FINE_LOCATION", "ACCESS_COARSE_LOCATION", "POST_NOTIFICATIONS", "CAMERA"]:
+    for p in ["ACCESS_FINE_LOCATION", "ACCESS_COARSE_LOCATION", "POST_NOTIFICATIONS"]:
         shell(f"pm grant {PKG} android.permission.{p}")
     adb("emu", "geo", "fix", str(TOWNSVILLE[0]), str(TOWNSVILLE[1]))
     adb("logcat", "-b", "crash", "-c")
+    adb("logcat", "-c")
 
-    say("# Plenty Maps screenshot check")
+    say("# Plenty Maps screen check")
     say()
     say(f"- device: {shell('getprop ro.product.model').strip()}, Android {shell('getprop ro.build.version.release').strip()}")
     say(f"- app: {shell(f'dumpsys package {PKG} | grep versionName').strip()}")
     say()
 
-    # ---- Setup, page by page ----
-    say("## Setup")
-    adb("shell", "am", "start", "-n", ACT)
-    time.sleep(8)
-    start(setup="again", theme="light")
-    time.sleep(3)
-    steps = [("welcome", "Get started"), ("privacy", "I agree"), ("location", "Allow location"),
-             ("maps", "Download and continue"), ("updates", "Yes, update on Wi-Fi")]
-    for i, (page, button) in enumerate(steps):
-        if page == "maps":
-            # Give it a moment to find where the emulator "is" (Townsville).
-            for _ in range(20):
-                r = dump()
-                if find(r, "(where you are)") is not None or find(r, "couldn't find") is not None:
-                    break
-                time.sleep(1)
-        time.sleep(1)
-        shot(f"{out}/setup/{i + 1}-{page}.png")
-        ok = tap_text(button, wait=3)
-        say(f"- {i + 1}. {page}: tapped “{button}”" + ("" if ok else " — **button not found**"))
-    time.sleep(3)
-    shot(f"{out}/setup/6-after.png")
-
-    # Wait for the maps from setup, so the map has something to show.
-    say()
-    say("Waiting for the maps from setup to download…")
-    for _ in range(90):
-        files = shell(f"ls -R /sdcard/Android/data/{PKG}/files 2>/dev/null")
-        if "World.mwm" in files and not re.search(r"\.(downloading|resume)", files):
-            break
-        time.sleep(10)
-    files = shell(f"ls -R /sdcard/Android/data/{PKG}/files 2>/dev/null")
-    have = sorted(set(re.findall(r"([\w ]+)\.mwm\b", files)))
-    say("- maps on the phone: " + (", ".join(have) if have else "none"))
-    say()
-
-    # ---- Every screen, in every theme ----
-    for theme in ["light", "dark", "black"]:
-        say(f"## Screens ({theme})")
-        start(theme=theme, open="home")
-        time.sleep(3)
-        for i, route in enumerate(ROUTES):
-            start(open=route)
-            time.sleep(3 if route.startswith("home") else 2)
-            shot(f"{out}/{theme}/{i + 1:02d}-{name_of(route)}.png")
-        # A place card (Townsville), a dropped pin and the route planner.
-        start(open="home")
-        time.sleep(2)
-        adb("shell", "am", "start", "-a", "android.intent.action.VIEW", "-d",
-            f"geo:{TOWNSVILLE[1]},{TOWNSVILLE[0]}?z=16", "-n", ACT)
-        time.sleep(5)
-        shot(f"{out}/{theme}/90-place-card.png")
-        start(open="home")
-        time.sleep(2)
-        size = re.findall(r"(\d+)x(\d+)", shell("wm size"))
-        w, h = (int(size[-1][0]), int(size[-1][1])) if size else (1080, 2400)
-        shell(f"input swipe {w // 2} {h // 2} {w // 2} {h // 2} 1200")
-        time.sleep(4)
-        shot(f"{out}/{theme}/91-dropped-pin.png")
-        start(open="home")
-        time.sleep(2)
-        adb("shell", "am", "start", "-a", "family.plenty.maps.action.DIRECTIONS", "-n", ACT)
-        time.sleep(4)
-        shot(f"{out}/{theme}/92-directions.png")
-        # The maps browser with a search.
-        start(open="screen/browsemaps")
-        time.sleep(2)
+    # ---- First start ----
+    say("## First start")
+    start()
+    time.sleep(15)
+    shot(f"{out}/01-first-start.png")
+    note_crash("first start")
+    for k in range(8):
         r = dump()
-        field = next((n for n in nodes(r) if n.get("class", "").endswith("EditText")), None)
-        if field is not None:
-            tap(field)
-            time.sleep(1)
-            shell("input text Queensland")
-            time.sleep(3)
-            shot(f"{out}/{theme}/93-browse-search.png")
-            shell("input keyevent KEYCODE_BACK")
-        # Continent, then country.
-        start(open="screen/browsemaps")
+        hit = None
+        for word in ["Download", "Accept", "Agree", "Continue", "Allow", "OK", "Got it", "Next", "Done", "Start"]:
+            n = find(r, word)
+            if n is not None and n.get("clickable") in ("true", None):
+                hit = (word, n)
+                break
+        if hit is None:
+            break
+        say(f"- tapped “{label(hit[1]) or hit[0]}”")
+        tap(hit[1])
+        time.sleep(4)
+        shot(f"{out}/02-first-start-{k + 1}.png")
+        note_crash(f"first start, after “{hit[0]}”")
+    say("Waiting for the world map…")
+    for _ in range(60):
+        files = shell(f"ls -R /sdcard/Android/data/{PKG}/files 2>/dev/null")
+        if "World.mwm" in files:
+            break
+        time.sleep(5)
+    time.sleep(10)
+    start()
+    time.sleep(5)
+    shot(f"{out}/03-map.png")
+    note_crash("map")
+    say()
+
+    # ---- The main places ----
+    say("## Screens")
+    for name, text in [("search", "Search here"), ("saved", "Saved"), ("menu", "Menu")]:
+        start()
         time.sleep(2)
-        if tap_text("Oceania", wait=2):
-            shot(f"{out}/{theme}/94-browse-oceania.png")
-            if tap_text("Australia", wait=2):
-                shot(f"{out}/{theme}/95-browse-australia.png")
-        say(f"- {len(ROUTES) + 6} screenshots in `{theme}/`")
-        say()
-    start(theme="light", open="home")
+        ok = tap_text(text, wait=3)
+        shot(f"{out}/1-{name}.png")
+        say(f"- {name}: " + ("opened" if ok else "**button not found**"))
+        note_crash(name)
+        shell("input keyevent KEYCODE_BACK")
+        time.sleep(1)
+    # Settings and each of its pages
+    start()
     time.sleep(2)
-
-    c = crashes()
-    if c.strip():
-        say("## Crashes while opening screens")
-        say("```")
-        say(c[-6000:])
-        say("```")
-        adb("logcat", "-b", "crash", "-c")
-
-    # ---- Every button on every screen ----
-    say("## Every button")
-    say()
-    say("Each screen is opened fresh, then each button on the first screenful is tapped once. "
-        "“No visible change” is worth a look: the button may do nothing (or it's a switch the check can't read).")
-    say()
-    dead = []
-    for route in ROUTES:
-        start(open=route)
-        time.sleep(3)
-        root = dump()
-        if root is None:
-            say(f"### {route}\n\n- couldn't read the screen\n")
-            continue
-        before = signature(root)
-        seen, buttons = set(), []
-        for n in nodes(root):
-            if n.get("package") != PKG or n.get("clickable") != "true" or n.get("enabled") != "true":
+    if tap_text("Menu", wait=2) and tap_text("Settings", wait=3):
+        shot(f"{out}/2-settings.png")
+        note_crash("settings")
+        r = dump()
+        pages = [label(n) for n in nodes(r) if n.get("package") == PKG and n.get("clickable") == "true" and label(n)]
+        say(f"- settings: {len(pages)} rows")
+        for k, page in enumerate(pages[:20]):
+            if SKIP.search(page):
                 continue
-            lab = label(n)
-            b = bounds(n)
-            if not b or b[3] - b[1] < 8:
-                continue
-            key = (lab, b)
-            if key in seen:
-                continue
-            seen.add(key)
-            buttons.append((lab, b))
-        say(f"### {route} ({len(buttons)} buttons)")
-        say()
-        for k, (lab, b) in enumerate(buttons):
-            shown = lab or f"(no label, at {b[0]},{b[1]})"
-            if SKIP.search(lab):
-                say(f"- {shown}: skipped")
-                continue
-            start(open=route)
-            time.sleep(2.5)
-            shell(f"input tap {(b[0] + b[2]) // 2} {(b[1] + b[3]) // 2}")
-            time.sleep(2.5)
-            pkg, act = top_package()
-            crash = crashes()
-            if crash.strip():
-                say(f"- {shown}: **CRASH**")
-                say("  ```")
-                for line in crash.strip().splitlines()[:25]:
-                    say("  " + line)
-                say("  ```")
-                shot(f"{out}/buttons/crash-{name_of(route)}-{k}.png")
-                adb("logcat", "-b", "crash", "-c")
-                adb("shell", "am", "start", "-n", ACT)
-                time.sleep(6)
-                continue
-            if pkg != PKG:
-                say(f"- {shown}: opens {pkg}")
+            if tap_text(page, wait=2):
+                shot(f"{out}/2-settings-{k + 1:02d}.png")
+                say(f"  - {page}")
+                if note_crash(f"settings › {page}"):
+                    start()
+                    tap_text("Menu", wait=2)
+                    tap_text("Settings", wait=3)
+                    continue
                 shell("input keyevent KEYCODE_BACK")
-                time.sleep(1)
-                if top_package()[0] != PKG:
-                    adb("shell", "am", "start", "-n", ACT)
-                    time.sleep(2)
-                continue
+                time.sleep(1.5)
+    else:
+        say("- settings: **couldn't open**")
+    say()
+
+    # ---- Every button on the map ----
+    say("## Every button on the map")
+    say()
+    start()
+    time.sleep(3)
+    root = dump()
+    before = signature(root)
+    buttons, seen = [], set()
+    for n in nodes(root):
+        if n.get("package") != PKG or n.get("clickable") != "true" or n.get("enabled") != "true":
+            continue
+        lab, b = label(n), bounds(n)
+        if not b or b[3] - b[1] < 8 or (lab, b) in seen:
+            continue
+        seen.add((lab, b))
+        buttons.append((lab, b))
+    dead = []
+    for k, (lab, b) in enumerate(buttons):
+        shown = lab or f"(no label, at {b[0]},{b[1]})"
+        if SKIP.search(lab):
+            say(f"- {shown}: skipped")
+            continue
+        start()
+        time.sleep(2)
+        shell(f"input tap {(b[0] + b[2]) // 2} {(b[1] + b[3]) // 2}")
+        time.sleep(2.5)
+        if note_crash(f"map button {shown}"):
+            continue
+        pkg, act = top_package()
+        if pkg != PKG:
+            say(f"- {shown}: opens {pkg}")
+        else:
             after = signature(dump())
             if after == before:
                 say(f"- {shown}: no visible change")
-                dead.append(f"{route}: {shown}")
-                shot(f"{out}/buttons/nochange-{name_of(route)}-{k}.png")
+                dead.append(shown)
             else:
-                new = [t for t in after if t not in before][:4]
-                say(f"- {shown}: changes the screen" + (f" (shows: {' · '.join(new)})" if new else ""))
-            shell("input keyevent KEYCODE_BACK")
-            time.sleep(0.5)
-        say()
+                say(f"- {shown}: changes the screen")
+        shot(f"{out}/3-button-{k + 1:02d}.png")
+        shell("input keyevent KEYCODE_BACK")
+        time.sleep(0.5)
+    say()
 
     say("## Plenty Maps not responding")
     say()
     for a in ANRS:
         say(f"- {a}")
     if not ANRS:
-        say("None.")
-    say()
-    say("## Buttons with no visible change")
-    say()
-    for d in dead:
-        say(f"- {d}")
-    if not dead:
         say("None.")
     say()
     say("## App log (warnings and errors)")
