@@ -167,7 +167,7 @@
   <color name="car_speed_sign_background_night">#FFD9D9D9</color>
   <color name="car_speed_current_alert_text_light">@color/dark_red</color>
   <color name="car_speed_current_alert_text_night">#FFFF5252</color>
-  <color name="plenty_tile_soft">#2437653F</color>
+  <color name="plenty_tile_soft">#3037653F</color>
   <color name="plenty_field_text">#FF1B2A1E</color>
   <color name="plenty_field_hint">#FF6B7568</color>
   <color name="plenty_field_icon">#FF4A5547</color>
