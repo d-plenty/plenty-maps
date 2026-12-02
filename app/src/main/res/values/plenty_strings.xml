@@ -130,4 +130,8 @@
   <string name="pm_search_hint">Search Plenty Maps</string>
   <string name="pm_nav_avoid_none">None</string>
   <string name="pm_nav_avoid_some">Some</string>
+  <string name="pm_data_places">Saved places</string>
+  <string name="pm_data_lists">Your lists and tracks</string>
+  <string name="pm_data_lists_info">Bring in places from a KML, KMZ or GPX file, or save all of them to one</string>
+  <string name="pm_data_restore_info">From a backup of Plenty Maps, CoMaps or Organic Maps: your downloaded maps, saved places and tracks</string>
 </resources>
