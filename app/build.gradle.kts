@@ -32,6 +32,7 @@ android {
     buildFeatures {
         dataBinding = true
         buildConfig = true
+        resValues = true
     }
 
     // Users are complaining that the app should be re-downloaded from the Play Store after changing the language.
