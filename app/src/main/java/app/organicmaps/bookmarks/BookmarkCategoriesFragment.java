@@ -518,8 +518,12 @@ public class BookmarkCategoriesFragment extends BaseMwmRecyclerFragment<Bookmark
 
   private void onDeleteActionSelected(@NonNull BookmarkCategory category)
   {
-    BookmarkManager.INSTANCE.deleteCategory(category.getId());
-    getAdapter().notifyDataSetChanged();
+    // Plenty: a copy of the list goes to the recycle bin first
+    family.plenty.maps.PlentyMapsShare.binList(requireActivity(), category.getId(), category.getName(), false, () -> {
+      BookmarkManager.INSTANCE.deleteCategory(category.getId());
+      if (isAdded())
+        getAdapter().notifyDataSetChanged();
+    });
   }
 
   private void onSettingsActionSelected(@NonNull BookmarkCategory category)

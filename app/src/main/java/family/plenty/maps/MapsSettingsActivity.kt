@@ -118,8 +118,6 @@ class MapsSettingsActivity : BaseSimpleActivity() {
                 },
             ),
             connect = false,
-            bin = false,
-            moveData = false,
             helpUrl = "$REPO#readme",
             aboutPage = ABOUT,
             extraHelp = listOf(

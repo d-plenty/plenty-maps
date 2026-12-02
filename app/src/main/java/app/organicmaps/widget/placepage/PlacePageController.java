@@ -557,7 +557,10 @@ public class PlacePageController
                        .setNegativeButton(R.string.cancel, null)
                        .setPositiveButton(R.string.delete,
                                           (dialog, which) -> {
-                                            BookmarkManager.INSTANCE.deleteTrack(((Track) mMapObject).getTrackId());
+                                            // Plenty: a copy goes to the recycle bin first
+                                            final Track track = (Track) mMapObject;
+                                            family.plenty.maps.PlentyMapsShare.binList(requireActivity(), track.getTrackId(), track.getName(), true,
+                                                () -> BookmarkManager.INSTANCE.deleteTrack(track.getTrackId()));
                                             close();
                                           })
                        .setOnDismissListener(dialog -> dismissAlertDialog())
