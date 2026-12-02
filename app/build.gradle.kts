@@ -163,6 +163,8 @@ androidComponents {
 
 dependencies {
     implementation(project(":sdk"))
+    // Plenty: the shared Plenty code (from the plenty-apps submodule, see settings.gradle.kts)
+    implementation("org.fossify:commons:plenty")
     coreLibraryDesugaring(libs.android.tools.desugar)
 
     // Google Play Location Services
