@@ -61,7 +61,7 @@ class MapsPages(private val a: Activity, private val redraw: () -> Unit) {
         NAVIGATION, s(R.string.pm_settings_navigation), CR.drawable.plenty_ic_send, s(R.string.pm_settings_navigation_info), listOf(
             SettingsSection(s(R.string.pm_nav_route), listOf(
                 SettingsRow.Action(s(R.string.routing_options_title), s(R.string.pm_nav_options_info), value = {
-                    s(if (try { RoutingOptions.hasAnyOptions(RoutingController.get().lastRouterType) } catch (_: Throwable) { false }) R.string.on else R.string.off)
+                    s(if (try { RoutingOptions.hasAnyOptions(RoutingController.get().lastRouterType) } catch (_: Throwable) { false }) R.string.pm_nav_avoid_some else R.string.pm_nav_avoid_none)
                 }) { screen("settings.RoutingOptionsFragment", s(R.string.routing_options_title)) },
                 SettingsRow.Toggle(s(R.string.pref_enable_auto_reroute_title), s(R.string.pref_enable_auto_reroute_description),
                     get = { prefs.getBoolean(a.getString(app.organicmaps.sdk.R.string.pref_enable_auto_reroute), true) },

@@ -277,6 +277,7 @@ public class SearchFragment extends BaseMwmFragment implements SearchListener, C
     ViewPager2 pager = mTabFrame.findViewById(R.id.pages);
 
     mToolbarController = new ToolbarController(view);
+    mToolbarController.setHint(R.string.pm_search_hint);
     TabLayout tabLayout = root.findViewById(R.id.tabs);
 
     if (Config.isSearchHistoryEnabled())
