@@ -148,7 +148,7 @@ public class SearchFragment extends BaseMwmFragment implements SearchListener, C
   private View mTabFrame;
   private PlaceholderView mResultsPlaceholder;
   private ExtendedFloatingActionButton mShowOnMapFab;
-  private FloatingActionButton mOpenContactPicker;
+  private com.google.android.material.floatingactionbutton.ExtendedFloatingActionButton mOpenContactPicker;
 
   @NonNull
   private SearchToolbarController mToolbarController;

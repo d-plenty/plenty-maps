@@ -222,6 +222,10 @@ class MapsPages(private val a: Activity, private val redraw: () -> Unit) {
     private fun offline() = SettingsPage(
         OFFLINE, s(R.string.pm_settings_offline), CR.drawable.plenty_ic_backup, s(R.string.pm_settings_offline_info), listOf(
             SettingsSection(null, listOf(
+                SettingsRow.Choice(s(R.string.pm_update_maps), s(R.string.pm_update_maps_info),
+                    options = { listOf(PlentyMapUpdates.OFF to s(R.string.pm_update_off), PlentyMapUpdates.WIFI to s(R.string.pm_update_wifi),
+                        PlentyMapUpdates.WIFI_CHARGING to s(R.string.pm_update_wifi_charging)) },
+                    get = { PlentyMapUpdates.mode(a) }, set = { PlentyMapUpdates.setMode(a, it) }),
                 SettingsRow.Toggle(s(R.string.autodownload), s(R.string.pm_offline_auto_info),
                     get = { Config.isAutodownloadEnabled() }, set = { on -> Config.setAutodownloadEnabled(on) }),
                 SettingsRow.Choice(s(R.string.mobile_data), s(R.string.pm_offline_mobile_info),
