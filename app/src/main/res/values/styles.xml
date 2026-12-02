@@ -130,12 +130,21 @@
     <item name="cornerSize">50%</item>
   </style>
 
+  <!-- Plenty: the bar at the top, curved at the bottom, with a bold title -->
   <style name="MwmWidget.ToolbarStyle" parent="Widget.Material3.Toolbar">
-    <item name="android:background">?colorPrimary</item>
+    <item name="android:background">@drawable/plenty_toolbar_bg</item>
     <item name="android:displayOptions">homeAsUp|showTitle</item>
     <item name="contentInsetStart">0dp</item>
     <item name="titleTextColor">@color/text_light</item>
+    <item name="titleTextAppearance">@style/Plenty.ToolbarTitle</item>
     <item name="buttonGravity">center_vertical</item>
+    <item name="android:minHeight">64dp</item>
+    <item name="android:paddingBottom">6dp</item>
+  </style>
+
+  <style name="Plenty.ToolbarTitle" parent="TextAppearance.Material3.TitleLarge">
+    <item name="android:textStyle">bold</item>
+    <item name="android:textSize">21sp</item>
   </style>
 
   <style name="MwmWidget.ToolbarStyle.NoElevation">
@@ -244,15 +253,21 @@
     <item name="android:textColor">@color/text_light</item>
   </style>
 
+  <!-- Plenty: tabs on the page, the chosen one in the accent colour with a rounded underline -->
   <style name="MwmWidget.TabLayout" parent="Widget.Design.TabLayout">
     <item name="tabMaxWidth">0dp</item>
     <item name="tabTextAppearance">@style/MwmTextAppearance.Tab</item>
     <item name="tabMode">fixed</item>
     <item name="tabGravity">fill</item>
-    <item name="tabBackground">?colorPrimary</item>
-    <item name="tabIndicatorColor">@color/white_primary</item>
+    <item name="tabBackground">@android:color/transparent</item>
+    <item name="android:background">?appBackground</item>
+    <item name="tabIndicatorColor">?colorAccent</item>
+    <item name="tabIndicatorHeight">3dp</item>
+    <item name="tabIndicatorFullWidth">false</item>
+    <item name="tabIndicator">@drawable/plenty_tab_indicator</item>
     <item name="tabRippleColor">@android:color/transparent</item>
-    <item name="tabSelectedTextColor">@color/white_primary</item>
+    <item name="tabSelectedTextColor">?colorAccent</item>
+    <item name="tabTextColor">?android:textColorSecondary</item>
   </style>
 
   <style name="MwmWidget.MaterialCalendar.Theme.FullScreen.Dark"
@@ -277,7 +292,16 @@
   <style name="MwmWidget.BottomSheetDialog" parent="Widget.Material3.BottomSheet.Modal">
     <item name="backgroundTint">?appBackground</item>
     <item name="elevationOverlayEnabled">false</item>
-    <item name="shapeAppearance">@style/ShapeAppearance.Material3.LargeComponent</item>
+    <item name="shapeAppearance">@style/ShapeAppearance.Plenty.Sheet</item>
+  </style>
+
+  <!-- Plenty: sheets (the place card, the menu) rounded at the top -->
+  <style name="ShapeAppearance.Plenty.Sheet" parent="">
+    <item name="cornerFamily">rounded</item>
+    <item name="cornerSizeTopLeft">26dp</item>
+    <item name="cornerSizeTopRight">26dp</item>
+    <item name="cornerSizeBottomLeft">0dp</item>
+    <item name="cornerSizeBottomRight">0dp</item>
   </style>
 
   <style name="MwmWidget.BottomSheet" parent="MwmWidget.BottomSheetDialog">

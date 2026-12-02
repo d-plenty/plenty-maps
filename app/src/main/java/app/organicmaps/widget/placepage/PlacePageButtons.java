@@ -121,7 +121,8 @@ public final class PlacePageButtons extends Fragment implements Observer<List<Pl
     else if (current.getType() == ButtonType.ROUTE_TO && RoutingController.get().getEndPoint() == null)
       tint = com.google.android.material.R.attr.colorSecondary;
     else
-      tint = R.attr.iconTint;
+      // Plenty: every button's icon in the accent colour, on its soft round tile
+      tint = androidx.appcompat.R.attr.colorAccent;
     icon.setImageDrawable(Graphics.tint(getContext(), current.getIcon(), tint));
     parent.setOnClickListener((view) -> {
       if (current.getType() == ButtonType.MORE)
