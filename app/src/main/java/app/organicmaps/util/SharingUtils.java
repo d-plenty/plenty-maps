@@ -144,6 +144,13 @@ public class SharingUtils
         : context.getString(R.string.bookmark_share_email_subject, httpUrl, geoUrl);
     intent.putExtra(Intent.EXTRA_TEXT, text);
 
+    // Plenty: a QR code any phone's camera opens in a maps app, or Bluetooth or another app
+    if (context instanceof android.app.Activity)
+    {
+      family.plenty.maps.PlentyMapsShare.place((android.app.Activity) context, object.getName(), geoUrl, text);
+      return;
+    }
+
     context.startActivity(Intent.createChooser(intent, context.getString(R.string.share)));
   }
 
@@ -167,6 +174,12 @@ public class SharingUtils
     }
     intent.putExtra(Intent.EXTRA_TEXT, text.toString());
 
+    // Plenty: a QR code any phone's camera opens in a maps app, or Bluetooth or another app
+    if (context instanceof android.app.Activity)
+    {
+      family.plenty.maps.PlentyMapsShare.place((android.app.Activity) context, bookmark.getName(), geoUrl, text.toString());
+      return;
+    }
     context.startActivity(Intent.createChooser(intent, context.getString(R.string.share)));
   }
 

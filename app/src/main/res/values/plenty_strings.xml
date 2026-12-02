@@ -61,4 +61,11 @@
   <string name="pm_about_comaps">About CoMaps, help and licences</string>
   <string name="pm_support_comaps">Support CoMaps</string>
   <string name="pm_osm_copyright">© OpenStreetMap contributors</string>
+  <string name="plenty_a_place">A place</string>
+  <string name="plenty_nothing_saved">There are no saved places or tracks to move yet.</string>
+  <string name="plenty_export_failed">Your saved places couldn\'t be put in a file. Try again.</string>
+  <string name="plenty_places_adding">Adding your saved places and tracks. They\'ll show in Saved in a moment.</string>
+  <string name="plenty_bin_list">A list of saved places</string>
+  <string name="plenty_bin_track">A track</string>
+  <string name="plenty_bin_place">A saved place</string>
 </resources>

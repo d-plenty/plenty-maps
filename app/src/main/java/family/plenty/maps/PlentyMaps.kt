@@ -10,6 +10,9 @@ object PlentyMaps {
     const val PRIVACY_URL = "https://github.com/d-plenty/plenty-maps/blob/main/PRIVACY.md"
 
     fun setUp(app: Application) {
+        // Move your data (all your lists, password-protected if you like) and the recycle bin
+        family.plenty.share.PlentyData.app = PlentyMapsShare.Data
+        PlentyMapsShare.setUpBin()
         PlentyWelcome.privacyNote = app.getString(R.string.plenty_welcome_maps_title) to app.getString(R.string.plenty_welcome_maps)
         PlentyWelcome.privacyUrl = PRIVACY_URL
         PlentyWelcome.offerJoin = false

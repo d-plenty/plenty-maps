@@ -646,9 +646,16 @@ public class BookmarksListFragment extends BaseMwmRecyclerFragment<ConcatAdapter
 
   private void onDeleteTrackSelected(long trackId)
   {
-    BookmarkManager.INSTANCE.deleteTrack(trackId);
-    getBookmarkListAdapter().onDelete(mSelectedPosition);
-    getBookmarkListAdapter().notifyDataSetChanged();
+    // Plenty: a copy goes to the recycle bin first
+    final int position = mSelectedPosition;
+    final Track track = BookmarkManager.INSTANCE.getTrack(trackId);
+    family.plenty.maps.PlentyMapsShare.binList(requireActivity(), trackId, track == null ? "" : track.getName(), true, () -> {
+      if (!isAdded())
+        return;
+      BookmarkManager.INSTANCE.deleteTrack(trackId);
+      getBookmarkListAdapter().onDelete(position);
+      getBookmarkListAdapter().notifyDataSetChanged();
+    });
   }
 
   @Override
@@ -729,7 +736,9 @@ public class BookmarksListFragment extends BaseMwmRecyclerFragment<ConcatAdapter
     BookmarkListAdapter adapter = getBookmarkListAdapter();
     BookmarkInfo info = (BookmarkInfo) getBookmarkListAdapter().getItem(mSelectedPosition);
     adapter.onDelete(mSelectedPosition);
+    family.plenty.maps.PlentyMapsShare.binPlace(requireContext(), info.getBookmarkId()); // Plenty: a copy goes to the recycle bin
     BookmarkManager.INSTANCE.deleteBookmark(info.getBookmarkId());
+    family.plenty.bin.PlentyBin.INSTANCE.tellIfPending(requireActivity());
     adapter.notifyDataSetChanged();
     if (mSearchMode)
       mNeedUpdateSorting = true;

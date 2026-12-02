@@ -1,0 +1,207 @@
+package family.plenty.maps
+
+import android.app.Activity
+import android.content.Context
+import android.os.Handler
+import android.os.Looper
+import app.organicmaps.R
+import app.organicmaps.sdk.bookmarks.data.BookmarkManager
+import app.organicmaps.sdk.bookmarks.data.BookmarkSharingResult
+import app.organicmaps.sdk.bookmarks.data.KmlFileType
+import family.plenty.bin.PlentyBin
+import family.plenty.share.PlentyDataSource
+import family.plenty.share.PlentyExport
+import family.plenty.share.PlentyFileProvider
+import family.plenty.share.SendOnce
+import org.json.JSONObject
+import java.io.File
+import java.util.concurrent.CountDownLatch
+import java.util.concurrent.TimeUnit
+
+/**
+ * Plenty's sharing for maps, the same as the other Plenty apps: a place as a QR code any phone's camera opens
+ * (geo: link), a list or track as a QR code another Plenty Maps scans to fetch it over Wi-Fi (encrypted, once),
+ * or Bluetooth or another app. Plus Move your data (everything, password-protected if you like) and the
+ * recycle bin for deleted lists, places and tracks.
+ */
+object PlentyMapsShare {
+    /** A place: QR code holds its geo: link (any phone's camera offers to open it in a maps app). */
+    @JvmStatic
+    fun place(activity: Activity, name: String, geoUrl: String, message: String) {
+        SendOnce(activity, name.ifBlank { activity.getString(R.string.plenty_a_place) }, geoUrl, shareText = message)
+    }
+
+    /** A list or track file CoMaps made (KML, KMZ or GPX). */
+    @JvmStatic
+    fun file(activity: Activity, path: String, mime: String) {
+        val src = File(path)
+        val copy = PlentyFileProvider.file(activity, src.name)
+        src.copyTo(copy, overwrite = true)
+        // What the code carries (or, when it's too big for a code, what's fetched over Wi-Fi): the list as KML
+        // text, which another Plenty Maps adds straight in. Bluetooth or another app sends the file itself.
+        val text = kmlText(copy) ?: ""
+        SendOnce(activity, src.nameWithoutExtension, text, copy, mime)
+    }
+
+    /** The KML inside a .kml, .gpx or .kmz file, as text (null for anything else). */
+    private fun kmlText(f: File): String? = try {
+        when (f.extension.lowercase()) {
+            "kml", "gpx" -> f.readText()
+            "kmz" -> java.util.zip.ZipFile(f).use { z ->
+                z.entries().asSequence().firstOrNull { it.name.endsWith(".kml", true) }?.let { e -> z.getInputStream(e).use { it.reader().readText() } }
+            }
+            else -> null
+        }
+    } catch (_: Exception) {
+        null
+    }
+
+    // ---------------------------------------------------------------- waiting for CoMaps' file maker
+
+    /** Files CoMaps is making for Plenty (not for the share sheet): their category or track ids. */
+    private val ours = HashSet<Long>()
+    @Volatile
+    private var trackPending = false
+
+    /** True if this finished file was asked for by Plenty (so CoMaps' screens don't open the share sheet). */
+    @JvmStatic
+    fun claims(result: BookmarkSharingResult): Boolean =
+        trackPending || synchronized(ours) { result.categoriesIds.any { it in ours } }
+
+    /** Asks CoMaps to write these lists as one file and waits for it (off the main thread). */
+    private fun prepare(ids: LongArray, type: KmlFileType, track: Long? = null): File? {
+        val latch = CountDownLatch(1)
+        var out: File? = null
+        if (track == null && ids.isEmpty()) return null
+        val listener = BookmarkManager.BookmarksSharingListener { r ->
+            val mine = if (track != null) true else r.categoriesIds.any { it in ids }
+            if (mine) {
+                if (r.code == BookmarkSharingResult.SUCCESS) out = File(r.sharingPath)
+                latch.countDown()
+            }
+        }
+        val main = Handler(Looper.getMainLooper())
+        synchronized(ours) { ours.addAll(ids.toList()) }
+        if (track != null) trackPending = true
+        main.post {
+            BookmarkManager.INSTANCE.addSharingListener(listener)
+            if (track != null) BookmarkManager.INSTANCE.prepareTrackForSharing(track, type)
+            else BookmarkManager.INSTANCE.prepareCategoriesForSharing(ids, type)
+        }
+        latch.await(90, TimeUnit.SECONDS)
+        main.post {
+            BookmarkManager.INSTANCE.removeSharingListener(listener)
+            synchronized(ours) { ours.removeAll(ids.toSet()) }
+            if (track != null) trackPending = false
+        }
+        return out?.takeIf { it.exists() }
+    }
+
+    // ---------------------------------------------------------------- Move your data
+
+    object Data : PlentyDataSource {
+        override val appName = "Plenty Maps"
+        override val kind = "places"
+
+        override fun export(context: Context): PlentyExport {
+            val ids = BookmarkManager.INSTANCE.categories.map { it.id }.toLongArray()
+            if (ids.isEmpty()) throw IllegalStateException(context.getString(R.string.plenty_nothing_saved))
+            val file = prepare(ids, KmlFileType.Text) ?: throw IllegalStateException(context.getString(R.string.plenty_export_failed))
+            return PlentyExport("plenty-maps-places.${file.extension.ifEmpty { "kmz" }}", "application/octet-stream", file.readBytes())
+        }
+
+        override fun import(context: Context, bytes: ByteArray, name: String?): String {
+            val ext = name?.substringAfterLast('.', "")?.lowercase()?.takeIf { it in setOf("kml", "kmz", "gpx", "kmb", "geojson") }
+                ?: if (bytes.size > 2 && bytes[0] == 'P'.code.toByte() && bytes[1] == 'K'.code.toByte()) "kmz" else "kml"
+            val f = File(context.cacheDir, "plenty-import-${System.currentTimeMillis()}.$ext")
+            f.writeBytes(bytes)
+            Handler(Looper.getMainLooper()).post { BookmarkManager.INSTANCE.loadBookmarksFile(f.absolutePath, true) }
+            return context.getString(R.string.plenty_places_adding)
+        }
+
+        override fun importText(context: Context, text: String): String? {
+            val t = text.trim()
+            if (t.startsWith("<?xml") || t.contains("<kml", true) || t.contains("<gpx", true)) {
+                return import(context, t.toByteArray(), if (t.contains("<gpx", true)) "shared.gpx" else "shared.kml")
+            }
+            return null
+        }
+    }
+
+    // ---------------------------------------------------------------- recycle bin
+
+    private const val BIN_LIST = "maps.list"
+    private const val BIN_PLACE = "maps.place"
+
+    fun setUpBin() {
+        PlentyBin.restorers[BIN_LIST] = { c, e ->
+            val f = File(c.cacheDir, "plenty-restore-${System.currentTimeMillis()}.${JSONObject(e.data).optString("ext", "kml")}")
+            f.writeBytes(android.util.Base64.decode(JSONObject(e.data).getString("file"), android.util.Base64.NO_WRAP))
+            Handler(Looper.getMainLooper()).post { BookmarkManager.INSTANCE.loadBookmarksFile(f.absolutePath, true) }
+            true
+        }
+        PlentyBin.restorers[BIN_PLACE] = { _, e ->
+            val o = JSONObject(e.data)
+            val latch = CountDownLatch(1)
+            var ok = false
+            Handler(Looper.getMainLooper()).post {
+                try {
+                    val bm = BookmarkManager.INSTANCE
+                    val b = bm.addNewBookmark(o.getDouble("lat"), o.getDouble("lon"))
+                    if (b != null) {
+                        bm.setBookmarkParams(b.bookmarkId, o.optString("name"), o.optInt("color", 0), o.optString("desc"))
+                        val cat = o.optLong("cat", -1)
+                        if (cat >= 0 && cat != b.categoryId && bm.categories.any { it.id == cat }) bm.changeBookmarkCategory(b.categoryId, cat, b.bookmarkId)
+                        ok = true
+                    }
+                } catch (_: Exception) {
+                } finally {
+                    latch.countDown()
+                }
+            }
+            latch.await(10, TimeUnit.SECONDS)
+            ok
+        }
+        PlentyBin.opener = { a -> PlentyBin.open(a) }
+    }
+
+    /** Deleting a list (or a track): a copy goes to the recycle bin first, then [delete] runs. */
+    @JvmStatic
+    fun binList(activity: Activity, id: Long, name: String, track: Boolean, delete: Runnable) {
+        Thread {
+            val file = try {
+                if (track) prepare(longArrayOf(), KmlFileType.Text, id) else prepare(longArrayOf(id), KmlFileType.Text)
+            } catch (_: Exception) {
+                null
+            }
+            activity.runOnUiThread {
+                if (file != null && file.length() < 8_000_000) {
+                    PlentyBin.put(
+                        activity, BIN_LIST, name, activity.getString(if (track) R.string.plenty_bin_track else R.string.plenty_bin_list),
+                        JSONObject().put("ext", file.extension.ifEmpty { "kml" })
+                            .put("file", android.util.Base64.encodeToString(file.readBytes(), android.util.Base64.NO_WRAP)).toString(),
+                    )
+                }
+                delete.run()
+                PlentyBin.tellIfPending(activity)
+            }
+        }.start()
+    }
+
+    /** Deleting one saved place: a copy goes to the recycle bin. Call before deleting it. */
+    @JvmStatic
+    fun binPlace(context: Context, bookmarkId: Long) {
+        try {
+            val bm = BookmarkManager.INSTANCE
+            val info = bm.getBookmarkInfo(bookmarkId) ?: return
+            PlentyBin.put(
+                context, BIN_PLACE, info.name.ifBlank { context.getString(R.string.plenty_a_place) },
+                context.getString(R.string.plenty_bin_place),
+                JSONObject().put("lat", info.lat).put("lon", info.lon).put("name", info.name)
+                    .put("desc", bm.getBookmarkDescription(bookmarkId)).put("color", bm.getBookmarkColor(bookmarkId))
+                    .put("cat", info.categoryId).toString(),
+            )
+        } catch (_: Exception) {
+        }
+    }
+}
