@@ -5,9 +5,11 @@
   android:layout_width="match_parent"
   android:layout_height="wrap_content"
   android:minHeight="@dimen/height_item_multiline"
-  android:paddingStart="@dimen/margin_base"
-  android:paddingEnd="@dimen/margin_base"
-  android:background="?clickableBackground"
+  android:paddingStart="28dp"
+  android:paddingEnd="28dp"
+  android:paddingTop="3dp"
+  android:paddingBottom="3dp"
+  android:background="@drawable/bg_clickable_card"
   tools:background="#200000FF">
 
   <include
