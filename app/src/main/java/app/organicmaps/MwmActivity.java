@@ -934,6 +934,7 @@ public class MwmActivity extends BaseMwmFragmentActivity
     }
     case toggleMapLayer -> toggleMapLayerBottomSheet();
     case bookmarks -> showBookmarks();
+    case explore -> closeFloatingPanels();
     case search -> showSearch("");
     case menu ->
     {

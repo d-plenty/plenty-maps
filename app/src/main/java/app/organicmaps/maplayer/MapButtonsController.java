@@ -194,12 +194,24 @@ public class MapButtonsController extends Fragment
       mButtonsMap.put(MapButtons.bookmarks, bookmarksButton);
     }
 
-    // search button
+    // search button (Plenty: the search card at the top)
     View searchButton = mFrame.findViewById(R.id.btn_search);
     if (searchButton != null)
     {
-      searchButton.setOnClickListener((v) -> mMapButtonClickListener.onMapButtonClick(MapButtons.bookmarks));
+      searchButton.setOnClickListener((v) -> mMapButtonClickListener.onMapButtonClick(MapButtons.search));
       mButtonsMap.put(MapButtons.search, searchButton);
+    }
+
+    View searchCard = mFrame.findViewById(R.id.btn_search_card);
+    if (searchCard != null)
+      searchCard.setOnClickListener((v) -> mMapButtonClickListener.onMapButtonClick(MapButtons.search));
+
+    // Plenty: Explore, the map itself (closes whatever is open over it)
+    View exploreButton = mFrame.findViewById(R.id.btn_explore);
+    if (exploreButton != null)
+    {
+      exploreButton.setOnClickListener((v) -> mMapButtonClickListener.onMapButtonClick(MapButtons.explore));
+      mButtonsMap.put(MapButtons.explore, exploreButton);
     }
 
     // menu button
@@ -270,6 +282,7 @@ public class MapButtonsController extends Fragment
       break;
     case search: mSearchWheel.show(show);
     case bookmarks:
+    case explore:
     case menu: UiUtils.showIf(show, buttonView); break;
     case trackRecordingStatus:
       UiUtils.showIf(show, buttonView);
@@ -480,12 +493,18 @@ public class MapButtonsController extends Fragment
     mSearchWheel.onResume();
     updateMenuBadge();
     updateLayerButton();
-    final WindowInsetUtils.PaddingInsetsListener insetsListener =
-        new WindowInsetUtils.PaddingInsetsListener.Builder()
-            .setInsetsTypeMask(WindowInsetsCompat.Type.systemBars() | WindowInsetsCompat.Type.displayCutout())
-            .setAllSides()
-            .build();
-    ViewCompat.setOnApplyWindowInsetsListener(mFrame, insetsListener);
+    // Plenty: the bottom bar runs under the phone's navigation bar (its background fills that strip), so only
+    // its contents are lifted clear of it. Everything else keeps clear of the system bars as before.
+    final int barPad = dpToPx(6, requireContext());
+    ViewCompat.setOnApplyWindowInsetsListener(mFrame, (v, windowInsets) -> {
+      final androidx.core.graphics.Insets in = windowInsets.getInsets(
+          WindowInsetsCompat.Type.systemBars() | WindowInsetsCompat.Type.displayCutout());
+      final boolean bar = mBottomButtonsFrame != null && UiUtils.isVisible(mBottomButtonsFrame);
+      v.setPadding(in.left, in.top, in.right, bar ? 0 : in.bottom);
+      if (mBottomButtonsFrame != null)
+        mBottomButtonsFrame.setPadding(0, barPad, 0, barPad + in.bottom);
+      return windowInsets;
+    });
     // Fixes insets on older Androids and with a search opened via API on all Androids.
     if (mFrame.hasWindowFocus())
       ViewCompat.requestApplyInsets(mFrame);
@@ -578,7 +597,8 @@ public class MapButtonsController extends Fragment
     trackRecordingStatus,
     routePreviewPrevious,
     routePreviewNext,
-    routePreviewCancel
+    routePreviewCancel,
+    explore
   }
 
   public interface MapButtonClickListener
