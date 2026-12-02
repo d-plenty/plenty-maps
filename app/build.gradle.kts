@@ -108,12 +108,6 @@ android {
     }
 
     signingConfigs {
-        getByName("debug") {
-            storeFile = project.projectDir.resolve(File("comaps-debug.keystore"))
-            storePassword = "12345678"
-            keyAlias = "CoMaps Debug"
-            keyPassword = "12345678"
-        }
         // CI writes secure.properties from repository secrets (the Plenty Apps key); without it, release builds
         // use the debug key.
         val secure = rootProject.file("secure.properties")
@@ -132,7 +126,6 @@ android {
         debug {
             applicationIdSuffix = ".debug" // Allows installing debug and release builds together.
             versionNameSuffix = "-debug"
-            signingConfig = signingConfigs["debug"]
             resValue("string", "app_name", "$appName Debug")
         }
         release {
