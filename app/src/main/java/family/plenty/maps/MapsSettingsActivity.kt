@@ -45,18 +45,22 @@ class MapsSettingsActivity : BaseSimpleActivity() {
         screen.onResume()
     }
 
-    private fun unitsToMap() = try {
-        UnitLocale.setUnits(if (PlentyRegion.metric(this)) UnitLocale.UNITS_METRIC else UnitLocale.UNITS_FOOT)
-    } catch (_: Throwable) {
+    private fun unitsToMap() {
+        try {
+            UnitLocale.setUnits(if (PlentyRegion.metric(this)) UnitLocale.UNITS_METRIC else UnitLocale.UNITS_FOOT)
+        } catch (_: Throwable) {
+        }
     }
 
     /** If the units were changed in Navigation (CoMaps' page), show that here too. */
-    private fun unitsFromMap() = try {
-        val map = UnitLocale.getUnits()
-        if (map != UnitLocale.UNITS_UNDEFINED && (map == UnitLocale.UNITS_METRIC) != PlentyRegion.metric(this)) {
-            PlentyRegion.setUnitsChoice(this, if (map == UnitLocale.UNITS_METRIC) PlentyRegion.METRIC else PlentyRegion.IMPERIAL)
+    private fun unitsFromMap() {
+        try {
+            val map = UnitLocale.getUnits()
+            if (map != UnitLocale.UNITS_UNDEFINED && (map == UnitLocale.UNITS_METRIC) != PlentyRegion.metric(this)) {
+                PlentyRegion.setUnitsChoice(this, if (map == UnitLocale.UNITS_METRIC) PlentyRegion.METRIC else PlentyRegion.IMPERIAL)
+            }
+        } catch (_: Throwable) {
         }
-    } catch (_: Throwable) {
     }
 
     private fun s(id: Int) = getString(id)

@@ -166,6 +166,7 @@ dependencies {
     implementation(project(":sdk"))
     // Plenty: the shared Plenty code (from the plenty-apps submodule, see settings.gradle.kts)
     implementation("org.fossify:commons:plenty")
+    implementation("org.jetbrains.kotlinx:kotlinx-serialization-json:1.11.0") // Plenty Connect records
     coreLibraryDesugaring(libs.android.tools.desugar)
 
     // Google Play Location Services
