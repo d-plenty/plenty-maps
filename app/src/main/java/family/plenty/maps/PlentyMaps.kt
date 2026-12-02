@@ -1,5 +1,6 @@
 package family.plenty.maps
 
+import app.organicmaps.sdk.util.Config
 import android.app.Application
 import android.content.Intent
 import app.organicmaps.R
@@ -33,8 +34,8 @@ object PlentyMaps {
                 val p = app.getSharedPreferences("plenty_maps", android.content.Context.MODE_PRIVATE)
                 if (!p.getBoolean("dark_follows_phone", false)) {
                     p.edit().putBoolean("dark_follows_phone", true).apply()
-                    if (app.organicmaps.sdk.util.Config.UiTheme.getUiThemeSettings() == app.organicmaps.sdk.util.Config.UiTheme.DEFAULT)
-                        app.organicmaps.sdk.util.Config.UiTheme.setUiThemeSettings(app.organicmaps.sdk.util.Config.UiTheme.AUTO)
+                    if (Config.UiTheme.getUiThemeSettings() == Config.UiTheme.DEFAULT)
+                        Config.UiTheme.setUiThemeSettings(Config.UiTheme.AUTO)
                 }
             } catch (_: Throwable) {
             }
