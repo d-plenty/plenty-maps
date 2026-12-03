@@ -1,0 +1,83 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+  <!-- Plenty: the bottom bar -->
+  <style name="Plenty.BottomBarItem" parent="">
+    <item name="android:layout_width">0dp</item>
+    <item name="android:layout_height">wrap_content</item>
+    <item name="android:layout_weight">1</item>
+    <item name="android:minHeight">56dp</item>
+    <item name="android:gravity">center</item>
+    <item name="android:orientation">vertical</item>
+    <item name="android:clickable">true</item>
+    <item name="android:focusable">true</item>
+    <item name="android:background">?selectableItemBackgroundBorderless</item>
+  </style>
+  <style name="Plenty.BottomBarIcon" parent="">
+    <item name="android:layout_width">24dp</item>
+    <item name="android:layout_height">24dp</item>
+    <item name="android:importantForAccessibility">no</item>
+  </style>
+  <style name="Plenty.BottomBarLabel" parent="">
+    <item name="android:layout_width">wrap_content</item>
+    <item name="android:layout_height">wrap_content</item>
+    <item name="android:layout_marginTop">2dp</item>
+    <item name="android:textSize">12sp</item>
+    <item name="android:textColor">?android:textColorSecondary</item>
+    <item name="android:importantForAccessibility">no</item>
+  </style>
+  <!-- Plenty: the round tiles in the card along the bottom of the map -->
+  <style name="Plenty.QuickTile" parent="">
+    <item name="android:layout_width">0dp</item>
+    <item name="android:layout_height">wrap_content</item>
+    <item name="android:layout_weight">1</item>
+    <item name="android:minHeight">88dp</item>
+    <item name="android:gravity">center_horizontal</item>
+    <item name="android:orientation">vertical</item>
+    <item name="android:paddingTop">6dp</item>
+    <item name="android:paddingBottom">6dp</item>
+    <item name="android:clickable">true</item>
+    <item name="android:focusable">true</item>
+    <item name="android:background">?selectableItemBackgroundBorderless</item>
+  </style>
+  <style name="Plenty.QuickTileCircle" parent="">
+    <item name="android:layout_width">52dp</item>
+    <item name="android:layout_height">52dp</item>
+    <item name="android:importantForAccessibility">no</item>
+  </style>
+  <style name="Plenty.QuickTileIcon" parent="">
+    <item name="android:layout_width">26dp</item>
+    <item name="android:layout_height">26dp</item>
+    <item name="android:layout_gravity">center</item>
+    <item name="android:importantForAccessibility">no</item>
+  </style>
+  <style name="Plenty.QuickTileLabel" parent="">
+    <item name="android:layout_width">wrap_content</item>
+    <item name="android:layout_height">wrap_content</item>
+    <item name="android:layout_marginTop">6dp</item>
+    <item name="android:maxLines">1</item>
+    <item name="android:ellipsize">end</item>
+    <item name="android:textSize">13sp</item>
+    <item name="android:textStyle">bold</item>
+    <item name="android:textColor">?android:textColorPrimary</item>
+    <item name="android:importantForAccessibility">no</item>
+  </style>
+  <style name="Plenty.QuickTileSub" parent="">
+    <item name="android:layout_width">wrap_content</item>
+    <item name="android:layout_height">wrap_content</item>
+    <item name="android:maxLines">1</item>
+    <item name="android:ellipsize">end</item>
+    <item name="android:textSize">11sp</item>
+    <item name="android:textColor">?android:textColorSecondary</item>
+    <item name="android:importantForAccessibility">no</item>
+  </style>
+  <!-- Plenty: screens that are only a dialog over what's behind -->
+  <style name="Plenty.Transparent" parent="Theme.Material3.DayNight.NoActionBar">
+    <item name="android:windowIsTranslucent">true</item>
+    <item name="android:windowBackground">@android:color/transparent</item>
+    <item name="android:windowNoTitle">true</item>
+    <item name="android:backgroundDimEnabled">false</item>
+    <item name="colorPrimary">@color/base_accent</item>
+  </style>
+  <!-- Plenty: the shared Plenty screens (welcome, settings pages, sharing) -->
+  <style name="AppTheme" parent="AppTheme.Base" />
+</resources>

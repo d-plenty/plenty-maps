@@ -1,0 +1,155 @@
+name: Plenty Maps Android
+
+# A full build with the map engine. Like the other Plenty apps, raising plentyVersion in build.gradle.kts on main
+# publishes a GitHub release (tagged v<version>) with the signed APK, if that version isn't released yet. Pushing a
+# tag like v0.4.0 does too. The Plenty Apps F-Droid repo (d-plenty/plenty-fdroid) picks it up within the hour.
+# Start it by hand for a test APK.
+on:
+  workflow_dispatch:
+  push:
+    tags: ['v*']
+    branches: [main]
+    paths: ['build.gradle.kts']
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    name: Build APK
+    runs-on: ubuntu-latest
+    timeout-minutes: 150
+    env:
+      SKIP_PYTHON_VENV: "1"
+    steps:
+      - name: Free up disk space
+        run: |
+          sudo rm -rf /usr/share/dotnet /usr/local/lib/node_modules /opt/ghc /usr/local/.ghcup
+          df -h /
+
+      - name: Install build tools
+        run: |
+          sudo apt-get update -y
+          sudo apt-get install -y ninja-build ccache jq icu-devtools optipng \
+            qt6-base-dev qt6-declarative-dev qt6-positioning-dev libqt6svg6-dev \
+            libfreetype-dev libharfbuzz-dev libxrandr-dev libxinerama-dev libxcursor-dev libxi-dev \
+            zlib1g-dev python3-pip
+          pip install --break-system-packages "protobuf>=3.20,<4.0"
+
+      - name: Checkout
+        uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
+        with:
+          fetch-depth: 1
+
+      - name: Checkout the CoMaps engine
+        run: git submodule update --depth 1 --init --recursive --jobs=8
+
+      - name: Set up Java 21
+        uses: actions/setup-java@b6effb05e454b25005698d916606bdc6ffcbf961 # v5
+        with:
+          distribution: temurin
+          java-version: '21'
+
+      - name: Set up Gradle
+        uses: gradle/actions/setup-gradle@0723195856401067f7a2779048b490ace7a47d7c # v5
+
+      - name: Apply the Plenty map colours
+        run: python3 tools/plenty/apply_palette.py engine
+
+      - name: Cache world map
+        uses: actions/cache@0057852bfaa89a56745cba8c7296529d2fc39830 # v4
+        with:
+          path: engine/data/world_mwm
+          key: world-mwm-${{ hashFiles('engine/data/countries.txt') }}
+          restore-keys: world-mwm-
+
+      - name: Cache native build
+        uses: hendrikmuhs/ccache-action@e91f31892a1d1b8c44424b1a94c0b7f52d337168 # v1.2
+        with:
+          key: plenty-android
+          max-size: 2G
+
+      - name: Configure the engine
+        working-directory: engine
+        run: ./configure.sh
+
+      - name: Add release signing key
+        env:
+          KEYSTORE_B64: ${{ secrets.PLENTY_KEYSTORE_B64 }}
+          KEYSTORE_PASSWORD: ${{ secrets.PLENTY_KEYSTORE_PASSWORD }}
+          KEY_ALIAS: ${{ secrets.PLENTY_KEY_ALIAS }}
+          KEY_PASSWORD: ${{ secrets.PLENTY_KEY_PASSWORD }}
+        run: |
+          if [ -z "$KEYSTORE_B64" ]; then
+            if [[ "$GITHUB_REF" == refs/tags/* ]]; then
+              echo "::error::Release signing secrets are missing. Add them before tagging a release."
+              exit 1
+            fi
+            echo "No signing secrets: this test build uses the debug key and must not be published."
+            exit 0
+          fi
+          echo "$KEYSTORE_B64" | base64 -d > plenty-release.keystore
+          {
+            echo "storeFile=plenty-release.keystore"
+            echo "storePassword=$KEYSTORE_PASSWORD"
+            echo "keyAlias=$KEY_ALIAS"
+            echo "keyPassword=$KEY_PASSWORD"
+          } > secure.properties
+
+      - name: Build APK
+        env:
+          CMAKE_C_COMPILER_LAUNCHER: ccache
+          CMAKE_CXX_COMPILER_LAUNCHER: ccache
+        run: |
+          set -o pipefail
+          ./gradlew -Parm64 :app:assembleRelease 2>&1 | tee build.log
+
+      - name: Name the APK
+        id: apk
+        run: |
+          version=$(sed -n 's/^val plentyVersion = "\(.*\)"/\1/p' build.gradle.kts)
+          src=$(ls app/build/outputs/apk/release/*.apk | head -1)
+          out="PlentyMaps-${version}-arm64.apk"
+          cp "$src" "$out"
+          sha256sum "$out" > "$out.sha256"
+          echo "file=$out" >> "$GITHUB_OUTPUT"
+          echo "version=$version" >> "$GITHUB_OUTPUT"
+
+      - name: Upload APK
+        uses: actions/upload-artifact@330a01c490aca151604b8cf639adc76d48f6c5d4 # v5
+        with:
+          name: ${{ steps.apk.outputs.file }}
+          path: |
+            ${{ steps.apk.outputs.file }}
+            ${{ steps.apk.outputs.file }}.sha256
+          retention-days: 14
+
+      - name: Publish release
+        if: startsWith(github.ref, 'refs/tags/v') || (github.event_name == 'push' && github.ref == 'refs/heads/main')
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          TAG="v${{ steps.apk.outputs.version }}"
+          if gh release view "$TAG" >/dev/null 2>&1; then
+            echo "$TAG is already released."
+            exit 0
+          fi
+          notes="docs/plenty/release-notes/${TAG}.md"
+          [ -f "$notes" ] || notes=/dev/null
+          files=("${{ steps.apk.outputs.file }}" "${{ steps.apk.outputs.file }}.sha256")
+          apksigner=$(ls "$ANDROID_HOME"/build-tools/*/apksigner | sort -V | tail -1)
+          fp=$("$apksigner" verify --print-certs "${files[0]}" 2>/dev/null | sed -n 's/.*SHA-256 digest: //p' | head -1) || fp=""
+          cat "$notes" > /tmp/release-notes.md
+          [ -n "$fp" ] && printf '\n\nSigning certificate SHA-256: `%s`\n' "$fp" >> /tmp/release-notes.md || true
+          gh release create "$TAG" "${files[@]}" --target "$GITHUB_SHA" \
+            --title "Plenty Maps ${{ steps.apk.outputs.version }} (testing)" --notes-file /tmp/release-notes.md --latest
+
+      - name: Save the build log for checking
+        if: always()
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: bash tools/plenty/publish_ci_result.sh "release-build" "${{ job.status }}" build.log

@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+  <!-- Plenty: CoMaps' "left button" spot isn't in Plenty's bottom bar; its code still looks for it -->
+  <item name="left_button" type="id" />
+  <item name="btn_explore" type="id" />
+</resources>

@@ -1,0 +1,17 @@
+.gradle/
+build/
+local.properties
+.idea/
+*.iml
+.kotlin/
+captures/
+/app/release/
+*.keystore
+*.jks
+*.p12
+secure.properties
+fdroid/repo/
+fdroid/config.yml
+
+# Python
+__pycache__/

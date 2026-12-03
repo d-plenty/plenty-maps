@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+  <!-- Plenty: Plenty Maps' own colours for the shared Plenty screens (CoMaps' green) -->
+  <color name="plenty_default_bar">#FF37653F</color>
+  <color name="plenty_default_accent">#FF588157</color>
+</resources>

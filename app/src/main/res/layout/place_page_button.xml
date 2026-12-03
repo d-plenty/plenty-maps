@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout
+  xmlns:android="http://schemas.android.com/apk/res/android"
+  xmlns:tools="http://schemas.android.com/tools"
+  style="@style/PlacePageButton"
+  tools:layout_width="100dp"
+  tools:layout_height="@dimen/place_page_buttons_height">
+  <!-- Plenty: the icon on a round tile (soft, or the accent colour for Directions) -->
+  <FrameLayout
+    android:id="@+id/icon_tile"
+    android:layout_width="46dp"
+    android:layout_height="46dp"
+    android:layout_marginBottom="4dp"
+    android:background="@drawable/plenty_round_tile_soft">
+    <ImageView
+      android:id="@+id/icon"
+      android:layout_width="24dp"
+      android:layout_height="24dp"
+      android:layout_gravity="center"
+      android:contentDescription="@null"
+      android:scaleType="fitCenter"
+      tools:src="@drawable/ic_share" />
+  </FrameLayout>
+  <com.google.android.material.textview.MaterialTextView
+    android:id="@+id/title"
+    style="@style/PlacePageButtonText"
+    tools:text="@string/back" />
+</LinearLayout>
