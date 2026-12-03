@@ -133,7 +133,7 @@ class MapsSettingsActivity : BaseSimpleActivity() {
             ),
             syncRows = listOf(
                 SettingsRow.Page(s(R.string.pm_household), org.fossify.commons.R.drawable.plenty_ic_home, HOUSEHOLD,
-                    summary = { PlentyMapsSync.shared(this).size.takeIf { it > 0 }?.toString() }),
+                    summary = { PlentyMapsSync.sharedCount(this).takeIf { it > 0 }?.toString() }),
             ),
             dataPage = DATA,
             helpUrl = "$REPO#readme",
@@ -157,23 +157,33 @@ class MapsSettingsActivity : BaseSimpleActivity() {
         )),
     ), id = DATA)
 
-    /** Which of your lists the household sees (through Plenty Connect). */
+    /** Where each of your lists is kept, who it's shared with, and the lists shared with you. */
     private fun household(): SettingsPage {
-        val lists = app.organicmaps.sdk.bookmarks.data.BookmarkManager.INSTANCE.categories.map { it.name }.filterNot { PlentyMapsSync.isMirror(it) }
+        val lists = app.organicmaps.sdk.bookmarks.data.BookmarkManager.INSTANCE.categories.map { it.name }.filterNot { PlentyMapsSync.isMirror(this, it) }
         val joined = family.plenty.connect.Connect.client(this).isJoined
+        fun where(name: String) = when (PlentyMapsSync.placeOf(this, name)) {
+            family.plenty.share.ShareSheet.Place.DEVICE -> s(R.string.pm_phone_only)
+            family.plenty.share.ShareSheet.Place.FAMILY -> family.plenty.share.Sharing.label(this, PlentyMapsSync.shareOf(this, name))
+            family.plenty.share.ShareSheet.Place.ACCOUNT -> s(R.string.pm_on_account)
+        }
         val rows: List<SettingsRow> = lists.map { name ->
-            SettingsRow.Toggle(
-                title = name,
-                get = { name in PlentyMapsSync.shared(this) },
-                set = { on ->
-                    PlentyMapsSync.setShared(this, name, on)
+            SettingsRow.Action(name, value = { where(name) }, icon = org.fossify.commons.R.drawable.plenty_ic_archive) { a ->
+                family.plenty.share.ShareSheet.show(a, name, PlentyMapsSync.shareOf(this, name), PlentyMapsSync.placeOf(this, name)) { share, place ->
+                    PlentyMapsSync.set(this, name, share, place)
+                    screen.draw()
                     PlentyMapsSync.maybeSync(this, force = true)
-                },
-            )
+                }
+            }
+        }
+        val theirs: List<SettingsRow> = PlentyMapsSync.sharedWithYou(this).map { (name, edit) ->
+            SettingsRow.Action(name, value = { s(if (edit) R.string.pm_can_edit else R.string.pm_view_only) }, icon = org.fossify.commons.R.drawable.plenty_ic_person) { a ->
+                a.startActivity(Intent(a, app.organicmaps.bookmarks.BookmarkCategoriesActivity::class.java))
+            }
         }
         return SettingsPage(
-            HOUSEHOLD, s(R.string.pm_household), org.fossify.commons.R.drawable.plenty_ic_home, s(R.string.pm_household_desc), listOf(
+            HOUSEHOLD, s(R.string.pm_household), org.fossify.commons.R.drawable.plenty_ic_home, s(R.string.pm_household_desc), listOfNotNull(
                 SettingsSection(s(R.string.pm_household_label), rows.ifEmpty { listOf(SettingsRow.Note(s(R.string.pm_household_none))) }),
+                theirs.takeIf { it.isNotEmpty() }?.let { SettingsSection(s(R.string.pm_shared_with_you), it) },
                 SettingsSection(null, listOf(SettingsRow.Note(s(if (joined) R.string.pm_household_note else R.string.pm_household_join)))),
             )
         )
