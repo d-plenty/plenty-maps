@@ -111,6 +111,18 @@ public class MwmApplication extends Application implements Application.ActivityL
   }
 
   @NonNull
+  /**
+   * Plenty: is the map engine up? False while the app is still starting (before mOrganicMaps exists), in a
+   * background sync Android started without the map, or when Android brings back a Plenty screen after closing
+   * the app in the background. Plenty's code checks this before it touches saved places or other engine parts.
+   */
+  public static boolean isEngineReady()
+  {
+    final MwmApplication app = sInstance;
+    final OrganicMaps maps = app == null ? null : app.mOrganicMaps;
+    return maps != null && maps.arePlatformAndCoreInitialized();
+  }
+
   public static MwmApplication from(@NonNull Context context)
   {
     return (MwmApplication) context.getApplicationContext();

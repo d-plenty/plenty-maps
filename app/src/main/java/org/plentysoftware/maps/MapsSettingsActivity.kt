@@ -31,6 +31,9 @@ class MapsSettingsActivity : BaseSimpleActivity() {
     private val pages by lazy { MapsPages(this) { screen.draw() } }
 
     override fun onCreate(savedInstanceState: Bundle?) {
+        // Plenty: Android can bring Settings back on its own after closing the app in the background, without the
+        // map. Its pages read the map's settings and your lists, so the map engine starts first.
+        PlentyEngine.start(this)
         super.onCreate(savedInstanceState)
         screen = PlentySettingsScreen(this, ::page) { row ->
             // Units in Language and region is the map's units too (distances, speeds, heights)
@@ -159,7 +162,8 @@ class MapsSettingsActivity : BaseSimpleActivity() {
 
     /** Where each of your lists is kept, who it's shared with, and the lists shared with you. */
     private fun household(): SettingsPage {
-        val lists = app.organicmaps.sdk.bookmarks.data.BookmarkManager.INSTANCE.categories.map { it.name }.filterNot { PlentyMapsSync.isMirror(this, it) }
+        val lists = if (!PlentyEngine.ready()) emptyList()
+        else app.organicmaps.sdk.bookmarks.data.BookmarkManager.INSTANCE.categories.map { it.name }.filterNot { PlentyMapsSync.isMirror(this, it) }
         val joined = org.plentysoftware.connect.Connect.client(this).isJoined
         fun where(name: String) = when (PlentyMapsSync.placeOf(this, name)) {
             org.plentysoftware.share.ShareSheet.Place.DEVICE -> s(R.string.pm_phone_only)

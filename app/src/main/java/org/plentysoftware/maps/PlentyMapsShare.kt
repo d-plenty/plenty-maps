@@ -104,7 +104,8 @@ object PlentyMapsShare {
         override val kind = "places"
 
         override fun export(context: Context): PlentyExport {
-            val ids = BookmarkManager.INSTANCE.categories.map { it.id }.toLongArray()
+            // from a background thread; the map engine may not be up yet (a screen Android brought back on its own)
+            val ids = PlentyEngine.run(context) { BookmarkManager.INSTANCE.categories.map { it.id }.toLongArray() }
             if (ids.isEmpty()) throw IllegalStateException(context.getString(R.string.plenty_nothing_saved))
             val file = prepare(ids, KmlFileType.Text) ?: throw IllegalStateException(context.getString(R.string.plenty_export_failed))
             return PlentyExport("plenty-maps-places.${file.extension.ifEmpty { "kmz" }}", "application/octet-stream", file.readBytes())
@@ -115,7 +116,7 @@ object PlentyMapsShare {
                 ?: if (bytes.size > 2 && bytes[0] == 'P'.code.toByte() && bytes[1] == 'K'.code.toByte()) "kmz" else "kml"
             val f = File(context.cacheDir, "plenty-import-${System.currentTimeMillis()}.$ext")
             f.writeBytes(bytes)
-            Handler(Looper.getMainLooper()).post { BookmarkManager.INSTANCE.loadBookmarksFile(f.absolutePath, true) }
+            PlentyEngine.run(context) { BookmarkManager.INSTANCE.loadBookmarksFile(f.absolutePath, true) }
             return context.getString(R.string.plenty_places_adding)
         }
 
@@ -137,30 +138,22 @@ object PlentyMapsShare {
         PlentyBin.restorers[BIN_LIST] = { c, e ->
             val f = File(c.cacheDir, "plenty-restore-${System.currentTimeMillis()}.${JSONObject(e.data).optString("ext", "kml")}")
             f.writeBytes(android.util.Base64.decode(JSONObject(e.data).getString("file"), android.util.Base64.NO_WRAP))
-            Handler(Looper.getMainLooper()).post { BookmarkManager.INSTANCE.loadBookmarksFile(f.absolutePath, true) }
+            PlentyEngine.run(c) { BookmarkManager.INSTANCE.loadBookmarksFile(f.absolutePath, true) }
             true
         }
-        PlentyBin.restorers[BIN_PLACE] = { _, e ->
+        PlentyBin.restorers[BIN_PLACE] = { c, e ->
             val o = JSONObject(e.data)
-            val latch = CountDownLatch(1)
-            var ok = false
-            Handler(Looper.getMainLooper()).post {
-                try {
-                    val bm = BookmarkManager.INSTANCE
-                    val b = bm.addNewBookmark(o.getDouble("lat"), o.getDouble("lon"))
-                    if (b != null) {
-                        bm.setBookmarkParams(b.bookmarkId, o.optString("name"), o.optInt("color", 0), o.optString("desc"))
-                        val cat = o.optLong("cat", -1)
-                        if (cat >= 0 && cat != b.categoryId && bm.categories.any { it.id == cat }) bm.changeBookmarkCategory(b.categoryId, cat, b.bookmarkId)
-                        ok = true
-                    }
-                } catch (_: Exception) {
-                } finally {
-                    latch.countDown()
-                }
+            val lat = o.getDouble("lat")
+            val lon = o.getDouble("lon")
+            if (lat !in -90.0..90.0 || lon !in -180.0..180.0) false
+            else PlentyEngine.run(c) {
+                val bm = BookmarkManager.INSTANCE
+                val b = bm.addNewBookmark(lat, lon) ?: return@run false
+                bm.setBookmarkParams(b.bookmarkId, o.optString("name").take(300), o.optInt("color", 0), o.optString("desc").take(5000))
+                val cat = o.optLong("cat", -1)
+                if (cat >= 0 && cat != b.categoryId && bm.categories.any { it.id == cat }) bm.changeBookmarkCategory(b.categoryId, cat, b.bookmarkId)
+                true
             }
-            latch.await(10, TimeUnit.SECONDS)
-            ok
         }
     }
 

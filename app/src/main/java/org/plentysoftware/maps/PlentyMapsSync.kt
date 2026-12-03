@@ -169,6 +169,14 @@ object PlentyMapsSync {
 
     fun maybeSync(context: Context, force: Boolean = false, done: ((String?) -> Unit)? = null) {
         val app = context.applicationContext
+        // Saved places live in the map engine. Until the map is open (a background sync Android started on its
+        // own, the first-start welcome, the app still starting), there's nothing to sync with: skip. The map
+        // syncs as soon as it's open (MwmActivity.onResume).
+        if (!PlentyEngine.ready()) {
+            done?.invoke(null)
+            return
+        }
+        forgetPending(app)
         val client = Connect.client(app)
         if (!client.isJoined || (!force && System.currentTimeMillis() - Connect.lastSync(app) < EVERY) || !running.compareAndSet(false, true)) {
             done?.invoke(null)
@@ -466,14 +474,30 @@ object PlentyMapsSync {
         }
     }
 
-    /** After leaving the server: the lists shared with you go from this phone; yours stay, shared with nobody. */
+    private const val FORGET = "forget_lists"
+
+    /**
+     * After leaving the server: the lists shared with you go from this phone; yours stay, shared with nobody.
+     * Leaving can be said by another Plenty app while the map isn't open, so the lists to take away are noted
+     * first and taken away once it is ([forgetPending], before any sync could bring them back).
+     */
     fun forget(context: Context) {
-        val names = mirrors(context).values.map { it.name }.toSet()
-        onMain {
+        val app = context.applicationContext
+        val names = mirrors(app).values.map { it.name }.toSet() + prefs(app).getStringSet(FORGET, emptySet())!!
+        prefs(app).edit().remove(MIRRORS).putString(SHARES, "{}").putStringSet(FORGET, names).commit()
+        ConnectPull(app, Connect.client(app), PULL).reset()
+        forgetPending(app)
+    }
+
+    /** Takes away the lists shared with you that [forget] noted, once the map is open. */
+    private fun forgetPending(app: Context) {
+        val names = prefs(app).getStringSet(FORGET, emptySet())!!.toSet()
+        if (names.isEmpty() || !PlentyEngine.ready()) return
+        val gone = onMain {
             val bm = BookmarkManager.INSTANCE
             bm.categories.filter { it.name in names }.forEach { bm.deleteCategory(it.id) }
+            true
         }
-        prefs(context).edit().remove(MIRRORS).putString(SHARES, "{}").apply()
-        ConnectPull(context, Connect.client(context), PULL).reset()
+        if (gone == true) prefs(app).edit().remove(FORGET).apply()
     }
 }

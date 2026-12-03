@@ -88,6 +88,7 @@
   <string name="pm_view_only">View only</string>
   <string name="pm_household_name">Household</string>
   <string name="pm_someone">Someone</string>
+  <string name="pm_engine_not_ready">The map isn't ready yet. Open Plenty Maps, wait for the map to show, then try again.</string>
   <string name="pm_household_join">Join your household\'s Plenty Connect server first (Settings, Plenty Connect).</string>
   <!-- 0.6: settings pages of its own -->
   <string name="pm_nav_route">Your route</string>
