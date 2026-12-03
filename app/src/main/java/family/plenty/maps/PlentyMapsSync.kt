@@ -3,6 +3,7 @@ package family.plenty.maps
 import android.content.Context
 import android.os.Handler
 import android.os.Looper
+import app.organicmaps.R
 import app.organicmaps.sdk.bookmarks.data.BookmarkManager
 import family.plenty.connect.Connect
 import family.plenty.connect.ConnectClient
