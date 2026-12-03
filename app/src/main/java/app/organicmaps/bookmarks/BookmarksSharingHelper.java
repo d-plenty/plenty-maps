@@ -53,7 +53,7 @@ public enum BookmarksSharingHelper
                                        @NonNull BookmarkSharingResult result)
   {
     // Plenty: files Plenty asked for itself (recycle bin, Move your data) aren't for the share sheet
-    if (family.plenty.maps.PlentyMapsShare.claims(result))
+    if (org.plentysoftware.maps.PlentyMapsShare.claims(result))
       return;
     if (mProgressDialog != null && mProgressDialog.isShowing())
       mProgressDialog.dismiss();
@@ -62,7 +62,7 @@ public enum BookmarksSharingHelper
     {
     // Plenty: a QR code another Plenty Maps scans (over Wi-Fi when it's big), or Bluetooth or another app
     case BookmarkSharingResult.SUCCESS ->
-      family.plenty.maps.PlentyMapsShare.file(context, result.getSharingPath(), result.getMimeType());
+      org.plentysoftware.maps.PlentyMapsShare.file(context, result.getSharingPath(), result.getMimeType());
     case BookmarkSharingResult.EMPTY_CATEGORY ->
       new MaterialAlertDialogBuilder(context)
           .setTitle(R.string.bookmarks_error_title_share_empty)

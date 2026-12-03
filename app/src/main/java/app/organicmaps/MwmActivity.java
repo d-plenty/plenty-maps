@@ -311,7 +311,7 @@ public class MwmActivity extends BaseMwmFragmentActivity
       throw new AssertionError("Must be called with initialized Drape");
 
     // Plenty: saved places and tracks brought in by "Restore from a backup" on first start
-    family.plenty.maps.PlentyRestore.INSTANCE.importPending(this);
+    org.plentysoftware.maps.PlentyRestore.INSTANCE.importPending(this);
 
     final Intent intent = getIntent();
     if (intent == null || intent.getBooleanExtra(EXTRA_CONSUMED, false))
@@ -319,11 +319,11 @@ public class MwmActivity extends BaseMwmFragmentActivity
     intent.putExtra(EXTRA_CONSUMED, true);
 
     // Plenty: directions to Home, Work or another place of yours (from Saved)
-    if (intent.hasExtra(family.plenty.maps.PlentyPlaces.EXTRA_ROUTE_LAT))
+    if (intent.hasExtra(org.plentysoftware.maps.PlentyPlaces.EXTRA_ROUTE_LAT))
     {
-      final double lat = intent.getDoubleExtra(family.plenty.maps.PlentyPlaces.EXTRA_ROUTE_LAT, 0);
-      final double lon = intent.getDoubleExtra(family.plenty.maps.PlentyPlaces.EXTRA_ROUTE_LON, 0);
-      final String name = intent.getStringExtra(family.plenty.maps.PlentyPlaces.EXTRA_ROUTE_NAME);
+      final double lat = intent.getDoubleExtra(org.plentysoftware.maps.PlentyPlaces.EXTRA_ROUTE_LAT, 0);
+      final double lon = intent.getDoubleExtra(org.plentysoftware.maps.PlentyPlaces.EXTRA_ROUTE_LON, 0);
+      final String name = intent.getStringExtra(org.plentysoftware.maps.PlentyPlaces.EXTRA_ROUTE_NAME);
       RoutingController.get().prepare(
           MwmApplication.from(this).getLocationHelper().getMyPosition(),
           MapObject.createMapObject(FeatureId.EMPTY, MapObject.API_POINT, name == null ? "" : name, "", lat, lon));
@@ -1228,10 +1228,10 @@ public class MwmActivity extends BaseMwmFragmentActivity
   {
     super.onResume();
     // Plenty: saved places with Plenty Connect (when joined; at most every 15 minutes)
-    family.plenty.maps.PlentyMapsSync.INSTANCE.maybeSync(this, false, null);
-    family.plenty.bin.PlentyBin.INSTANCE.tellIfPending(this);
+    org.plentysoftware.maps.PlentyMapsSync.INSTANCE.maybeSync(this, false, null);
+    org.plentysoftware.bin.PlentyBin.INSTANCE.tellIfPending(this);
     // Plenty: downloaded maps update by themselves, if you've chosen that (Settings › Offline maps)
-    family.plenty.maps.PlentyMapUpdates.maybeUpdate(this);
+    org.plentysoftware.maps.PlentyMapUpdates.maybeUpdate(this);
     ThemeSwitcher.INSTANCE.restart(mMapController.isRenderingActive());
     refreshSearchToolbar();
     setFullscreen(isFullscreen());
@@ -2490,7 +2490,7 @@ public class MwmActivity extends BaseMwmFragmentActivity
   private void onOpenSettings()
   {
     // Plenty: Plenty's settings screen, the same as every Plenty app (CoMaps' pages open from it)
-    Intent intent = new Intent(this, family.plenty.maps.MapsSettingsActivity.class);
+    Intent intent = new Intent(this, org.plentysoftware.maps.MapsSettingsActivity.class);
     mSettingsLauncher.launch(intent);
   }
 

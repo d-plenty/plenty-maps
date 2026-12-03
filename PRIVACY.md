@@ -39,4 +39,4 @@ Logs are made only when you tap Settings › Advanced › Logs, and you choose w
 
 ## Contact
 
-Questions: https://github.com/d-plenty/plenty-maps/issues
+Questions: https://github.com/plentysoftware/plenty-maps/issues

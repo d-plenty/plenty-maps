@@ -1,4 +1,4 @@
-package family.plenty.maps
+package org.plentysoftware.maps
 
 import android.app.Activity
 import android.view.View
@@ -6,8 +6,8 @@ import android.view.ViewGroup
 import android.widget.ArrayAdapter
 import android.widget.TextView
 import androidx.appcompat.app.AlertDialog
-import family.plenty.ui.PlentyUi
-import family.plenty.ui.showPlenty
+import org.plentysoftware.ui.PlentyUi
+import org.plentysoftware.ui.showPlenty
 import org.fossify.commons.extensions.getProperTextColor
 
 /**

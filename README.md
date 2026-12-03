@@ -10,16 +10,16 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/d-plenty/plenty-maps/releases"><img alt="Testing version" src="https://img.shields.io/github/v/release/d-plenty/plenty-maps?include_prereleases&label=testing&color=ffcd00"></a>
+  <a href="https://github.com/plentysoftware/plenty-maps/releases"><img alt="Testing version" src="https://img.shields.io/github/v/release/plentysoftware/plenty-maps?include_prereleases&label=testing&color=ffcd00"></a>
   <img alt="Android 8.0 or newer" src="https://img.shields.io/badge/Android-8.0%2B-0B6E4F">
   <img alt="Licence: GPL-3.0" src="https://img.shields.io/badge/licence-GPL--3.0-0F1F3A">
   <img alt="No account, no ads, no tracking" src="https://img.shields.io/badge/no%20account%20·%20no%20ads%20·%20no%20tracking-grey">
 </p>
 
 <p align="center">
-  <a href="https://github.com/d-plenty/plenty-maps/releases/latest"><img alt="Download the APK from GitHub" src="docs/badge-download-apk.svg" height="54"></a>
-  <a href="https://d-plenty.github.io/plenty-fdroid/maps/#install"><img alt="Get it on F-Droid from the Plenty Apps repo" src="docs/badge-fdroid.svg" height="54"></a>
-  <a href="https://apps.obtainium.imranr.dev/redirect?r=obtainium://add/https://github.com/d-plenty/plenty-maps"><img alt="Get it on Obtainium" src="https://raw.githubusercontent.com/ImranR98/Obtainium/main/assets/graphics/badge_obtainium.png" height="62"></a>
+  <a href="https://github.com/plentysoftware/plenty-maps/releases/latest"><img alt="Download the APK from GitHub" src="docs/badge-download-apk.svg" height="54"></a>
+  <a href="https://apps.plentysoftware.org/maps/#install"><img alt="Get it on F-Droid from the Plenty Apps repo" src="docs/badge-fdroid.svg" height="54"></a>
+  <a href="https://apps.obtainium.imranr.dev/redirect?r=obtainium://add/https://github.com/plentysoftware/plenty-maps"><img alt="Get it on Obtainium" src="https://raw.githubusercontent.com/ImranR98/Obtainium/main/assets/graphics/badge_obtainium.png" height="62"></a>
 </p>
 
 <p align="center">
@@ -27,7 +27,7 @@
   <a href="#features">What it does</a> ·
   <a href="#privacy">Privacy</a> ·
   <a href="SECURITY.md">Security</a> ·
-  <a href="https://d-plenty.github.io/plenty-fdroid/maps/">Website</a> ·
+  <a href="https://apps.plentysoftware.org/maps/">Website</a> ·
   <a href="#part-of-plenty-apps">All Plenty apps</a>
 </p>
 
@@ -55,12 +55,12 @@ Plenty Maps is a modern, easy offline maps app. Download the area you need once,
 
 | | |
 |---|---|
-| **F-Droid** (recommended) | Add the Plenty Apps repo: on your phone, open [https://d-plenty.github.io/plenty-fdroid/maps/](https://d-plenty.github.io/plenty-fdroid/maps/) and tap **Add the Plenty Apps repo**, or in F-Droid go to Settings → Repositories → + and paste the link below. Then search for Plenty Maps. |
-| **Obtainium** | [Add Plenty Maps to Obtainium](https://apps.obtainium.imranr.dev/redirect?r=obtainium://add/https://github.com/d-plenty/plenty-maps), or add `https://github.com/d-plenty/plenty-maps`. |
-| **APK** | Download it from [Releases](https://github.com/d-plenty/plenty-maps/releases/latest). |
+| **F-Droid** (recommended) | Add the Plenty Apps repo: on your phone, open [https://apps.plentysoftware.org/maps/](https://apps.plentysoftware.org/maps/) and tap **Add the Plenty Apps repo**, or in F-Droid go to Settings → Repositories → + and paste the link below. Then search for Plenty Maps. |
+| **Obtainium** | [Add Plenty Maps to Obtainium](https://apps.obtainium.imranr.dev/redirect?r=obtainium://add/https://github.com/plentysoftware/plenty-maps), or add `https://github.com/plentysoftware/plenty-maps`. |
+| **APK** | Download it from [Releases](https://github.com/plentysoftware/plenty-maps/releases/latest). |
 
 ```
-https://d-plenty.github.io/plenty-fdroid/repo?fingerprint=DA44D65827E471D60B6237021C0DF362D208F990466E1C71A360FDCD469E2A87
+https://apps.plentysoftware.org/repo?fingerprint=DA44D65827E471D60B6237021C0DF362D208F990466E1C71A360FDCD469E2A87
 ```
 
 Every Plenty app is signed with the same key, so all three give you exactly the same app. To check you have the
@@ -71,7 +71,7 @@ real thing (SHA-256):
 
 ## How it's made
 
-Since 0.4.0, Plenty Maps is **[CoMaps](https://www.comaps.app/)' own Android app** (`app/`, from CoMaps' `android/app`) with Plenty's changes on top: the layout, Home and Work, the welcome, settings, sharing, the recycle bin and Plenty Connect, using [plenty-apps](https://github.com/d-plenty/plenty-apps), the code every Plenty app shares. The CoMaps map engine (drawing, offline search, routing, voice guidance) is included unchanged as a Git submodule (`engine/`), and `tools/plenty/upstream.sh` brings each new CoMaps release in. Maps download from **CoMaps' map servers**, which turn OpenStreetMap into offline maps every week.
+Since 0.4.0, Plenty Maps is **[CoMaps](https://www.comaps.app/)' own Android app** (`app/`, from CoMaps' `android/app`) with Plenty's changes on top: the layout, Home and Work, the welcome, settings, sharing, the recycle bin and Plenty Connect, using [plenty-apps](https://github.com/plentysoftware/plenty-apps), the code every Plenty app shares. The CoMaps map engine (drawing, offline search, routing, voice guidance) is included unchanged as a Git submodule (`engine/`), and `tools/plenty/upstream.sh` brings each new CoMaps release in. Maps download from **CoMaps' map servers**, which turn OpenStreetMap into offline maps every week.
 
 ## Credits
 
@@ -89,24 +89,24 @@ Everything stays on your phone. See [PRIVACY.md](PRIVACY.md).
 
 ## Part of Plenty Apps
 
-<img src="https://d-plenty.github.io/plenty-fdroid/brand/plenty-apps-icon.svg" width="56" align="left" alt="Plenty Apps logo">
+<img src="https://apps.plentysoftware.org/brand/plenty-apps-icon.svg" width="56" align="left" alt="Plenty Apps logo">
 
-**[Plenty Apps](https://d-plenty.github.io/plenty-fdroid/)** is a family of free, open-source, local-first Android apps. Private by design, open for
+**[Plenty Apps](https://apps.plentysoftware.org/)** is a family of free, open-source, local-first Android apps. Private by design, open for
 anyone to check, and built to keep working for years without anyone's cloud.
 <br clear="left">
 
 | | App | |
 |---|---|---|
-| <img src="https://d-plenty.github.io/plenty-fdroid/brand/icons/talk.svg" width="40" alt=""> | [**Plenty Talk**](https://d-plenty.github.io/plenty-fdroid/talk/) | Calls, texts and contacts in one app. |
-| <img src="https://d-plenty.github.io/plenty-fdroid/brand/icons/phone.svg" width="40" alt=""> | [**Plenty Phone**](https://d-plenty.github.io/plenty-fdroid/phone/) | Your calls and contacts, simply. |
-| <img src="https://d-plenty.github.io/plenty-fdroid/brand/icons/messages.svg" width="40" alt=""> | [**Plenty Messages**](https://d-plenty.github.io/plenty-fdroid/messages/) | Texts and picture messages, kept private. |
-| <img src="https://d-plenty.github.io/plenty-fdroid/brand/icons/contacts.svg" width="40" alt=""> | [**Plenty Contacts**](https://d-plenty.github.io/plenty-fdroid/contacts/) | Everyone you know, in one place. |
-| <img src="https://d-plenty.github.io/plenty-fdroid/brand/icons/calendar.svg" width="40" alt=""> | [**Plenty Calendar**](https://d-plenty.github.io/plenty-fdroid/calendar/) | All your calendars, in one place. |
-| <img src="https://d-plenty.github.io/plenty-fdroid/brand/icons/notes.svg" width="40" alt=""> | [**Plenty Notes**](https://d-plenty.github.io/plenty-fdroid/notes/) | Notes that are just files. |
-| <img src="https://d-plenty.github.io/plenty-fdroid/brand/icons/to-do.svg" width="40" alt=""> | [**Plenty To Do**](https://d-plenty.github.io/plenty-fdroid/to-do/) | To-do lists that stay on your phone. |
-| <img src="https://d-plenty.github.io/plenty-fdroid/brand/icons/connect.svg" width="40" alt=""> | [**Plenty Connect**](https://d-plenty.github.io/plenty-fdroid/connect/) | The household server they can all sync with (optional). |
+| <img src="https://apps.plentysoftware.org/brand/icons/talk.svg" width="40" alt=""> | [**Plenty Talk**](https://apps.plentysoftware.org/talk/) | Calls, texts and contacts in one app. |
+| <img src="https://apps.plentysoftware.org/brand/icons/phone.svg" width="40" alt=""> | [**Plenty Phone**](https://apps.plentysoftware.org/phone/) | Your calls and contacts, simply. |
+| <img src="https://apps.plentysoftware.org/brand/icons/messages.svg" width="40" alt=""> | [**Plenty Messages**](https://apps.plentysoftware.org/messages/) | Texts and picture messages, kept private. |
+| <img src="https://apps.plentysoftware.org/brand/icons/contacts.svg" width="40" alt=""> | [**Plenty Contacts**](https://apps.plentysoftware.org/contacts/) | Everyone you know, in one place. |
+| <img src="https://apps.plentysoftware.org/brand/icons/calendar.svg" width="40" alt=""> | [**Plenty Calendar**](https://apps.plentysoftware.org/calendar/) | All your calendars, in one place. |
+| <img src="https://apps.plentysoftware.org/brand/icons/notes.svg" width="40" alt=""> | [**Plenty Notes**](https://apps.plentysoftware.org/notes/) | Notes that are just files. |
+| <img src="https://apps.plentysoftware.org/brand/icons/to-do.svg" width="40" alt=""> | [**Plenty To Do**](https://apps.plentysoftware.org/to-do/) | To-do lists that stay on your phone. |
+| <img src="https://apps.plentysoftware.org/brand/icons/connect.svg" width="40" alt=""> | [**Plenty Connect**](https://apps.plentysoftware.org/connect/) | The household server they can all sync with (optional). |
 
-All built on [plenty-apps](https://github.com/d-plenty/plenty-apps), the shared code that gives them one look, the same settings and
+All built on [plenty-apps](https://github.com/plentysoftware/plenty-apps), the shared code that gives them one look, the same settings and
 Plenty Connect sync.
 
 ## Licence

@@ -93,12 +93,12 @@ public class SplashActivity extends AppCompatActivity
     if (mCanceled)
       return;
     // Plenty: the welcome (what Plenty Maps is, our privacy promise, restore or start fresh) comes first, once
-    if (!family.plenty.welcome.PlentyWelcome.INSTANCE.done(this))
+    if (!org.plentysoftware.welcome.PlentyWelcome.INSTANCE.done(this))
     {
       if (!mWelcomeShown)
       {
         mWelcomeShown = true;
-        family.plenty.welcome.PlentyWelcome.INSTANCE.maybeShow(this);
+        org.plentysoftware.welcome.PlentyWelcome.INSTANCE.maybeShow(this);
       }
       else
         finish(); // backed out of the welcome

@@ -1,4 +1,4 @@
-package family.plenty.maps
+package org.plentysoftware.maps
 
 import android.app.Activity
 import android.content.Intent
@@ -8,12 +8,12 @@ import app.organicmaps.R
 import app.organicmaps.help.HelpActivity
 import app.organicmaps.sdk.settings.UnitLocale
 import app.organicmaps.settings.SettingsActivity
-import family.plenty.theme.PlentyRegion
-import family.plenty.settings.PlentySettingsScreen
-import family.plenty.settings.SettingsPage
-import family.plenty.settings.SettingsRow
-import family.plenty.settings.SettingsSection
-import family.plenty.settings.SharedPages
+import org.plentysoftware.theme.PlentyRegion
+import org.plentysoftware.settings.PlentySettingsScreen
+import org.plentysoftware.settings.SettingsPage
+import org.plentysoftware.settings.SettingsRow
+import org.plentysoftware.settings.SettingsSection
+import org.plentysoftware.settings.SharedPages
 import org.fossify.commons.activities.BaseSimpleActivity
 import org.fossify.commons.extensions.toast
 
@@ -72,7 +72,7 @@ class MapsSettingsActivity : BaseSimpleActivity() {
         ABOUT_COMAPS -> aboutCoMaps()
         HOUSEHOLD -> household()
         DATA -> data()
-        family.plenty.settings.ConnectPage.ID -> family.plenty.settings.ConnectPage.page(
+        org.plentysoftware.settings.ConnectPage.ID -> org.plentysoftware.settings.ConnectPage.page(
             activity = this,
             kinds = listOf(PlentyMapsSync.PLACES to s(R.string.pm_sync_places)),
             syncNow = {
@@ -160,15 +160,15 @@ class MapsSettingsActivity : BaseSimpleActivity() {
     /** Where each of your lists is kept, who it's shared with, and the lists shared with you. */
     private fun household(): SettingsPage {
         val lists = app.organicmaps.sdk.bookmarks.data.BookmarkManager.INSTANCE.categories.map { it.name }.filterNot { PlentyMapsSync.isMirror(this, it) }
-        val joined = family.plenty.connect.Connect.client(this).isJoined
+        val joined = org.plentysoftware.connect.Connect.client(this).isJoined
         fun where(name: String) = when (PlentyMapsSync.placeOf(this, name)) {
-            family.plenty.share.ShareSheet.Place.DEVICE -> s(R.string.pm_phone_only)
-            family.plenty.share.ShareSheet.Place.FAMILY -> family.plenty.share.Sharing.label(this, PlentyMapsSync.shareOf(this, name))
-            family.plenty.share.ShareSheet.Place.ACCOUNT -> s(R.string.pm_on_account)
+            org.plentysoftware.share.ShareSheet.Place.DEVICE -> s(R.string.pm_phone_only)
+            org.plentysoftware.share.ShareSheet.Place.FAMILY -> org.plentysoftware.share.Sharing.label(this, PlentyMapsSync.shareOf(this, name))
+            org.plentysoftware.share.ShareSheet.Place.ACCOUNT -> s(R.string.pm_on_account)
         }
         val rows: List<SettingsRow> = lists.map { name ->
             SettingsRow.Action(name, value = { where(name) }, icon = org.fossify.commons.R.drawable.plenty_ic_archive) { a ->
-                family.plenty.share.ShareSheet.show(a, name, PlentyMapsSync.shareOf(this, name), PlentyMapsSync.placeOf(this, name)) { share, place ->
+                org.plentysoftware.share.ShareSheet.show(a, name, PlentyMapsSync.shareOf(this, name), PlentyMapsSync.placeOf(this, name)) { share, place ->
                     PlentyMapsSync.set(this, name, share, place)
                     screen.draw()
                     PlentyMapsSync.maybeSync(this, force = true)
@@ -240,6 +240,6 @@ class MapsSettingsActivity : BaseSimpleActivity() {
         const val ABOUT_COMAPS = "about_comaps"
         const val HOUSEHOLD = "household"
         const val DATA = "maps_data"
-        private const val REPO = "https://github.com/d-plenty/plenty-maps"
+        private const val REPO = "https://github.com/plentysoftware/plenty-maps"
     }
 }

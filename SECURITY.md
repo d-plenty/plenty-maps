@@ -21,4 +21,4 @@ for exactly what touches the internet (map downloads from CoMaps' servers, and o
 ## Reporting a problem
 
 Please report security problems privately with a
-[security advisory](https://github.com/d-plenty/plenty-maps/security/advisories/new). You'll get an answer within a week.
+[security advisory](https://github.com/plentysoftware/plenty-maps/security/advisories/new). You'll get an answer within a week.

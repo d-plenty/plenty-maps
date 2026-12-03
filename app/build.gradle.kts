@@ -14,7 +14,7 @@ java {
 }
 
 val appName = "Plenty Maps"
-val appId = "family.plenty.maps"
+val appId = "org.plentysoftware.maps"
 
 android {
     namespace = "app.organicmaps"
@@ -128,6 +128,7 @@ android {
             applicationIdSuffix = ".debug" // Allows installing debug and release builds together.
             versionNameSuffix = "-debug"
             resValue("string", "app_name", "$appName Debug")
+            resValue("string", "app_home_name", "Maps Debug")
         }
         release {
             signingConfig = signingConfigs.findByName("release") ?: signingConfigs["debug"]
@@ -135,6 +136,8 @@ android {
             isShrinkResources = true
             proguardFiles(getDefaultProguardFile("proguard-android-optimize.txt"), "proguard-rules.pro")
             resValue("string", "app_name", appName)
+            // the phone's home screen shows the short name; "Plenty Maps" everywhere else
+            resValue("string", "app_home_name", "Maps")
         }
     }
 

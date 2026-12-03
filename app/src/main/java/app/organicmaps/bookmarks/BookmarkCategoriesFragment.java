@@ -132,7 +132,7 @@ public class BookmarkCategoriesFragment extends BaseMwmRecyclerFragment<Bookmark
     super.onViewCreated(view, savedInstanceState);
 
     // Plenty: Home and Work at the top
-    family.plenty.maps.PlentyPlaces.INSTANCE.bind(requireActivity(), view);
+    org.plentysoftware.maps.PlentyPlaces.INSTANCE.bind(requireActivity(), view);
 
     getAdapter().setOnClickListener(this);
     getAdapter().setOnLongClickListener(this);
@@ -519,7 +519,7 @@ public class BookmarkCategoriesFragment extends BaseMwmRecyclerFragment<Bookmark
   private void onDeleteActionSelected(@NonNull BookmarkCategory category)
   {
     // Plenty: a copy of the list goes to the recycle bin first
-    family.plenty.maps.PlentyMapsShare.binList(requireActivity(), category.getId(), category.getName(), false, () -> {
+    org.plentysoftware.maps.PlentyMapsShare.binList(requireActivity(), category.getId(), category.getName(), false, () -> {
       BookmarkManager.INSTANCE.deleteCategory(category.getId());
       if (isAdded())
         getAdapter().notifyDataSetChanged();

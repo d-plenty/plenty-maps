@@ -363,7 +363,7 @@
 
     <activity-alias
       android:name="app.organicmaps.DownloadResourcesActivity"
-      android:label="@string/app_name"
+      android:label="@string/app_home_name"
       android:targetActivity="app.organicmaps.SplashActivity"
       android:exported="true">
       <intent-filter>
@@ -381,23 +381,23 @@
         android:windowSoftInputMode="stateAlwaysHidden|adjustPan"/>
 
     <!-- Plenty: the shared Plenty screens use the Plenty look (they're built on Fossify's) -->
-    <activity android:name="family.plenty.bin.PlentyBinActivity" android:theme="@style/AppTheme" tools:node="merge" />
-    <activity android:name="family.plenty.welcome.PlentyWelcomeActivity" android:theme="@style/AppTheme" tools:node="merge" />
-    <activity android:name="family.plenty.share.PlentyTransferActivity" android:theme="@style/AppTheme" tools:node="merge" />
-    <activity android:name="family.plenty.connect.ConnectJoinActivity" android:theme="@style/AppTheme" tools:node="merge" />
+    <activity android:name="org.plentysoftware.bin.PlentyBinActivity" android:theme="@style/AppTheme" tools:node="merge" />
+    <activity android:name="org.plentysoftware.welcome.PlentyWelcomeActivity" android:theme="@style/AppTheme" tools:node="merge" />
+    <activity android:name="org.plentysoftware.share.PlentyTransferActivity" android:theme="@style/AppTheme" tools:node="merge" />
+    <activity android:name="org.plentysoftware.connect.ConnectJoinActivity" android:theme="@style/AppTheme" tools:node="merge" />
     <activity android:name="org.fossify.commons.activities.LicenseActivity" android:theme="@style/AppTheme" tools:node="merge" />
     <activity android:name="org.fossify.commons.activities.AppLockActivity" android:theme="@style/AppTheme" tools:node="merge" />
 
     <!-- Plenty: settings, the same as every Plenty app -->
     <activity
-        android:name="family.plenty.maps.MapsSettingsActivity"
+        android:name="org.plentysoftware.maps.MapsSettingsActivity"
         android:exported="false"
         android:label="@string/settings"
         android:theme="@style/AppTheme" />
 
     <!-- Plenty: restore maps and saved places from a folder (first start) -->
     <activity
-        android:name="family.plenty.maps.PlentyRestoreActivity"
+        android:name="org.plentysoftware.maps.PlentyRestoreActivity"
         android:exported="false"
         android:theme="@style/Plenty.Transparent" />
 

@@ -1,4 +1,4 @@
-package family.plenty.maps
+package org.plentysoftware.maps
 
 import android.content.Context
 import android.content.pm.ShortcutManager

@@ -32,6 +32,6 @@
 # Plenty: settings pages are opened by class name (Plenty's settings screen opens CoMaps' pages directly)
 -keep class app.organicmaps.settings.** extends androidx.fragment.app.Fragment { <init>(); }
 # Plenty: the shared Plenty code reads some things by name (settings files, serialization)
--keep class family.plenty.** { *; }
+-keep class org.plentysoftware.** { *; }
 -dontwarn org.fossify.**
--dontwarn family.plenty.**
+-dontwarn org.plentysoftware.**

@@ -51,7 +51,7 @@ public class MenuAdapter extends RecyclerView.Adapter<MenuAdapter.ViewHolder>
     viewHolder.getTitleTextView().setText(item.titleRes);
     // Plenty: a line about what each menu item does
     final MaterialTextView sub = viewHolder.itemView.findViewById(R.id.bottom_sheet_menu_item_sub);
-    final int about = family.plenty.maps.PlentyMenu.INSTANCE.about(item.titleRes);
+    final int about = org.plentysoftware.maps.PlentyMenu.INSTANCE.about(item.titleRes);
     if (sub != null)
     {
       if (about != 0)

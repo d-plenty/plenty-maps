@@ -1,16 +1,16 @@
-package family.plenty.maps
+package org.plentysoftware.maps
 
 import android.content.Context
 import android.os.Handler
 import android.os.Looper
 import app.organicmaps.R
 import app.organicmaps.sdk.bookmarks.data.BookmarkManager
-import family.plenty.connect.Connect
-import family.plenty.connect.ConnectClient
-import family.plenty.connect.ConnectPull
-import family.plenty.connect.ConnectPush
-import family.plenty.share.ShareSheet
-import family.plenty.share.Sharing
+import org.plentysoftware.connect.Connect
+import org.plentysoftware.connect.ConnectClient
+import org.plentysoftware.connect.ConnectPull
+import org.plentysoftware.connect.ConnectPush
+import org.plentysoftware.share.ShareSheet
+import org.plentysoftware.share.Sharing
 import kotlinx.serialization.json.JsonArray
 import kotlinx.serialization.json.JsonObject
 import kotlinx.serialization.json.JsonPrimitive
@@ -399,7 +399,7 @@ object PlentyMapsSync {
                 client.call("POST", "/api/v1/sync", buildJsonObject { put("lastWins", true); put("changes", JsonArray(adopt)) })
             } catch (_: Exception) {
             }
-            family.plenty.connect.ConnectSync.soon(app)
+            org.plentysoftware.connect.ConnectSync.soon(app)
         }
     }
 

@@ -1,18 +1,18 @@
-package family.plenty.maps
+package org.plentysoftware.maps
 
 import app.organicmaps.sdk.util.Config
 import android.app.Application
 import android.content.Intent
 import app.organicmaps.R
-import family.plenty.welcome.PlentyWelcome
+import org.plentysoftware.welcome.PlentyWelcome
 
 /** Plenty's side of Plenty Maps, set up as the app starts (from MwmApplication). */
 object PlentyMaps {
-    const val PRIVACY_URL = "https://github.com/d-plenty/plenty-maps/blob/main/PRIVACY.md"
+    const val PRIVACY_URL = "https://github.com/plentysoftware/plenty-maps/blob/main/PRIVACY.md"
 
     fun setUp(app: Application) {
         // Move your data (all your lists, password-protected if you like) and the recycle bin
-        family.plenty.share.PlentyData.app = PlentyMapsShare.Data
+        org.plentysoftware.share.PlentyData.app = PlentyMapsShare.Data
         PlentyMapsShare.setUpBin()
         PlentyWelcome.privacyNote = app.getString(R.string.plenty_welcome_maps_title) to app.getString(R.string.plenty_welcome_maps)
         PlentyWelcome.privacyUrl = PRIVACY_URL
@@ -20,8 +20,8 @@ object PlentyMaps {
         PlentyWelcome.offerJoin = true
         PlentyWelcome.connectKinds = listOf(PlentyMapsSync.PLACES to app.getString(R.string.pm_sync_places))
         // background sync at the phone's interval (the same for every Plenty app), soon after changes
-        family.plenty.connect.ConnectSync.register(app) { c, force, done -> PlentyMapsSync.maybeSync(c, force, done) }
-        family.plenty.connect.Connect.onLeft = { c -> PlentyMapsSync.forget(c) }
+        org.plentysoftware.connect.ConnectSync.register(app) { c, force, done -> PlentyMapsSync.maybeSync(c, force, done) }
+        org.plentysoftware.connect.Connect.onLeft = { c -> PlentyMapsSync.forget(c) }
         PlentyWelcome.restore = PlentyWelcome.Restore(
             title = app.getString(R.string.plenty_welcome_restore_title),
             body = app.getString(R.string.plenty_welcome_restore_body),

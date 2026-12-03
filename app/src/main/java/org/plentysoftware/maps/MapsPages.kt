@@ -1,4 +1,4 @@
-package family.plenty.maps
+package org.plentysoftware.maps
 
 import android.app.Activity
 import android.content.Intent
@@ -18,9 +18,9 @@ import app.organicmaps.sdk.util.PowerManagment
 import app.organicmaps.settings.SettingsActivity
 import app.organicmaps.util.ThemeSwitcher
 import app.organicmaps.util.Utils
-import family.plenty.settings.SettingsPage
-import family.plenty.settings.SettingsRow
-import family.plenty.settings.SettingsSection
+import org.plentysoftware.settings.SettingsPage
+import org.plentysoftware.settings.SettingsRow
+import org.plentysoftware.settings.SettingsSection
 import org.fossify.commons.R as CR
 
 /**

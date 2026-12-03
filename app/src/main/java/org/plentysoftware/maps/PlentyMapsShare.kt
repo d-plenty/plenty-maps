@@ -1,4 +1,4 @@
-package family.plenty.maps
+package org.plentysoftware.maps
 
 import android.app.Activity
 import android.content.Context
@@ -8,11 +8,11 @@ import app.organicmaps.R
 import app.organicmaps.sdk.bookmarks.data.BookmarkManager
 import app.organicmaps.sdk.bookmarks.data.BookmarkSharingResult
 import app.organicmaps.sdk.bookmarks.data.KmlFileType
-import family.plenty.bin.PlentyBin
-import family.plenty.share.PlentyDataSource
-import family.plenty.share.PlentyExport
-import family.plenty.share.PlentyFileProvider
-import family.plenty.share.SendOnce
+import org.plentysoftware.bin.PlentyBin
+import org.plentysoftware.share.PlentyDataSource
+import org.plentysoftware.share.PlentyExport
+import org.plentysoftware.share.PlentyFileProvider
+import org.plentysoftware.share.SendOnce
 import org.json.JSONObject
 import java.io.File
 import java.util.concurrent.CountDownLatch

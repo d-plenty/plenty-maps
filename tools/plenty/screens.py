@@ -16,7 +16,7 @@ import sys
 import time
 import xml.etree.ElementTree as ET
 
-PKG = "family.plenty.maps"
+PKG = "org.plentysoftware.maps"
 ACT = PKG + "/app.organicmaps.SplashActivity"
 
 # Never tapped by the button check: they'd wipe the test data, or are the system's own buttons.

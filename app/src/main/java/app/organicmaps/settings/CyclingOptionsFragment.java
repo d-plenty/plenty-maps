@@ -33,7 +33,7 @@ public class CyclingOptionsFragment extends Fragment
   {
     View root = inflater.inflate(R.layout.fragment_cycling_options, container, false);
     initViews(root);
-    family.plenty.maps.PlentyRows.cards(root);
+    org.plentysoftware.maps.PlentyRows.cards(root);
     return root;
   }
 

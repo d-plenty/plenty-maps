@@ -1,4 +1,4 @@
-package family.plenty.maps
+package org.plentysoftware.maps
 
 import android.app.Activity
 import android.content.Context
@@ -12,7 +12,7 @@ import androidx.appcompat.app.AppCompatActivity
 import app.organicmaps.R
 import app.organicmaps.sdk.bookmarks.data.BookmarkManager
 import app.organicmaps.sdk.settings.StoragePathManager
-import family.plenty.ui.showPlenty
+import org.plentysoftware.ui.showPlenty
 import org.json.JSONObject
 import java.io.File
 

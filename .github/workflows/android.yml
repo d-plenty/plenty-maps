@@ -2,7 +2,7 @@ name: Plenty Maps Android
 
 # A full build with the map engine. Like the other Plenty apps, raising plentyVersion in build.gradle.kts on main
 # publishes a GitHub release (tagged v<version>) with the signed APK, if that version isn't released yet. Pushing a
-# tag like v0.4.0 does too. The Plenty Apps F-Droid repo (d-plenty/plenty-fdroid) picks it up within the hour.
+# tag like v0.4.0 does too. The Plenty Apps F-Droid repo (plentysoftware/plenty-fdroid) picks it up within the hour.
 # Start it by hand for a test APK.
 on:
   workflow_dispatch:

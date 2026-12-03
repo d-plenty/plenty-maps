@@ -559,7 +559,7 @@ public class PlacePageController
                                           (dialog, which) -> {
                                             // Plenty: a copy goes to the recycle bin first
                                             final Track track = (Track) mMapObject;
-                                            family.plenty.maps.PlentyMapsShare.binList(requireActivity(), track.getTrackId(), track.getName(), true,
+                                            org.plentysoftware.maps.PlentyMapsShare.binList(requireActivity(), track.getTrackId(), track.getName(), true,
                                                 () -> BookmarkManager.INSTANCE.deleteTrack(track.getTrackId()));
                                             close();
                                           })

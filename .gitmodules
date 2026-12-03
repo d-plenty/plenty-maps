@@ -3,4 +3,4 @@
 	url = https://github.com/comaps/comaps.git
 [submodule "plenty-apps"]
 	path = plenty-apps
-	url = https://github.com/d-plenty/plenty-apps
+	url = https://github.com/plentysoftware/plenty-apps

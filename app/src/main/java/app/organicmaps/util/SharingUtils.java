@@ -147,7 +147,7 @@ public class SharingUtils
     // Plenty: a QR code any phone's camera opens in a maps app, or Bluetooth or another app
     if (context instanceof android.app.Activity)
     {
-      family.plenty.maps.PlentyMapsShare.place((android.app.Activity) context, object.getName(), geoUrl, text);
+      org.plentysoftware.maps.PlentyMapsShare.place((android.app.Activity) context, object.getName(), geoUrl, text);
       return;
     }
 
@@ -177,7 +177,7 @@ public class SharingUtils
     // Plenty: a QR code any phone's camera opens in a maps app, or Bluetooth or another app
     if (context instanceof android.app.Activity)
     {
-      family.plenty.maps.PlentyMapsShare.place((android.app.Activity) context, bookmark.getName(), geoUrl, text.toString());
+      org.plentysoftware.maps.PlentyMapsShare.place((android.app.Activity) context, bookmark.getName(), geoUrl, text.toString());
       return;
     }
     context.startActivity(Intent.createChooser(intent, context.getString(R.string.share)));
