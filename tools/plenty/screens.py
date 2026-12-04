@@ -8,6 +8,9 @@ Settings page, taking a screenshot of each, and taps every button on the map scr
 Any crash is caught with its stack trace. Everything goes in <out>/report.md.
 
 Usage: screens.py <apk> <out dir>
+
+PLENTY_SCREEN_VARIANT picks the screen it checks on: normal (the default), large-text (text 1.5x), small-phone
+(720x1280), tablet (1600x2560) or sideways (turned). Problems found are listed at the top of the report.
 """
 import os
 import re
@@ -23,6 +26,10 @@ ACT = PKG + "/app.organicmaps.SplashActivity"
 SKIP = re.compile(r"delete|clear|erase|reset|remove|forget|sign out|log out|cancel all|unpair|stop sharing", re.I)
 
 TOWNSVILLE = (146.8169, -19.2590)
+
+VARIANT = os.environ.get("PLENTY_SCREEN_VARIANT", "normal").strip() or "normal"
+W, H = 1080, 2400
+PROBLEMS = []
 
 
 def sh(*args, check=False, timeout=60):
@@ -52,7 +59,7 @@ def start():
 
 def to_map():
     """Back to the map itself: Back out of whatever is open on top of it (settings, lists, a place)."""
-    for _ in range(12):
+    for tries in range(12):
         pkg, act = top_package()
         if pkg == PKG and act.endswith("MwmActivity"):
             r = dump()
@@ -61,13 +68,54 @@ def to_map():
         if pkg != PKG:
             start()
             continue
+        if tries == 5:
+            # Back didn't get there (Android brings back the task that was last open, Settings say): start afresh
+            STACKS.append(shell("dumpsys activity activities | grep -E 'Hist #|topResumedActivity' | head -12"))
+            shell(f"am force-stop {PKG}")
+            start()
+            time.sleep(8)
+            continue
         shell("input keyevent KEYCODE_BACK")
         time.sleep(1.2)
-    STACKS.append(shell("dumpsys activity activities | grep -E 'Hist #|topResumedActivity' | head -12"))
+    PROBLEMS.append("Couldn't get back to the map (see the activity stacks)")
     start()
 
 
 STACKS = []
+
+
+def screen_size():
+    """The screen as it is now (wm size's override, turned for sideways)."""
+    global W, H
+    out = shell("wm size")
+    m = re.findall(r"(\d+)x(\d+)", out)
+    if m:
+        w, h = (int(v) for v in m[-1])
+        rot = shell("dumpsys input | grep -m1 -i 'SurfaceOrientation'")
+        turned = bool(re.search(r"Orientation:\s*[13]", rot))
+        W, H = (h, w) if turned and h > w else (w, h)
+    return W, H
+
+
+def swipe(x1, y1, x2, y2, ms=500):
+    """A swipe in fractions of the screen (so it fits any size)."""
+    shell(f"input swipe {int(W * x1)} {int(H * y1)} {int(W * x2)} {int(H * y2)} {ms}")
+
+
+def set_variant():
+    """The screen this run checks on (PLENTY_SCREEN_VARIANT)."""
+    shell("wm size reset; wm density reset; settings put system font_scale 1.0")
+    shell("settings put system accelerometer_rotation 0; cmd window user-rotation lock 0")
+    if VARIANT == "large-text":
+        shell("settings put system font_scale 1.5")
+    elif VARIANT == "small-phone":
+        shell("wm size 720x1280; wm density 320")
+    elif VARIANT == "tablet":
+        shell("wm size 1600x2560; wm density 320")
+    elif VARIANT == "sideways":
+        shell("cmd window user-rotation lock 1")
+    time.sleep(3)
+    return screen_size()
 
 
 def type_text(words):
@@ -209,6 +257,7 @@ def main():
     def note_crash(where):
         c = crashes()
         if c.strip():
+            PROBLEMS.append(f"CRASH: {where}")
             say(f"### CRASH: {where}")
             say("```")
             say(c.strip()[-8000:])
@@ -226,6 +275,7 @@ def main():
     shell("settings put global hide_error_dialogs 1")
     time.sleep(60)
     clear_dialogs("boot")
+    set_variant()
     adb("install", "-r", "-g", apk, timeout=300)
     for p in ["ACCESS_FINE_LOCATION", "ACCESS_COARSE_LOCATION", "POST_NOTIFICATIONS"]:
         shell(f"pm grant {PKG} android.permission.{p}")
@@ -237,6 +287,7 @@ def main():
     say()
     say(f"- device: {shell('getprop ro.product.model').strip()}, Android {shell('getprop ro.build.version.release').strip()}")
     say(f"- app: {shell(f'dumpsys package {PKG} | grep versionName').strip()}")
+    say(f"- screen: {VARIANT}, {W}x{H}")
     say()
 
     # ---- First start ----
@@ -287,6 +338,8 @@ def main():
         ok = tap_text(text, wait=3)
         shot(f"{out}/1-{name}.png")
         say(f"- {name}: " + ("opened" if ok else "**button not found**"))
+        if not ok:
+            PROBLEMS.append(f"No {name} button on the map")
         note_crash(name)
         # the keyboard, then the screen itself
         shell("input keyevent KEYCODE_BACK")
@@ -318,7 +371,7 @@ def main():
         # the rest of Settings, further down
         done = set(pages)
         for turn in range(3):
-            shell("input swipe 540 1800 540 700 500")
+            swipe(0.5, 0.75, 0.5, 0.3)
             time.sleep(1.5)
             shot(f"{out}/2-settings-more-{turn + 1}.png")
             r = dump()
@@ -375,10 +428,10 @@ def main():
                 time.sleep(4)
                 shot(f"{out}/{tag}-place.png")
                 say("- place page: opened")
-                shell("input swipe 540 1900 540 600 600")
+                swipe(0.5, 0.8, 0.5, 0.25, 600)
                 time.sleep(2)
                 shot(f"{out}/{tag}-place-full.png")
-                shell("input swipe 540 600 540 1500 600")
+                swipe(0.5, 0.25, 0.5, 0.62, 600)
                 time.sleep(2)
                 if tap_text("Directions", wait=5):
                     shot(f"{out}/{tag}-directions.png")
@@ -464,6 +517,7 @@ def main():
         time.sleep(0.5)
     say()
 
+    PROBLEMS.extend(f"Not responding: {a}" for a in ANRS)
     say("## Plenty Maps not responding")
     say()
     for a in ANRS:
@@ -490,7 +544,10 @@ def main():
     say("```")
 
     with open(f"{out}/report.md", "w") as f:
-        f.write("\n".join(report) + "\n")
+        f.write(report[0] + "\n\n## Problems\n\n")
+        f.write(("\n".join(f"- {p}" for p in dict.fromkeys(PROBLEMS)) if PROBLEMS else "None found.") + "\n\n")
+        f.write("\n".join(report[1:]) + "\n")
+    shell("wm size reset; wm density reset; settings put system font_scale 1.0; cmd window user-rotation lock 0")
 
 
 if __name__ == "__main__":

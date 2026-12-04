@@ -1,12 +1,18 @@
 name: Plenty Maps screens
 
-# Builds the app for an Android emulator, opens every screen in light, dark and true black, taps every
-# button, and saves the screenshots and a report to the ci-results branch (folder "screens": report.md and shots/).
-# Runs on every push to main, or start it by hand. Takes about an hour (most of it building the engine).
+# Builds the app for an Android emulator once (release code, x86_64), then on emulators:
+#   - the screen check (tools/plenty/screens.py) on every screen variant: a normal phone, large text, a small phone,
+#     a tablet and sideways. Each opens every screen in light and dark and taps every button on the map.
+#   - the household check (tools/plenty/household.py): the Plenty Connect app joined first, Maps joining through
+#     "Use Plenty Connect?", Declan's old phone's place coming back, the work phone's staying its own, uninstall and
+#     install again, leave and join again, all checked on a test Plenty Connect server.
+# Reports and screenshots go to the ci-results branch: "screens" (normal), "screens-<variant>", "household-release".
+# Runs on every push to main, or start it by hand. About an hour to build (the engine), then the checks side by side.
 on:
   workflow_dispatch:
   push:
-    branches: [main]
+    # main, and a round's branch before it goes to main (round/...)
+    branches: [main, 'round/**']
 
 concurrency:
   group: ${{ github.workflow }}-${{ github.ref }}
@@ -16,10 +22,10 @@ permissions:
   contents: write
 
 jobs:
-  screens:
-    name: Screenshots and button check
+  build:
+    name: Build the emulator APK
     runs-on: ubuntu-latest
-    timeout-minutes: 180
+    timeout-minutes: 150
     env:
       SKIP_PYTHON_VENV: "1"
     steps:
@@ -84,6 +90,45 @@ jobs:
           ./gradlew -Px86_64 -Pscreenshots :app:assembleRelease 2>&1 | tee build.log
           cp "$(ls app/build/outputs/apk/release/*.apk | head -1)" screens.apk
 
+      - name: Keep the APK for the checks
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with:
+          name: screens-apk
+          path: screens.apk
+          retention-days: 3
+
+      - name: Save the build log if it failed
+        if: failure()
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: bash plenty-apps/tools/publish_ci_result.sh "screens" "build failed" build.log
+
+  screens:
+    name: Screen check (${{ matrix.variant }})
+    needs: build
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    strategy:
+      fail-fast: false
+      matrix:
+        variant: [normal, large-text, small-phone, tablet, sideways]
+    steps:
+      - name: Checkout
+        uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
+        with:
+          fetch-depth: 1
+          submodules: false
+
+      - name: Checkout the shared tools
+        run: |
+          git submodule update --depth 1 --init plenty-apps
+          sudo apt-get install -y optipng >/dev/null 2>&1 || true
+
+      - name: Get the APK
+        uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4
+        with:
+          name: screens-apk
+
       - name: Let the emulator use KVM
         run: |
           echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
@@ -92,6 +137,8 @@ jobs:
 
       - name: Run the check on an emulator
         uses: reactivecircus/android-emulator-runner@a421e43855164a8197daf9d8d40fe71c6996bb0d # v2
+        env:
+          PLENTY_SCREEN_VARIANT: ${{ matrix.variant }}
         with:
           api-level: 34
           target: google_apis
@@ -105,7 +152,108 @@ jobs:
         if: always()
         env:
           GITHUB_TOKEN: ${{ github.token }}
-          CI_RESULTS_FRESH: "1"
         run: |
           [ -f shots/report.md ] && cp shots/report.md report.md
-          bash tools/plenty/publish_ci_result.sh "screens" "${{ job.status }}" build.log report.md shots
+          kind='screens${{ matrix.variant != 'normal' && format('-{0}', matrix.variant) || '' }}'
+          bash plenty-apps/tools/publish_ci_result.sh "$kind" "${{ job.status }}" build.log report.md shots
+
+  household:
+    name: Household check (Plenty Connect joined)
+    needs: build
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - name: Checkout
+        uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
+        with:
+          fetch-depth: 1
+          submodules: false
+
+      - name: Checkout the shared tools
+        run: |
+          git submodule update --depth 1 --init plenty-apps
+          sudo apt-get install -y optipng >/dev/null 2>&1 || true
+
+      - name: Checkout Plenty Connect
+        uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
+        with:
+          repository: plentysoftware/plenty-connect
+          path: .household/plenty-connect
+          submodules: recursive
+
+      # the check's own tools from plenty-apps main (the scenario checks and the test household change there)
+      - name: Checkout the household tools
+        uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
+        with:
+          repository: plentysoftware/plenty-apps
+          path: .household/plenty-apps
+
+      - name: Get the APK
+        uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4
+        with:
+          name: screens-apk
+
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
+        with:
+          node-version: 22
+
+      - name: Set up Java 17
+        uses: actions/setup-java@b6effb05e454b25005698d916606bdc6ffcbf961 # v5
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - name: Set up Gradle
+        uses: gradle/actions/setup-gradle@0723195856401067f7a2779048b490ace7a47d7c # v5
+
+      - name: Build the Plenty Connect app
+        working-directory: .household/plenty-connect/android
+        run: |
+          set -o pipefail
+          ./gradlew --no-daemon :app:assembleFossRelease 2>&1 | tee -a "$GITHUB_WORKSPACE/build.log"
+          cp "$(ls app/build/outputs/apk/foss/release/*.apk | head -1)" "$GITHUB_WORKSPACE/connect.apk"
+
+      # both apps get the same throwaway key, so they trust each other the way the real ones do
+      - name: Sign both with one key
+        run: |
+          keytool -genkeypair -keystore "$RUNNER_TEMP/ci.jks" -alias ci -keyalg RSA -keysize 2048 -validity 30 -storepass cicicici -keypass cicicici -dname CN=PlentyCI
+          signer="$(ls -d "$ANDROID_HOME"/build-tools/* | sort -V | tail -1)/apksigner"
+          for a in screens.apk connect.apk; do
+            "$signer" sign --ks "$RUNNER_TEMP/ci.jks" --ks-pass pass:cicicici --key-pass pass:cicicici --ks-key-alias ci --out "signed-$a" "$a"
+            mv "signed-$a" "$a"
+          done
+
+      - name: Start the test household
+        run: |
+          node .household/plenty-apps/tools/household.mjs .household/plenty-connect .household/out
+          echo "PLENTY_HOUSEHOLD=$(cat .household/out/join.txt)" >> "$GITHUB_ENV"
+          echo "PLENTY_HOUSEHOLD_DIR=$GITHUB_WORKSPACE/.household/out" >> "$GITHUB_ENV"
+          echo "PLENTY_CONNECT_APK=$GITHUB_WORKSPACE/connect.apk" >> "$GITHUB_ENV"
+          echo "PLENTY_CHECK_TOOLS=$GITHUB_WORKSPACE/.household/plenty-apps/tools" >> "$GITHUB_ENV"
+
+      - name: Let the emulator use KVM
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules
+          sudo udevadm trigger --name-match=kvm
+
+      - name: Join, sync, and run the scenarios
+        uses: reactivecircus/android-emulator-runner@a421e43855164a8197daf9d8d40fe71c6996bb0d # v2
+        with:
+          api-level: 34
+          target: google_apis
+          arch: x86_64
+          profile: pixel_6
+          disable-animations: true
+          emulator-options: -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim -camera-back none -camera-front none
+          script: python3 tools/plenty/household.py screens.apk out 2>&1 | tee -a build.log
+
+      - name: Save the screenshots and report
+        if: always()
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: |
+          [ -f out/report.md ] && cp out/report.md report.md
+          [ -f .household/out/household.md ] && cat .household/out/household.md >> report.md
+          [ -f .household/out/server.log ] && { echo; echo '## Server log'; echo '```'; tail -50 .household/out/server.log; echo '```'; } >> report.md
+          bash plenty-apps/tools/publish_ci_result.sh "household-release" "${{ job.status }}" build.log report.md out/shots
