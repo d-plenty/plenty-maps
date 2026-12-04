@@ -1,0 +1,1952 @@
+/home/runner/work/plenty-maps/plenty-maps/app/src/main/java/org/plentysoftware/maps/PlentyMapsSync.kt:487: Warning: Consider using apply() instead; commit writes its data to persistent storage immediately, whereas apply will handle it in the background [ApplySharedPref]
+        prefs(app).edit().remove(MIRRORS).putString(SHARES, "{}").putStringSet(FORGET, names).commit()
+                                                                                              ~~~~~~~~
+
+   Explanation for issues of type "ApplySharedPref":
+   Consider using apply() instead of commit on shared preferences. Whereas
+   commit blocks and writes its data to persistent storage immediately, apply
+   will handle it in the background.
+
+/home/runner/work/plenty-maps/plenty-maps/app/src/main/res/layout/activity_map.xml:37: Warning: Duplicate id @+id/back, defined or included multiple times in layout/activity_map.xml: [layout/activity_map.xml => layout/routing_plan.xml defines @+id/back, layout/activity_map.xml => layout/toolbar_with_search.xml => layout/toolbar_search_controls.xml defines @+id/back] [DuplicateIncludedIds]
+    <include
+    ^
+    /home/runner/work/plenty-maps/plenty-maps/app/src/main/res/layout/routing_plan.xml:27: Defined here, included via layout/activity_map.xml => layout/routing_plan.xml defines @+id/back
+    /home/runner/work/plenty-maps/plenty-maps/app/src/main/res/layout/toolbar_search_controls.xml:20: Defined here, included via layout/activity_map.xml => layout/toolbar_with_search.xml => layout/toolbar_search_controls.xml defines @+id/back
+/home/runner/work/plenty-maps/plenty-maps/app/src/main/res/layout/activity_map.xml:37: Warning: Duplicate id @+id/toolbar, defined or included multiple times in layout/activity_map.xml: [layout/activity_map.xml => layout/routing_plan.xml defines @+id/toolbar, layout/activity_map.xml => layout/toolbar_with_search.xml defines @+id/toolbar] [DuplicateIncludedIds]
+    <include
+    ^
+    /home/runner/work/plenty-maps/plenty-maps/app/src/main/res/layout/routing_plan.xml:15: Defined here, included via layout/activity_map.xml => layout/routing_plan.xml defines @+id/toolbar
+    /home/runner/work/plenty-maps/plenty-maps/app/src/main/res/layout/toolbar_with_search.xml:4: Defined here, included via layout/activity_map.xml => layout/toolbar_with_search.xml defines @+id/toolbar
+/home/runner/work/plenty-maps/plenty-maps/app/src/main/res/layout/fragment_editor.xml:91: Warning: Duplicate id @+id/name, defined or included multiple times in layout/fragment_editor.xml: [layout/fragment_editor.xml defines @+id/name, layout/fragment_editor.xml => layout/localized_name.xml defines @+id/name] [DuplicateIncludedIds]
+      <include layout="@layout/localized_name"/>
+      ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    /home/runner/work/plenty-maps/plenty-maps/app/src/main/res/layout/fragment_editor.xml:57: Defined here
+    /home/runner/work/plenty-maps/plenty-maps/app/src/main/res/layout/localized_name.xml:4: Defined here, included via layout/fragment_editor.xml => layout/localized_name.xml defines @+id/name
+/home/runner/work/plenty-maps/plenty-maps/app/src/main/res/layout/fragment_editor.xml:391: Warning: Duplicate id @+id/custom_input, defined or included multiple times in layout/fragment_editor.xml: [layout/fragment_editor.xml defines @+id/custom_input, layout/fragment_editor.xml => layout/item_editor_input.xml defines @+id/custom_input] [DuplicateIncludedIds]
+        <include
+        ^
+    /home/runner/work/plenty-maps/plenty-maps/app/src/main/res/layout/fragment_editor.xml:415: Defined here
+    /home/runner/work/plenty-maps/plenty-maps/app/src/main/res/layout/item_editor_input.xml:16: Defined here, included via layout/fragment_editor.xml => layout/item_editor_input.xml defines @+id/custom_input
+/home/runner/work/plenty-maps/plenty-maps/app/src/main/res/layout/fragment_editor.xml:391: Warning: Duplicate id @+id/icon, defined or included multiple times in layout/fragment_editor.xml: [layout/fragment_editor.xml defines @+id/icon, layout/fragment_editor.xml => layout/item_editor_input.xml defines @+id/icon] [DuplicateIncludedIds]
+        <include
+        ^
+    /home/runner/work/plenty-maps/plenty-maps/app/src/main/res/layout/fragment_editor.xml:35: Defined here
+    /home/runner/work/plenty-maps/plenty-maps/app/src/main/res/layout/item_editor_input.xml:8: Defined here, included via layout/fragment_editor.xml => layout/item_editor_input.xml defines @+id/icon
+/home/runner/work/plenty-maps/plenty-maps/app/src/main/res/layout/fragment_editor.xml:391: Warning: Duplicate id @+id/input, defined or included multiple times in layout/fragment_editor.xml: [layout/fragment_editor.xml defines @+id/input, layout/fragment_editor.xml => layout/item_editor_input.xml defines @+id/input] [DuplicateIncludedIds]
+        <include
+        ^
+    /home/runner/work/plenty-maps/plenty-maps/app/src/main/res/layout/fragment_editor.xml:423: Defined here
+    /home/runner/work/plenty-maps/plenty-maps/app/src/main/res/layout/item_editor_input.xml:26: Defined here, included via layout/fragment_editor.xml => layout/item_editor_input.xml defines @+id/input
+/home/runner/work/plenty-maps/plenty-maps/app/src/main/res/layout/fragment_routing.xml:48: Warning: Duplicate id @+id/start, defined or included multiple times in layout/fragment_routing.xml: [layout/fragment_routing.xml => layout/start_button.xml defines @+id/start, layout/fragment_routing.xml => layout/altitude_chart_panel.xml defines @+id/start] [DuplicateIncludedIds]
+  <include
+  ^
+    /home/runner/work/plenty-maps/plenty-maps/app/src/main/res/layout/start_button.xml:5: Defined here, included via layout/fragment_routing.xml => layout/start_button.xml defines @+id/start
+    /home/runner/work/plenty-maps/plenty-maps/app/src/main/res/layout/altitude_chart_panel.xml:75: Defined here, included via layout/fragment_routing.xml => layout/altitude_chart_panel.xml defines @+id/start
+
+   Explanation for issues of type "DuplicateIncludedIds":
+   It's okay for two independent layouts to use the same ids. However, if
+   layouts are combined with include tags, then the id's need to be unique
+   within any chain of included layouts, or Activity#findViewById() can return
+   an unexpected view.
+
+/home/runner/work/plenty-maps/plenty-maps/app/src/main/res/layout-w1020dp-land/routing_details.xml:17: Warning: The id "arrival" in layout "routing_details" is missing from the following layout configurations: layout, layout-land (present in layout-w1020dp-land) [InconsistentLayout]
+    android:id="@+id/arrival"
+    ~~~~~~~~~~~~~~~~~~~~~~~~~
+
+   Explanation for issues of type "InconsistentLayout":
+   This check ensures that a layout resource which is defined in multiple
+   resource folders, specifies the same set of widgets.
+
+   This finds cases where you have accidentally forgotten to add a widget to
+   all variations of the layout, which could result in a runtime crash for
+   some resource configurations when a findViewById() fails.
+
+   There are cases where this is intentional. For example, you may have a
+   dedicated large tablet layout which adds some extra widgets that are not
+   present in the phone version of the layout. As long as the code accessing
+   the layout resource is careful to handle this properly, it is valid. In
+   that case, you can suppress this lint check for the given extra or missing
+   views, or the whole layout
+
+/home/runner/work/plenty-maps/plenty-maps/app/src/main/java/app/organicmaps/settings/AdvancedSettingsFragment.java:52: Warning: Field requires API level 31 (current min is 26): android.provider.Settings#ACTION_APP_OPEN_BY_DEFAULT_SETTINGS [InlinedApi]
+      final Intent intent = new Intent(Settings.ACTION_APP_OPEN_BY_DEFAULT_SETTINGS);
+                                       ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+   Explanation for issues of type "InlinedApi":
+   This check scans through all the Android API field references in the
+   application and flags certain constants, such as static final integers and
+   Strings, which were introduced in later versions. These will actually be
+   copied into the class files rather than being referenced, which means that
+   the value is available even when running on older devices. In some cases
+   that's fine, and in other cases it can result in a runtime crash or
+   incorrect behavior. It depends on the context, so consider the code
+   carefully and decide whether it's safe and can be suppressed or whether the
+   code needs to be guarded.
+
+   If you really want to use this API and don't need to support older devices
+   just set the minSdkVersion in your build.gradle or AndroidManifest.xml
+   files.
+
+   If your code is deliberately accessing newer APIs, and you have ensured
+   (e.g. with conditional execution) that this code will only ever be called
+   on a supported platform, then you can annotate your class or method with
+   the @TargetApi annotation specifying the local minimum SDK to apply, such
+   as @TargetApi(11), such that this check considers 11 rather than your
+   manifest file's minimum SDK as the required API level.
+
+/home/runner/work/plenty-maps/plenty-maps/app/src/main/java/org/plentysoftware/maps/PlentyMapsSync.kt:188: Error: Call must be from @{Main,Ui}Thread, but the work passed to constructor Thread is expected to run from @WorkerThread [ThreadConstraint]
+                    migrate(app)
+                    ~~~~~~~~~~~~
+/home/runner/work/plenty-maps/plenty-maps/app/src/main/java/org/plentysoftware/maps/PlentyMapsSync.kt:189: Error: Call must be from @{Main,Ui}Thread, but the work passed to constructor Thread is expected to run from @WorkerThread [ThreadConstraint]
+                    push(app, client)
+                    ~~~~~~~~~~~~~~~~~
+/home/runner/work/plenty-maps/plenty-maps/app/src/main/java/app/organicmaps/editor/ProfileFragment.java:89: Error: Statement must run from @WorkerThread, incompatible with earlier code that must run from @{Main,Ui}Thread [ThreadConstraint]
+      ThreadPool.getWorker().execute(() -> {
+                                           ^
+
+   Explanation for issues of type "ThreadConstraint":
+   Ensures that a method which expects to be called on a specific thread, is
+   actually called from that thread. For example, calls on methods in widgets
+   should always be made on the UI thread. This new issue subsumes
+   WrongThreadInterprocedural, accompanied by a check aiming to be more
+   reliable and scalable.
+
+   https://developer.android.com/guide/components/processes-and-threads.html#Threads
+
+/home/runner/work/plenty-maps/plenty-maps/app/src/main/AndroidManifest.xml:115: Warning: This intent filter has the format of an Android App Link but is missing the autoVerify attribute; add android:autoVerify="true" to ensure your domain will be validated and enable App Link-related Lint warnings. If you do not want clicked URLs to bring the user to your app, remove the android.intent.category.BROWSABLE category, or set android:autoVerify="false" to make it clear this is not intended to be an Android App Link. [AppLinkWarning]
+      <intent-filter>
+       ~~~~~~~~~~~~~
+/home/runner/work/plenty-maps/plenty-maps/app/src/main/AndroidManifest.xml:137: Warning: This intent filter has the format of an Android App Link but is missing the autoVerify attribute; add android:autoVerify="true" to ensure your domain will be validated and enable App Link-related Lint warnings. If you do not want clicked URLs to bring the user to your app, remove the android.intent.category.BROWSABLE category, or set android:autoVerify="false" to make it clear this is not intended to be an Android App Link. [AppLinkWarning]
+      <intent-filter>
+       ~~~~~~~~~~~~~
+
+   Explanation for issues of type "AppLinkWarning":
+   From Android 12, intent filters that use the HTTP and HTTPS schemes will no
+   longer               bring the user to your app when the user clicks a
+   link, unless the intent filter is               an Android App Link. Such
+   intent filters must include certain elements, and at least              
+   one Android App Link for each domain must have android:autoVerify="true" to
+   verify               ownership of the domain. We recommend adding
+   android:autoVerify="true" to any intent               filter that is
+   intended to be an App Link, in case the other App Links are modified.
+
+   https://developer.android.com/training/app-links
+   https://g.co/AppIndexing/AndroidStudio
+
+/home/runner/work/plenty-maps/plenty-maps/app/src/main/res/drawable/ic_line_white.xml:2: Warning: Limit vector icons sizes to 200×200 to keep icon drawing fast; see https://developer.android.com/studio/write/vector-asset-studio#when for more [VectorRaster]
+    android:width="321dp"
+                   ~~~~~
+/home/runner/work/plenty-maps/plenty-maps/app/src/main/res/drawable/ic_logo_small.xml:2: Warning: Limit vector icons sizes to 200×200 to keep icon drawing fast; see https://developer.android.com/studio/write/vector-asset-studio#when for more [VectorRaster]
+    android:width="835dp"
+                   ~~~~~
+/home/runner/work/plenty-maps/plenty-maps/app/src/main/res/drawable/ic_twitterx_white.xml:2: Warning: Limit vector icons sizes to 200×200 to keep icon drawing fast; see https://developer.android.com/studio/write/vector-asset-studio#when for more [VectorRaster]
+    android:width="1200dp"
+                   ~~~~~~
+/home/runner/work/plenty-maps/plenty-maps/app/src/main/res/drawable/ic_wikimedia_commons_white.xml:2: Warning: Limit vector icons sizes to 200×200 to keep icon drawing fast; see https://developer.android.com/studio/write/vector-asset-studio#when for more [VectorRaster]
+    android:width="1376dp"
+                   ~~~~~~
+/home/runner/work/plenty-maps/plenty-maps/app/src/main/res/drawable/profile_generic.xml:2: Warning: Limit vector icons sizes to 200×200 to keep icon drawing fast; see https://developer.android.com/studio/write/vector-asset-studio#when for more [VectorRaster]
+    android:width="1000dp"
+                   ~~~~~~
+/home/runner/work/plenty-maps/plenty-maps/app/src/main/res/drawable/warning_icon.xml:3: Warning: Limit vector icons sizes to 200×200 to keep icon drawing fast; see https://developer.android.com/studio/write/vector-asset-studio#when for more [VectorRaster]
+  android:width="800dp"
+                 ~~~~~
+
+   Explanation for issues of type "VectorRaster":
+   Vector icons require API 21 or API 24 depending on used features, but when
+   minSdkVersion is less than 21 or 24 and Android Gradle plugin 1.4 or higher
+   is used, a vector drawable placed in the drawable folder is automatically
+   moved to drawable-anydpi-v21 or drawable-anydpi-v24 and bitmap images are
+   generated for different screen resolutions for backwards compatibility.
+
+   However, there are some limitations to this raster image generation, and
+   this lint check flags elements and attributes that are not fully supported.
+   You should manually check whether the generated output is acceptable for
+   those older devices.
+
+/home/runner/work/plenty-maps/plenty-maps/gradle/wrapper/gradle-wrapper.properties:3: Warning: A newer version of Gradle than 9.8.2 is available: 9.9.3 [AndroidGradlePluginVersion]
+distributionUrl=https://services.gradle.org/distributions/gradle-9.8.2-bin.zip
+                ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+   Explanation for issues of type "AndroidGradlePluginVersion":
+   This detector looks for usage of the Android Gradle Plugin where the
+   version you are using is not the current stable release. Using older
+   versions is fine, and there are cases where you deliberately want to stick
+   with an older version. However, you may simply not be aware that a more
+   recent version is available, and that is what this lint check helps find.
+
+/home/runner/work/plenty-maps/plenty-maps/app/build.gradle.kts:172: Warning: A newer version of org.jetbrains.kotlinx:kotlinx-serialization-json than 1.11.0 is available: 1.13.0 [NewerVersionAvailable]
+    implementation("org.jetbrains.kotlinx:kotlinx-serialization-json:1.11.0") // Plenty Connect records
+                   ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+   Explanation for issues of type "NewerVersionAvailable":
+   This detector checks with a central repository to see if there are newer
+   versions available for the dependencies used by this project. This is
+   similar to the GradleDependency check, which checks for newer versions
+   available in the Android SDK tools and libraries, but this works with any
+   MavenCentral dependency, and connects to the library every time, which
+   makes it more flexible but also much slower.
+
+/home/runner/work/plenty-maps/plenty-maps/app/src/main/java/app/organicmaps/car/CarAppService.java:40: Warning: The resource @array/hosts_allowlist_sample is marked as private in androidx.car.app:app:1.7.0 [PrivateResource]
+        .addAllowedHosts(androidx.car.app.R.array.hosts_allowlist_sample)
+                         ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/runner/work/plenty-maps/plenty-maps/app/src/main/res/layout/choose_bookmark_category_fragment.xml:11: Warning: The resource @dimen/m3_sys_elevation_level3 is marked as private in com.google.android.material:material:1.14.0 [PrivateResource]
+  app:cardElevation="@dimen/m3_sys_elevation_level3">
+                     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/runner/work/plenty-maps/plenty-maps/app/src/main/res/layout/dialog_sorting_types.xml:13: Warning: The resource @dimen/m3_sys_elevation_level3 is marked as private in com.google.android.material:material:1.14.0 [PrivateResource]
+  app:cardElevation="@dimen/m3_sys_elevation_level3">
+                     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/runner/work/plenty-maps/plenty-maps/app/src/main/res/layout-land/dialog_stacked_buttons.xml:12: Warning: The resource @dimen/m3_sys_elevation_level3 is marked as private in com.google.android.material:material:1.14.0 [PrivateResource]
+  app:cardElevation="@dimen/m3_sys_elevation_level3">
+                     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/runner/work/plenty-maps/plenty-maps/app/src/main/res/layout/dialog_stacked_buttons.xml:12: Warning: The resource @dimen/m3_sys_elevation_level3 is marked as private in com.google.android.material:material:1.14.0 [PrivateResource]
+  app:cardElevation="@dimen/m3_sys_elevation_level3">
+                     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/runner/work/plenty-maps/plenty-maps/app/src/main/res/color/m3_dark_highlighted_text.xml: Warning: Overriding @color/m3_dark_highlighted_text which is marked as private in com.google.android.material:material:1.14.0. If deliberate, use tools:override="true", otherwise pick a different name. [PrivateResource]
+/home/runner/work/plenty-maps/plenty-maps/app/src/main/res/color/m3_dark_highlighted_text.xml:19: Warning: The resource @color/m3_sys_color_dark_primary is marked as private in com.google.android.material:material:1.14.0 [PrivateResource]
+    <item android:alpha="@dimen/material_emphasis_medium" android:color="@color/m3_sys_color_dark_primary" />
+                                                                         ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/runner/work/plenty-maps/plenty-maps/app/src/main/res/color/m3_highlighted_text.xml: Warning: Overriding @color/m3_highlighted_text which is marked as private in com.google.android.material:material:1.14.0. If deliberate, use tools:override="true", otherwise pick a different name. [PrivateResource]
+/home/runner/work/plenty-maps/plenty-maps/app/src/main/res/values/themes.xml:274: Warning: The resource @layout/m3_alert_dialog is marked as private in com.google.android.material:material:1.14.0 [PrivateResource]
+        <item name="android:layout">@layout/m3_alert_dialog</item>
+                                    ~~~~~~~~~~~~~~~~~~~~~~~
+
+   Explanation for issues of type "PrivateResource":
+   Private resources should not be referenced; the may not be present
+   everywhere, and even where they are they may disappear without notice.
+
+   To fix this, copy the resource into your own project instead.
+
+/home/runner/work/plenty-maps/plenty-maps/app/src/main/res/layout/floating_marker_view.xml:58: Warning: Should use "sp" instead of "dp" for text sizes (@dimen/margin_half_plus_eight is defined as 10dp in values/dimens.xml [SpUsage]
+        android:textSize="@dimen/margin_half_plus_eight"
+        ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    /home/runner/work/plenty-maps/plenty-maps/app/src/main/res/values/dimens.xml:15: This dp dimension is used as a text size
+/home/runner/work/plenty-maps/plenty-maps/app/src/main/res/layout/floating_marker_view.xml:82: Warning: Should use "sp" instead of "dp" for text sizes (@dimen/margin_half_plus_eight is defined as 10dp in values/dimens.xml [SpUsage]
+          android:textSize="@dimen/margin_half_plus_eight" />
+          ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    /home/runner/work/plenty-maps/plenty-maps/app/src/main/res/values/dimens.xml:15: This dp dimension is used as a text size
+
+   Explanation for issues of type "SpUsage":
+   When setting text sizes, you should normally use sp, or "scale-independent
+   pixels". This is like the dp unit, but it is also scaled by the user's font
+   size preference. It is recommend you use this unit when specifying font
+   sizes, so they will be adjusted for both the screen density and the user's
+   preference.
+
+   There are cases where you might need to use dp; typically this happens when
+   the text is in a container with a specific dp-size. This will prevent the
+   text from spilling outside the container. Note however that this means that
+   the user's font size settings are not respected, so consider adjusting the
+   layout itself to be more flexible.
+
+   https://developer.android.com/training/multiscreen/screendensities.html
+
+/home/runner/work/plenty-maps/plenty-maps/app/src/main/java/app/organicmaps/car/util/IntentUtils.java:66: Warning: Switch statement on an int with known associated constant missing case RequestType.OAUTH2 [SwitchIntDef]
+    switch (Framework.nativeParseAndSetApiUrl(uri.toString()))
+    ~~~~~~
+
+   Explanation for issues of type "SwitchIntDef":
+   This check warns if a switch statement does not explicitly include all the
+   values declared by the typedef @IntDef declaration.
+
+/home/runner/work/plenty-maps/plenty-maps/app/src/main/AndroidManifest.xml:100: Warning: Fixed screen orientations will be ignored in most cases, starting from Android 16. Android is moving toward a model where apps are expected to adapt to various orientations, display sizes, and aspect ratios. [DiscouragedApi]
+      android:screenOrientation="fullUser"
+      ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/runner/work/plenty-maps/plenty-maps/app/src/main/AndroidManifest.xml:362: Warning: Fixed screen orientations will be ignored in most cases, starting from Android 16. Android is moving toward a model where apps are expected to adapt to various orientations, display sizes, and aspect ratios. [DiscouragedApi]
+        android:screenOrientation="fullUser"/>
+        ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/runner/work/plenty-maps/plenty-maps/app/src/main/AndroidManifest.xml:380: Warning: Fixed screen orientations will be ignored in most cases, starting from Android 16. Android is moving toward a model where apps are expected to adapt to various orientations, display sizes, and aspect ratios. [DiscouragedApi]
+        android:screenOrientation="fullUser"
+        ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/runner/work/plenty-maps/plenty-maps/app/src/main/AndroidManifest.xml:413: Warning: Fixed screen orientations will be ignored in most cases, starting from Android 16. Android is moving toward a model where apps are expected to adapt to various orientations, display sizes, and aspect ratios. [DiscouragedApi]
+        android:screenOrientation="fullUser"
+        ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/runner/work/plenty-maps/plenty-maps/app/src/main/AndroidManifest.xml:422: Warning: Fixed screen orientations will be ignored in most cases, starting from Android 16. Android is moving toward a model where apps are expected to adapt to various orientations, display sizes, and aspect ratios. [DiscouragedApi]
+        android:screenOrientation="fullUser"
+        ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/runner/work/plenty-maps/plenty-maps/app/src/main/AndroidManifest.xml:430: Warning: Fixed screen orientations will be ignored in most cases, starting from Android 16. Android is moving toward a model where apps are expected to adapt to various orientations, display sizes, and aspect ratios. [DiscouragedApi]
+        android:screenOrientation="fullUser"
+        ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/runner/work/plenty-maps/plenty-maps/app/src/main/AndroidManifest.xml:453: Warning: Fixed screen orientations will be ignored in most cases, starting from Android 16. Android is moving toward a model where apps are expected to adapt to various orientations, display sizes, and aspect ratios. [DiscouragedApi]
+        android:screenOrientation="fullUser"
+        ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/runner/work/plenty-maps/plenty-maps/app/src/main/AndroidManifest.xml:461: Warning: Fixed screen orientations will be ignored in most cases, starting from Android 16. Android is moving toward a model where apps are expected to adapt to various orientations, display sizes, and aspect ratios. [DiscouragedApi]
+        android:screenOrientation="fullUser"
+        ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/runner/work/plenty-maps/plenty-maps/app/src/main/AndroidManifest.xml:468: Warning: Fixed screen orientations will be ignored in most cases, starting from Android 16. Android is moving toward a model where apps are expected to adapt to various orientations, display sizes, and aspect ratios. [DiscouragedApi]
+        android:screenOrientation="fullUser"
+        ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+   Explanation for issues of type "DiscouragedApi":
+   Discouraged APIs are allowed and are not deprecated, but they may be unfit
+   for common use (e.g. due to slow performance or subtle behavior).
+
+/home/runner/work/plenty-maps/plenty-maps/app/src/main/java/app/organicmaps/editor/EditorFragment.java:412: Warning: Use ResourcesCompat.getDrawable() [UseCompatLoadingForDrawables from androidx.appcompat]
+        btn.setIcon(getResources().getDrawable(resIconId));
+                    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+   Explanation for issues of type "UseCompatLoadingForDrawables":
+   Use Compat loading of drawables
+
+   Vendor: Android Open Source Project
+   Identifier: androidx.appcompat
+   Feedback: https://issuetracker.google.com/issues/new?component=460343
+
+/home/runner/work/plenty-maps/plenty-maps/app/src/main/res/values/arrays.xml:28: Warning: Did you mean "type!" instead of "type1"? [Typos]
+    <item>type1_combo</item>
+          ~~~~~
+/home/runner/work/plenty-maps/plenty-maps/app/src/main/res/values/arrays.xml:33: Warning: Did you mean "type!" instead of "type1"? [Typos]
+    <item>type1</item>
+          ~~~~~
+
+   Explanation for issues of type "Typos":
+   This check looks through the string definitions, and if it finds any words
+   that look like likely misspellings, they are flagged.
+
+/home/runner/work/plenty-maps/plenty-maps/app/src/main/res/values-en/strings.xml:4: Warning: The resource string "project_name" is marked as translatable="false", but is translated to "en" (English) here [Untranslatable]
+    <string name="project_name" translatable="false">CoMaps</string>
+                                ~~~~~~~~~~~~~~~~~~~~
+
+   Explanation for issues of type "Untranslatable":
+   Strings can be marked with translatable=false to indicate that they are not
+   intended to be translated, but are present in the resource file for other
+   purposes (for example for non-display strings that should vary by some
+   other configuration qualifier such as screen size or API level).
+
+   There are cases where translators accidentally translate these strings
+   anyway, and lint will flag these occurrences with this lint check.
+
+/home/runner/work/plenty-maps/plenty-maps/app/src/main/res/values/plenty_strings.xml:28: Warning: Formatting %d followed by words ("maps"): This should probably be a plural rather than a string [PluralsCandidate]
+  <string name="plenty_restore_done">Brought in %1$d maps and %2$d files of saved places. Your places appear once the map opens.</string>
+  ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/runner/work/plenty-maps/plenty-maps/app/src/main/res/values/plenty_strings.xml:31: Warning: Formatting %d followed by words ("files"): This should probably be a plural rather than a string [PluralsCandidate]
+  <string name="plenty_restore_adding">Adding saved places from %1$d files…</string>
+  ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/runner/work/plenty-maps/plenty-maps/app/src/main/res/values/plenty_strings.xml:150: Warning: Formatting %d followed by words ("maps"): This should probably be a plural rather than a string [PluralsCandidate]
+  <string name="pm_updating_maps">Updating %d maps in the background</string>
+  ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+   Explanation for issues of type "PluralsCandidate":
+   This lint check looks for potential errors in internationalization where
+   you have translated a message which involves a quantity and it looks like
+   other parts of the string may need grammatical changes.
+
+   For example, rather than something like this:
+     <string name="try_again">Try again in %d seconds.</string>
+   you should be using a plural:
+      <plurals name="try_again">
+           <item quantity="one">Try again in %d second</item>
+           <item quantity="other">Try again in %d seconds</item>
+       </plurals>
+   This will ensure that in other languages the right set of translations are
+   provided for the different quantity classes.
+
+   (This check depends on some heuristics, so it may not accurately determine
+   whether a string really should be a quantity. You can use tools:ignore to
+   filter out false positives.
+
+   https://developer.android.com/guide/topics/resources/string-resource.html#Plurals
+
+/home/runner/work/plenty-maps/plenty-maps/app/src/main/AndroidManifest.xml:87: Warning: The language ast (Asturian; Bable; Leonese; Asturleonese) is present in this project, but not declared in the localeConfig resource [UnusedTranslation]
+      android:localeConfig="@xml/locales_config"
+                            ~~~~~~~~~~~~~~~~~~~
+/home/runner/work/plenty-maps/plenty-maps/app/src/main/AndroidManifest.xml:87: Warning: The language brh is present in this project, but not declared in the localeConfig resource [UnusedTranslation]
+      android:localeConfig="@xml/locales_config"
+                            ~~~~~~~~~~~~~~~~~~~
+/home/runner/work/plenty-maps/plenty-maps/app/src/main/AndroidManifest.xml:87: Warning: The language cy (Welsh) is present in this project, but not declared in the localeConfig resource [UnusedTranslation]
+      android:localeConfig="@xml/locales_config"
+                            ~~~~~~~~~~~~~~~~~~~
+/home/runner/work/plenty-maps/plenty-maps/app/src/main/AndroidManifest.xml:87: Warning: The language eo (Esperanto) is present in this project, but not declared in the localeConfig resource [UnusedTranslation]
+      android:localeConfig="@xml/locales_config"
+                            ~~~~~~~~~~~~~~~~~~~
+/home/runner/work/plenty-maps/plenty-maps/app/src/main/AndroidManifest.xml:87: Warning: The language ga (Irish) is present in this project, but not declared in the localeConfig resource [UnusedTranslation]
+      android:localeConfig="@xml/locales_config"
+                            ~~~~~~~~~~~~~~~~~~~
+/home/runner/work/plenty-maps/plenty-maps/app/src/main/AndroidManifest.xml:87: Warning: The language hr (Croatian) is present in this project, but not declared in the localeConfig resource [UnusedTranslation]
+      android:localeConfig="@xml/locales_config"
+                            ~~~~~~~~~~~~~~~~~~~
+/home/runner/work/plenty-maps/plenty-maps/app/src/main/AndroidManifest.xml:87: Warning: The language ia (Interlingua) is present in this project, but not declared in the localeConfig resource [UnusedTranslation]
+      android:localeConfig="@xml/locales_config"
+                            ~~~~~~~~~~~~~~~~~~~
+/home/runner/work/plenty-maps/plenty-maps/app/src/main/AndroidManifest.xml:87: Warning: The language kab (Kabyle) is present in this project, but not declared in the localeConfig resource [UnusedTranslation]
+      android:localeConfig="@xml/locales_config"
+                            ~~~~~~~~~~~~~~~~~~~
+/home/runner/work/plenty-maps/plenty-maps/app/src/main/AndroidManifest.xml:87: Warning: The language kn (Kannada) is present in this project, but not declared in the localeConfig resource [UnusedTranslation]
+      android:localeConfig="@xml/locales_config"
+                            ~~~~~~~~~~~~~~~~~~~
+/home/runner/work/plenty-maps/plenty-maps/app/src/main/AndroidManifest.xml:87: Warning: The language lo (Lao) is present in this project, but not declared in the localeConfig resource [UnusedTranslation]
+      android:localeConfig="@xml/locales_config"
+                            ~~~~~~~~~~~~~~~~~~~
+/home/runner/work/plenty-maps/plenty-maps/app/src/main/AndroidManifest.xml:87: Warning: The language ml (Malayalam) is present in this project, but not declared in the localeConfig resource [UnusedTranslation]
+      android:localeConfig="@xml/locales_config"
+                            ~~~~~~~~~~~~~~~~~~~
+/home/runner/work/plenty-maps/plenty-maps/app/src/main/AndroidManifest.xml:87: Warning: The language sq (Albanian) is present in this project, but not declared in the localeConfig resource [UnusedTranslation]
+      android:localeConfig="@xml/locales_config"
+                            ~~~~~~~~~~~~~~~~~~~
+
+   Explanation for issues of type "UnusedTranslation":
+   If an application defines a translation for a language which is not
+   included in the app's localeConfig file (when declared in the manifest),
+   that language will be "unused"; it will not be presented to the user.
+   Usually this means you have forgotten to include it in the locale config
+   file.
+
+   https://developer.android.com/about/versions/13/features/app-languages
+
+/home/runner/work/plenty-maps/plenty-maps/app/src/main/java/app/organicmaps/editor/AdvancedTimetableFragment.java:63: Warning: Using setJavaScriptEnabled can introduce XSS vulnerabilities into your application, review carefully [SetJavaScriptEnabled]
+    mExample.getSettings().setJavaScriptEnabled(true);
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+   Explanation for issues of type "SetJavaScriptEnabled":
+   Your code should not invoke setJavaScriptEnabled if you are not sure that
+   your app really requires JavaScript support.
+
+   https://goo.gle/SetJavaScriptEnabled
+   https://developer.android.com/training/articles/security-tips
+
+/home/runner/work/plenty-maps/plenty-maps/app/src/main/res/xml/network_security_config.xml:14: Warning: The Network Security Configuration allows the use of user certificates in the release version of your app [AcceptsUserCertificates]
+      <certificates src="user" />
+      ~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+   Explanation for issues of type "AcceptsUserCertificates":
+   Allowing user certificates could allow eavesdroppers to intercept data sent
+   by your app, which could impact the privacy of your users. Consider nesting
+   your app's trust-anchors inside a <debug-overrides> element to make sure
+   they are only available when android:debuggable is set to true.
+
+   https://goo.gle/AcceptsUserCertificates
+   https://developer.android.com/training/articles/security-config#TrustingDebugCa
+
+/home/runner/work/plenty-maps/plenty-maps/app/src/main/java/app/organicmaps/bookmarks/BaseBookmarkCategoryAdapter.java:25: Warning: It will always be more efficient to use more specific change events if you can. Rely on notifyDataSetChanged as a last resort. [NotifyDataSetChanged]
+    notifyDataSetChanged();
+    ~~~~~~~~~~~~~~~~~~~~~~
+/home/runner/work/plenty-maps/plenty-maps/app/src/main/java/app/organicmaps/bookmarks/BookmarkCategoriesAdapter.java:312: Warning: It will always be more efficient to use more specific change events if you can. Rely on notifyDataSetChanged as a last resort. [NotifyDataSetChanged]
+      notifyDataSetChanged();
+      ~~~~~~~~~~~~~~~~~~~~~~
+/home/runner/work/plenty-maps/plenty-maps/app/src/main/java/app/organicmaps/bookmarks/BookmarkCategoriesAdapter.java:319: Warning: It will always be more efficient to use more specific change events if you can. Rely on notifyDataSetChanged as a last resort. [NotifyDataSetChanged]
+      notifyDataSetChanged();
+      ~~~~~~~~~~~~~~~~~~~~~~
+/home/runner/work/plenty-maps/plenty-maps/app/src/main/java/app/organicmaps/bookmarks/BookmarkCategoriesFragment.java:286: Warning: It will always be more efficient to use more specific change events if you can. Rely on notifyDataSetChanged as a last resort. [NotifyDataSetChanged]
+      mBookmarkListAdapter.notifyDataSetChanged();
+      ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/runner/work/plenty-maps/plenty-maps/app/src/main/java/app/organicmaps/bookmarks/BookmarkCategoriesFragment.java:381: Warning: It will always be more efficient to use more specific change events if you can. Rely on notifyDataSetChanged as a last resort. [NotifyDataSetChanged]
+    getAdapter().notifyDataSetChanged();
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/runner/work/plenty-maps/plenty-maps/app/src/main/java/app/organicmaps/bookmarks/BookmarkCategoriesFragment.java:438: Warning: It will always be more efficient to use more specific change events if you can. Rely on notifyDataSetChanged as a last resort. [NotifyDataSetChanged]
+    getAdapter().notifyDataSetChanged();
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/runner/work/plenty-maps/plenty-maps/app/src/main/java/app/organicmaps/bookmarks/BookmarkCategoriesFragment.java:511: Warning: It will always be more efficient to use more specific change events if you can. Rely on notifyDataSetChanged as a last resort. [NotifyDataSetChanged]
+    getAdapter().notifyDataSetChanged();
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/runner/work/plenty-maps/plenty-maps/app/src/main/java/app/organicmaps/bookmarks/BookmarkCategoriesFragment.java:525: Warning: It will always be more efficient to use more specific change events if you can. Rely on notifyDataSetChanged as a last resort. [NotifyDataSetChanged]
+        getAdapter().notifyDataSetChanged();
+        ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/runner/work/plenty-maps/plenty-maps/app/src/main/java/app/organicmaps/bookmarks/BookmarkCategoriesFragment.java:584: Warning: It will always be more efficient to use more specific change events if you can. Rely on notifyDataSetChanged as a last resort. [NotifyDataSetChanged]
+    getAdapter().notifyDataSetChanged();
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/runner/work/plenty-maps/plenty-maps/app/src/main/java/app/organicmaps/bookmarks/BookmarkCollectionAdapter.java:224: Warning: It will always be more efficient to use more specific change events if you can. Rely on notifyDataSetChanged as a last resort. [NotifyDataSetChanged]
+    notifyDataSetChanged();
+    ~~~~~~~~~~~~~~~~~~~~~~
+/home/runner/work/plenty-maps/plenty-maps/app/src/main/java/app/organicmaps/bookmarks/BookmarkCollectionAdapter.java:234: Warning: It will always be more efficient to use more specific change events if you can. Rely on notifyDataSetChanged as a last resort. [NotifyDataSetChanged]
+      notifyDataSetChanged();
+      ~~~~~~~~~~~~~~~~~~~~~~
+/home/runner/work/plenty-maps/plenty-maps/app/src/main/java/app/organicmaps/bookmarks/BookmarkCollectionAdapter.java:242: Warning: It will always be more efficient to use more specific change events if you can. Rely on notifyDataSetChanged as a last resort. [NotifyDataSetChanged]
+      notifyDataSetChanged();
+      ~~~~~~~~~~~~~~~~~~~~~~
+/home/runner/work/plenty-maps/plenty-maps/app/src/main/java/app/organicmaps/bookmarks/BookmarksListFragment.java:225: Warning: It will always be more efficient to use more specific change events if you can. Rely on notifyDataSetChanged as a last resort. [NotifyDataSetChanged]
+    adapter.notifyDataSetChanged();
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/runner/work/plenty-maps/plenty-maps/app/src/main/java/app/organicmaps/bookmarks/BookmarksListFragment.java:356: Warning: It will always be more efficient to use more specific change events if you can. Rely on notifyDataSetChanged as a last resort. [NotifyDataSetChanged]
+    adapter.notifyDataSetChanged();
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/runner/work/plenty-maps/plenty-maps/app/src/main/java/app/organicmaps/bookmarks/BookmarksListFragment.java:394: Warning: It will always be more efficient to use more specific change events if you can. Rely on notifyDataSetChanged as a last resort. [NotifyDataSetChanged]
+    adapter.notifyDataSetChanged();
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/runner/work/plenty-maps/plenty-maps/app/src/main/java/app/organicmaps/bookmarks/BookmarksListFragment.java:408: Warning: It will always be more efficient to use more specific change events if you can. Rely on notifyDataSetChanged as a last resort. [NotifyDataSetChanged]
+    adapter.notifyDataSetChanged();
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/runner/work/plenty-maps/plenty-maps/app/src/main/java/app/organicmaps/bookmarks/BookmarksListFragment.java:454: Warning: It will always be more efficient to use more specific change events if you can. Rely on notifyDataSetChanged as a last resort. [NotifyDataSetChanged]
+    adapter.notifyDataSetChanged();
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/runner/work/plenty-maps/plenty-maps/app/src/main/java/app/organicmaps/bookmarks/BookmarksListFragment.java:488: Warning: It will always be more efficient to use more specific change events if you can. Rely on notifyDataSetChanged as a last resort. [NotifyDataSetChanged]
+    adapter.notifyDataSetChanged();
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/runner/work/plenty-maps/plenty-maps/app/src/main/java/app/organicmaps/bookmarks/BookmarksListFragment.java:657: Warning: It will always be more efficient to use more specific change events if you can. Rely on notifyDataSetChanged as a last resort. [NotifyDataSetChanged]
+      getBookmarkListAdapter().notifyDataSetChanged();
+      ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/runner/work/plenty-maps/plenty-maps/app/src/main/java/app/organicmaps/bookmarks/BookmarksListFragment.java:718: Warning: It will always be more efficient to use more specific change events if you can. Rely on notifyDataSetChanged as a last resort. [NotifyDataSetChanged]
+                                          adapter.notifyDataSetChanged();
+                                          ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/runner/work/plenty-maps/plenty-maps/app/src/main/java/app/organicmaps/bookmarks/BookmarksListFragment.java:730: Warning: It will always be more efficient to use more specific change events if you can. Rely on notifyDataSetChanged as a last resort. [NotifyDataSetChanged]
+                                       getBookmarkListAdapter().notifyDataSetChanged();
+                                       ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/runner/work/plenty-maps/plenty-maps/app/src/main/java/app/organicmaps/bookmarks/BookmarksListFragment.java:742: Warning: It will always be more efficient to use more specific change events if you can. Rely on notifyDataSetChanged as a last resort. [NotifyDataSetChanged]
+    adapter.notifyDataSetChanged();
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/runner/work/plenty-maps/plenty-maps/app/src/main/java/app/organicmaps/bookmarks/BookmarksListFragment.java:828: Warning: It will always be more efficient to use more specific change events if you can. Rely on notifyDataSetChanged as a last resort. [NotifyDataSetChanged]
+    getBookmarkListAdapter().notifyDataSetChanged();
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/runner/work/plenty-maps/plenty-maps/app/src/main/java/app/organicmaps/editor/CuisineAdapter.java:73: Warning: It will always be more efficient to use more specific change events if you can. Rely on notifyDataSetChanged as a last resort. [NotifyDataSetChanged]
+    notifyDataSetChanged();
+    ~~~~~~~~~~~~~~~~~~~~~~
+/home/runner/work/plenty-maps/plenty-maps/app/src/main/java/app/organicmaps/downloader/DownloaderAdapter.java:651: Warning: It will always be more efficient to use more specific change events if you can. Rely on notifyDataSetChanged as a last resort. [NotifyDataSetChanged]
+    notifyDataSetChanged();
+    ~~~~~~~~~~~~~~~~~~~~~~
+/home/runner/work/plenty-maps/plenty-maps/app/src/main/java/app/organicmaps/editor/FeatureCategoryAdapter.java:55: Warning: It will always be more efficient to use more specific change events if you can. Rely on notifyDataSetChanged as a last resort. [NotifyDataSetChanged]
+    notifyDataSetChanged();
+    ~~~~~~~~~~~~~~~~~~~~~~
+/home/runner/work/plenty-maps/plenty-maps/app/src/main/java/app/organicmaps/routing/ManageRouteBottomSheet.java:169: Warning: It will always be more efficient to use more specific change events if you can. Rely on notifyDataSetChanged as a last resort. [NotifyDataSetChanged]
+    mManageRouteAdapter.notifyDataSetChanged();
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/runner/work/plenty-maps/plenty-maps/app/src/main/java/app/organicmaps/editor/PhoneListAdapter.java:73: Warning: It will always be more efficient to use more specific change events if you can. Rely on notifyDataSetChanged as a last resort. [NotifyDataSetChanged]
+    notifyDataSetChanged();
+    ~~~~~~~~~~~~~~~~~~~~~~
+/home/runner/work/plenty-maps/plenty-maps/app/src/main/java/app/organicmaps/editor/PhoneListAdapter.java:147: Warning: It will always be more efficient to use more specific change events if you can. Rely on notifyDataSetChanged as a last resort. [NotifyDataSetChanged]
+    notifyDataSetChanged();
+    ~~~~~~~~~~~~~~~~~~~~~~
+/home/runner/work/plenty-maps/plenty-maps/app/src/main/java/app/organicmaps/widget/placepage/sections/PlaceOpeningHoursAdapter.java:65: Warning: It will always be more efficient to use more specific change events if you can. Rely on notifyDataSetChanged as a last resort. [NotifyDataSetChanged]
+    notifyDataSetChanged();
+    ~~~~~~~~~~~~~~~~~~~~~~
+/home/runner/work/plenty-maps/plenty-maps/app/src/main/java/app/organicmaps/widget/placepage/sections/PlacePhoneAdapter.java:37: Warning: It will always be more efficient to use more specific change events if you can. Rely on notifyDataSetChanged as a last resort. [NotifyDataSetChanged]
+    notifyDataSetChanged();
+    ~~~~~~~~~~~~~~~~~~~~~~
+/home/runner/work/plenty-maps/plenty-maps/app/src/main/java/app/organicmaps/search/SearchAdapter.java:258: Warning: It will always be more efficient to use more specific change events if you can. Rely on notifyDataSetChanged as a last resort. [NotifyDataSetChanged]
+    notifyDataSetChanged();
+    ~~~~~~~~~~~~~~~~~~~~~~
+/home/runner/work/plenty-maps/plenty-maps/app/src/main/java/app/organicmaps/search/SearchCategoriesFragment.java:34: Warning: It will always be more efficient to use more specific change events if you can. Rely on notifyDataSetChanged as a last resort. [NotifyDataSetChanged]
+    getRecyclerView().getAdapter().notifyDataSetChanged();
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/runner/work/plenty-maps/plenty-maps/app/src/main/java/app/organicmaps/search/SearchHistoryAdapter.java:63: Warning: It will always be more efficient to use more specific change events if you can. Rely on notifyDataSetChanged as a last resort. [NotifyDataSetChanged]
+        notifyDataSetChanged();
+        ~~~~~~~~~~~~~~~~~~~~~~
+/home/runner/work/plenty-maps/plenty-maps/app/src/main/java/app/organicmaps/editor/SelfServiceAdapter.java:79: Warning: It will always be more efficient to use more specific change events if you can. Rely on notifyDataSetChanged as a last resort. [NotifyDataSetChanged]
+      notifyDataSetChanged();
+      ~~~~~~~~~~~~~~~~~~~~~~
+/home/runner/work/plenty-maps/plenty-maps/app/src/main/java/app/organicmaps/editor/SimpleTimetableAdapter.java:67: Warning: It will always be more efficient to use more specific change events if you can. Rely on notifyDataSetChanged as a last resort. [NotifyDataSetChanged]
+    notifyDataSetChanged();
+    ~~~~~~~~~~~~~~~~~~~~~~
+/home/runner/work/plenty-maps/plenty-maps/app/src/main/java/app/organicmaps/editor/SimpleTimetableAdapter.java:156: Warning: It will always be more efficient to use more specific change events if you can. Rely on notifyDataSetChanged as a last resort. [NotifyDataSetChanged]
+    notifyDataSetChanged();
+    ~~~~~~~~~~~~~~~~~~~~~~
+/home/runner/work/plenty-maps/plenty-maps/app/src/main/java/app/organicmaps/editor/SimpleTimetableAdapter.java:164: Warning: It will always be more efficient to use more specific change events if you can. Rely on notifyDataSetChanged as a last resort. [NotifyDataSetChanged]
+    notifyDataSetChanged();
+    ~~~~~~~~~~~~~~~~~~~~~~
+/home/runner/work/plenty-maps/plenty-maps/app/src/main/java/app/organicmaps/editor/StreetAdapter.java:115: Warning: It will always be more efficient to use more specific change events if you can. Rely on notifyDataSetChanged as a last resort. [NotifyDataSetChanged]
+      notifyDataSetChanged();
+      ~~~~~~~~~~~~~~~~~~~~~~
+/home/runner/work/plenty-maps/plenty-maps/app/src/main/java/app/organicmaps/maplayer/ToggleMapLayerFragment.java:79: Warning: It will always be more efficient to use more specific change events if you can. Rely on notifyDataSetChanged as a last resort. [NotifyDataSetChanged]
+    mAdapter.notifyDataSetChanged();
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/runner/work/plenty-maps/plenty-maps/app/src/main/java/app/organicmaps/routing/TransitStepAdapter.java:41: Warning: It will always be more efficient to use more specific change events if you can. Rely on notifyDataSetChanged as a last resort. [NotifyDataSetChanged]
+    notifyDataSetChanged();
+    ~~~~~~~~~~~~~~~~~~~~~~
+
+   Explanation for issues of type "NotifyDataSetChanged":
+   The RecyclerView adapter's onNotifyDataSetChanged method does not specify
+   what about the data set has changed, forcing any observers to assume that
+   all existing items and structure may no longer be valid. `LayoutManager`s
+   will be forced to fully rebind and relayout all visible views.
+
+/home/runner/work/plenty-maps/plenty-maps/app/src/main/java/app/organicmaps/widget/placepage/AddReviewController.java:100: Warning: Unnecessary; SDK_INT is never < 26 [ObsoleteSdkInt]
+    if (Build.VERSION.SDK_INT < Build.VERSION_CODES.M)
+        ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/runner/work/plenty-maps/plenty-maps/app/src/main/java/app/organicmaps/bookmarks/BookmarkCategoriesFragment.java:477: Warning: Unnecessary; SDK_INT is always >= 26 [ObsoleteSdkInt]
+    if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.M)
+        ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/runner/work/plenty-maps/plenty-maps/app/src/main/java/app/organicmaps/downloader/DownloaderNotifier.java:154: Warning: Unnecessary; SDK_INT is never < 26 [ObsoleteSdkInt]
+    final int FLAG_IMMUTABLE = Build.VERSION.SDK_INT < Build.VERSION_CODES.M ? 0 : PendingIntent.FLAG_IMMUTABLE;
+                               ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/runner/work/plenty-maps/plenty-maps/app/src/main/java/app/organicmaps/downloader/DownloaderService.java:91: Warning: Unnecessary; SDK_INT is always >= 26 [ObsoleteSdkInt]
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.N)
+            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/runner/work/plenty-maps/plenty-maps/app/src/main/java/app/organicmaps/help/FaqFragment.java:76: Warning: Unnecessary; SDK_INT is always >= 26 [ObsoleteSdkInt]
+    if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.M)
+        ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/runner/work/plenty-maps/plenty-maps/app/src/main/java/org/plentysoftware/maps/MapsPages.kt:92: Warning: Unnecessary; SDK_INT is always >= 26 [ObsoleteSdkInt]
+                    s(if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O && Utils.isAndroidAutoSupported(a)) R.string.on else R.string.off)
+                          ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/runner/work/plenty-maps/plenty-maps/app/src/main/java/org/plentysoftware/maps/MapsPages.kt:93: Warning: Unnecessary; SDK_INT is always >= 26 [ObsoleteSdkInt]
+                }, visible = { Build.VERSION.SDK_INT >= Build.VERSION_CODES.O }) {
+                               ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/runner/work/plenty-maps/plenty-maps/app/src/main/java/app/organicmaps/routing/NavigationService.java:133: Warning: Unnecessary; SDK_INT is always >= 26 [ObsoleteSdkInt]
+    return Build.VERSION.SDK_INT >= Build.VERSION_CODES.O && !XIAOMI.equalsIgnoreCase(Build.MANUFACTURER);
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/runner/work/plenty-maps/plenty-maps/app/src/main/java/app/organicmaps/routing/NavigationService.java:142: Warning: Unnecessary; SDK_INT is never < 26 [ObsoleteSdkInt]
+    final int FLAG_IMMUTABLE = Build.VERSION.SDK_INT < Build.VERSION_CODES.M ? 0 : PendingIntent.FLAG_IMMUTABLE;
+                               ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/runner/work/plenty-maps/plenty-maps/app/src/main/java/app/organicmaps/settings/NavigationSettingsFragment.java:131: Warning: Unnecessary; SDK_INT is always >= 26 [ObsoleteSdkInt]
+    if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O)
+        ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/runner/work/plenty-maps/plenty-maps/app/src/main/java/app/organicmaps/car/renderer/RendererFactory.java:15: Warning: Unnecessary; SDK_INT is always >= 26 [ObsoleteSdkInt]
+    if (android.os.Build.VERSION.SDK_INT >= 23)
+        ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/runner/work/plenty-maps/plenty-maps/app/src/main/java/app/organicmaps/car/screens/permissions/RequestPermissionsScreenWithNotification.java:108: Warning: Unnecessary; SDK_INT is never < 26 [ObsoleteSdkInt]
+    final int FLAG_IMMUTABLE = Build.VERSION.SDK_INT < Build.VERSION_CODES.M ? 0 : PendingIntent.FLAG_IMMUTABLE;
+                               ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/runner/work/plenty-maps/plenty-maps/app/src/main/java/app/organicmaps/car/screens/permissions/RequestPermissionsScreenWithNotification.java:124: Warning: Unnecessary; SDK_INT is always >= 26 [ObsoleteSdkInt]
+    if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.N)
+        ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/runner/work/plenty-maps/plenty-maps/app/src/main/java/app/organicmaps/widget/placepage/ReviewListFragment.java:62: Warning: Unnecessary; SDK_INT is always >= 26 [ObsoleteSdkInt]
+    if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.N)
+        ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/runner/work/plenty-maps/plenty-maps/app/src/main/java/app/organicmaps/util/SharingUtils.java:240: Warning: Unnecessary; SDK_INT is never < 26 [ObsoleteSdkInt]
+      if (Build.VERSION.SDK_INT <= Build.VERSION_CODES.LOLLIPOP_MR1)
+          ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/runner/work/plenty-maps/plenty-maps/app/src/main/java/app/organicmaps/util/SharingUtils.java:256: Warning: Unnecessary; SDK_INT is always >= 26 [ObsoleteSdkInt]
+      if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.N)
+          ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/runner/work/plenty-maps/plenty-maps/app/src/main/java/app/organicmaps/car/renderer/SurfaceCallback.java:31: Warning: Unnecessary; SDK_INT is always >= 23 [ObsoleteSdkInt]
+@RequiresApi(23)
+~~~~~~~~~~~~~~~~
+/home/runner/work/plenty-maps/plenty-maps/app/src/main/java/app/organicmaps/car/renderer/SurfaceRenderer.java:15: Warning: Unnecessary; SDK_INT is always >= 23 [ObsoleteSdkInt]
+@RequiresApi(23)
+~~~~~~~~~~~~~~~~
+/home/runner/work/plenty-maps/plenty-maps/app/src/main/java/app/organicmaps/location/TrackRecordingService.java:80: Warning: Unnecessary; SDK_INT is never < 26 [ObsoleteSdkInt]
+    final int FLAG_IMMUTABLE = Build.VERSION.SDK_INT < Build.VERSION_CODES.M ? 0 : PendingIntent.FLAG_IMMUTABLE;
+                               ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/runner/work/plenty-maps/plenty-maps/app/src/main/java/app/organicmaps/location/TrackRecordingService.java:92: Warning: Unnecessary; SDK_INT is never < 26 [ObsoleteSdkInt]
+    final int FLAG_IMMUTABLE = Build.VERSION.SDK_INT < Build.VERSION_CODES.M ? 0 : PendingIntent.FLAG_IMMUTABLE;
+                               ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/runner/work/plenty-maps/plenty-maps/app/src/main/java/app/organicmaps/util/UiUtils.java:246: Warning: Unnecessary; SDK_INT is always >= 26 [ObsoleteSdkInt]
+    if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.M)
+        ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/runner/work/plenty-maps/plenty-maps/app/src/main/java/app/organicmaps/util/Utils.java:444: Warning: Unnecessary; SDK_INT is never < 26 [ObsoleteSdkInt]
+    if (android.os.Build.VERSION.SDK_INT < android.os.Build.VERSION_CODES.N)
+        ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/runner/work/plenty-maps/plenty-maps/app/src/main/res/mipmap-anydpi-v26: Warning: This folder configuration (v26) is unnecessary; minSdkVersion is 26. Merge all the resources in this folder into mipmap-anydpi. [ObsoleteSdkInt]
+
+   Explanation for issues of type "ObsoleteSdkInt":
+   This check flags version checks that are not necessary, because the
+   minSdkVersion (or surrounding known API level) is already at least as high
+   as the version checked for.
+
+   Similarly, it also looks for resources in -vNN folders, such as values-v14
+   where the version qualifier is less than or equal to the minSdkVersion,
+   where the contents should be merged into the best folder.
+
+/home/runner/work/plenty-maps/plenty-maps/app/src/main/java/app/organicmaps/util/ThemeSwitcher.java:21: Warning: Do not place Android context classes in static fields (static reference to ThemeSwitcher which has field mContext pointing to Context); this is a memory leak [StaticFieldLeak]
+  INSTANCE;
+  ~~~~~~~~
+
+   Explanation for issues of type "StaticFieldLeak":
+   A static field will leak contexts.
+
+   Non-static inner classes have an implicit reference to their outer class.
+   If that outer class is for example a Fragment or Activity, then this
+   reference means that the long-running handler/loader/task will hold a
+   reference to the activity which prevents it from getting garbage
+   collected.
+
+   Similarly, direct field references to activities and fragments from these
+   longer running instances can cause leaks.
+
+   ViewModel classes should never point to Views or non-application Contexts.
+
+/home/runner/work/plenty-maps/plenty-maps/app/src/main/res/drawable/ic_panoramax.xml:8: Warning: Very long vector path (7250 characters), which is bad for performance. Considering reducing precision, removing minor details or rasterizing vector. [VectorPath]
+        android:pathData="m460.13,144.59c-0.34,-0.02 -0.68,0.03 -1.01,0.16l-14.66,5.5v8.11l12.83,-6.02v209.41h-12.83v5.24h15.44c1.57,0 2.62,-1.05 2.88,-2.62v-216.21s0,-0.26 -0.26,-0.52v-1.31c-0.39,-0.98 -1.37,-1.67 -2.39,-1.73zM51.99,145.89c-0.43,0.03 -0.82,0.16 -1.21,0.42 -0.79,0.26 -1.31,1.31 -1.31,2.1v216.21c0,1.57 1.05,2.62 2.62,2.62h15.44v-5.24h-12.56v-209.41l12.56,5.76v-7.07l-11.26,-3.93 -2.88,-1.31c-0.52,-0.13 -0.98,-0.19 -1.41,-0.16zM116.22,167v5.76l1.57,0.79 12.3,7.85 -9.95,-4.45h-0.26l-3.66,-2.09v192.66h2.36c0.79,0 1.31,-0.26 2.09,-0.79 0.79,-0.52 135.33,-59.42 135.33,-59.42s136.9,59.94 137.69,60.21c0.79,0.26 2.88,0 2.88,0v-191.87l-23.82,10.47 12.56,-7.85 11.26,-4.45v-5.5l-13.09,4.97c-0.26,0 -0.26,0.26 -0.52,0.26 0,0 -44.76,27.48 -45.55,28.01 -0.79,0.52 -1.57,1.31 -1.57,2.36v14.92l-43.19,25.65c-0.79,0.26 -1.31,1.31 -1.31,2.09l-0.26,12.56 -23.56,13.87c-1.31,0.79 -0.79,2.62 -0.79,3.93v28.53l-9.95,-3.66c-0.52,-0.26 -1.31,-0.26 -1.83,0l-8.9,3.66v-28.53c0,-1.57 0.26,-2.88 -1.05,-3.67l-23.56,-13.87 -0.26,-12.56c0,-0.79 -0.52,-1.57 -1.31,-2.09l-42.93,-25.39v-15.44c0,-1.05 -0.52,-1.83 -1.57,-2.36l-3.4,-1.57 -51.57,-31.15c-0.26,0 -0.26,-0.26 -0.52,-0.26l-3.66,-1.57zM121.45,183.23 L168.57,204.17 171.45,205.74v132.19l-8.9,3.93v-51.83c0,-1.31 -0.78,-2.36 -2.09,-2.62l-25.39,-4.45c-0.79,-0.26 -1.57,-0 -2.1,0.52 -0.79,0.52 -1.05,1.31 -1.05,2.09v69.89l-10.47,4.71v-176.95zM391.06,183.49v176.95l-11.26,-4.97v-70.41c0,-0.79 -0.52,-1.57 -1.05,-2.09 -0.52,-0.52 -1.31,-0.79 -2.1,-0.52l-25.39,4.45c-1.31,0.26 -2.09,1.31 -2.09,2.62v52.35l-7.85,-3.4 -0.26,-132.45 50,-22.51zM128.16,202.95c-0.49,-0.02 -0.98,0.1 -1.47,0.43 -0.52,0.52 -1.05,1.31 -1.05,2.09v19.37c0,1.31 0.78,2.36 1.83,2.62l14.4,4.19h0.79c0.52,0 1.05,-0.26 1.57,-0.52 0.79,-0.52 1.05,-1.31 1.05,-2.09v-18.32c0,-1.05 -0.78,-2.09 -1.83,-2.36l-14.4,-5.23c-0.29,-0.1 -0.59,-0.16 -0.88,-0.17zM384.62,202.95c-0.29,0.01 -0.59,0.07 -0.88,0.17l-14.4,5.23c-1.05,0.26 -1.83,1.31 -1.83,2.36v18.32c0,0.79 0.26,1.57 1.05,2.09 0.52,0.26 1.05,0.52 1.57,0.52h0.79l14.4,-4.19c1.05,-0.52 1.83,-1.57 1.83,-2.62v-19.37c0,-0.79 -0.26,-1.57 -1.05,-2.09 -0.49,-0.33 -0.98,-0.45 -1.47,-0.43zM130.88,208.88 L140.05,212.28v13.09l-9.16,-2.62v-13.87zM381.91,209.4v13.61l-9.16,2.62v-13.09l9.16,-3.14zM151.73,210.54c-0.49,-0.02 -0.98,0.1 -1.47,0.43 -0.52,0.52 -1.05,1.31 -1.05,2.1v19.37c0,1.31 0.79,2.36 1.83,2.62l14.66,3.93h0.79c0.52,0 1.05,-0.26 1.57,-0.52 0.79,-0.52 1.05,-1.31 1.05,-2.1v-18.06c0,-1.05 -0.79,-2.09 -1.83,-2.36l-14.66,-5.24c-0.29,-0.1 -0.59,-0.16 -0.88,-0.17zM361.07,210.54c-0.29,0.01 -0.59,0.07 -0.88,0.17l-14.4,5.24c-1.05,0.26 -1.83,1.31 -1.83,2.36v18.06c0,0.79 0.52,1.57 1.05,2.1 0.52,0.26 1.05,0.52 1.57,0.52h0.79l14.4,-3.93c1.05,-0.52 1.83,-1.31 1.83,-2.62v-19.37c0,-0.79 -0.26,-1.57 -1.05,-2.1 -0.49,-0.33 -0.98,-0.45 -1.47,-0.43zM154.45,216.73 L163.88,220.14v12.83l-9.42,-2.62v-13.61zM358.36,216.73v13.61l-9.16,2.62v-12.83l9.16,-3.4zM335.85,224.85v3.4l-22.51,9.95 22.51,-13.35zM176.96,225.37 L195.55,236.36 176.96,228.25v-2.88zM176.96,233.75 L215.44,250.76v67.79l-8.9,3.93 -0.26,-24.87c0,-1.31 -0.78,-2.09 -1.83,-2.36l-15.44,-2.36c-0.79,0 -1.31,-0 -1.83,0.52s-0.79,1.05 -0.79,1.83l0.26,35.86 -9.69,4.19v-101.56zM335.85,233.75v101.82l-10.73,-4.71 0.26,-36.12c0,-0.79 -0.26,-1.31 -0.79,-1.83 -0.52,-0.52 -1.05,-0.52 -1.83,-0.52l-15.44,2.36c-1.05,0.26 -1.83,1.31 -1.83,2.36l-0.26,24.87 -7.85,-3.4v-67.79l38.48,-17.02zM128.44,240.45c-0.65,-0.01 -1.34,0.23 -1.73,0.63 -0.79,0.52 -1.05,1.31 -1.05,2.09v19.37c0,1.31 0.78,2.36 2.09,2.62l14.4,3.14h0.52c0.52,0 1.05,-0.26 1.83,-0.52 0.79,-0.52 1.05,-1.31 1.05,-2.09v-18.85c0,-1.31 -1.05,-2.36 -2.09,-2.62l-14.4,-3.66c-0.2,-0.07 -0.41,-0.1 -0.63,-0.1zM384.61,240.45c-0.2,0 -0.39,0.04 -0.59,0.1l-14.4,3.66c-1.31,0.26 -2.09,1.31 -2.09,2.62v18.85c0,0.79 0.52,1.57 1.05,2.09 0.52,0.26 1.05,0.52 1.57,0.52h0.79l14.4,-3.14c1.31,-0.26 2.09,-1.31 2.09,-2.62v-19.37c0,-0.79 -0.52,-1.57 -1.05,-2.09 -0.59,-0.39 -1.18,-0.64 -1.77,-0.63zM330.45,243c-0.28,0.01 -0.57,0.07 -0.87,0.17l-17.28,6.28c-1.05,0.26 -1.57,1.05 -1.57,2.1v11.52c0,0.79 0.52,1.31 1.05,1.83 0.26,0.26 0.79,0.52 1.31,0.52 0.26,0 0.53,0 0.79,-0.26l17.27,-5.76c1.05,-0.26 1.57,-1.05 1.57,-2.09v-12.04c0,-0.79 -0.52,-1.31 -1.05,-1.83 -0.33,-0.33 -0.76,-0.45 -1.22,-0.43zM182.65,243.26c-0.47,-0.02 -0.9,0.1 -1.22,0.43 -0.79,0.26 -1.05,1.05 -1.05,1.83v12.04c0,0.79 0.52,1.83 1.57,2.09l17.02,5.76h0.79c0.52,0 1.05,-0.26 1.31,-0.26 0.79,-0.52 1.05,-1.05 1.05,-1.83v-11.52c0,-0.79 -0.79,-1.83 -1.57,-2.09l-17.02,-6.28c-0.29,-0.1 -0.59,-0.16 -0.87,-0.17zM152.3,245.95c-0.59,-0.01 -1.18,0.23 -1.77,0.63 -0.79,0.52 -1.05,1.31 -1.05,2.09v19.11c0,1.31 0.78,2.36 2.09,2.62l14.4,3.4h0.52c0.52,0 1.05,-0.26 1.83,-0.52 0.79,-0.52 1.05,-1.31 1.05,-2.09v-18.85c0,-1.31 -1.05,-2.36 -2.09,-2.62l-14.4,-3.67c-0.2,-0.07 -0.39,-0.1 -0.59,-0.1zM361.05,245.95c-0.2,0 -0.39,0.04 -0.59,0.1l-14.4,3.67c-1.31,0.26 -2.09,1.31 -2.09,2.62v18.85c0,0.79 0.52,1.57 1.05,2.09 0.52,0.26 1.05,0.52 1.57,0.52h0.79l14.4,-3.4c1.31,-0.26 2.09,-1.31 2.09,-2.62v-19.11c0,-0.79 -0.52,-1.57 -1.05,-2.09 -0.59,-0.39 -1.18,-0.64 -1.77,-0.63zM130.9,246.57 L140.06,248.93v13.61l-9.16,-2.1v-13.87zM381.93,246.57v13.87l-9.16,2.1v-13.61l9.16,-2.36zM185.09,248.41 L197.65,253.12v6.8l-12.56,-4.19v-7.33zM328.27,248.67v7.07l-12.83,4.19v-6.8l12.83,-4.45zM154.72,251.81 L163.88,254.17v13.61l-9.16,-2.09v-13.87zM358.37,252.33v13.61l-9.16,2.09v-13.61l9.16,-2.09zM292.14,264.37v2.36l-8.9,2.88 8.9,-5.23zM220.68,265.16 L225.4,268.04 220.68,266.47v-1.31zM194.16,270.49c-0.47,-0.02 -0.9,0.1 -1.22,0.43 -0.52,0.52 -0.79,1.05 -0.79,1.83v12.3c0,1.05 0.79,1.83 1.83,2.09l16.49,3.93h0.52c0.52,0 1.05,-0.26 1.31,-0.26 0.52,-0.52 0.79,-1.05 0.79,-1.83v-11.78c0,-1.05 -0.52,-1.83 -1.57,-2.09l-16.49,-4.45c-0.29,-0.1 -0.59,-0.16 -0.87,-0.17zM318.6,270.55c-0.17,0.01 -0.35,0.04 -0.55,0.11l-16.49,4.45c-0.79,0.26 -1.57,1.05 -1.57,2.09v11.78c0,0.79 0.26,1.31 0.79,1.83 0.26,0.26 1.57,0.52 1.83,0.26l16.49,-3.93c1.05,0 1.83,-1.05 1.83,-2.09v-12.3c0,-0.79 -0.26,-1.31 -0.79,-1.83 -0.59,-0.2 -1.03,-0.39 -1.55,-0.37zM292.14,271.96v44.24l-5.24,-2.36v-15.44c0,-0.52 -0.26,-1.05 -0.52,-1.31 -0.26,-0.26 -0.79,-0.52 -1.31,-0.52l-8.11,0.52c-1.05,0 -1.83,0.78 -1.83,1.83v9.69l-3.14,-1.31v-28.79l20.16,-6.54zM220.68,272.23 L240.84,279.03v28.53l-3.4,1.31v-9.95c0,-1.05 -0.79,-1.83 -1.83,-1.83l-8.11,-0.52c-0.52,0 -1.05,0.26 -1.31,0.52 -0.26,0.26 -0.52,0.79 -0.52,1.31v15.97l-4.97,2.09v-44.24zM196.86,275.63 L208.9,278.77v7.07l-12.04,-2.88v-7.33zM316.48,275.63v7.59l-12.04,2.88v-7.07l12.04,-3.4zM231.67,280.08c-3.4,0 -6.02,3.14 -6.02,6.8s2.62,6.81 6.02,6.81c3.4,0 6.02,-3.14 6.02,-6.81s-2.62,-6.8 -6.02,-6.8zM281.4,280.08c-3.4,0 -6.02,3.14 -6.02,6.8s2.62,6.81 6.02,6.81c3.4,0 6.02,-3.14 6.02,-6.81s-2.62,-6.8 -6.02,-6.8zM231.67,283.74c1.31,0 2.36,1.31 2.36,3.14s-1.05,3.14 -2.36,3.14 -2.36,-1.31 -2.36,-3.14c0,-1.83 1.05,-3.14 2.36,-3.14zM281.4,283.74c1.31,0 2.36,1.31 2.36,3.14s-1.05,3.14 -2.36,3.14 -2.36,-1.31 -2.36,-3.14c0,-1.83 1.05,-3.14 2.36,-3.14zM374.59,287.93v64.92l-20.15,-8.64v-52.88l20.15,-3.4zM137.18,288.46 L157.33,292.12v52.35l-20.15,8.9v-64.92zM320.93,297.09 L320.67,328.77 309.67,323.79 309.94,298.66 320.93,297.09zM191.1,297.88 L202.09,299.45 202.36,324.32 191.36,329.03 191.1,297.88zM283.5,300.23v12.04l-4.45,-2.09v-9.69l4.45,-0.26zM229.32,300.5 L233.76,301.02v9.68l-4.45,2.09v-12.3z"
+                          ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+   Explanation for issues of type "VectorPath":
+   Using long vector paths is bad for performance. There are several ways to
+   make the pathData shorter:
+   * Using less precision
+   * Removing some minor details
+   * Using the Android Studio vector conversion tool
+   * Rasterizing the image (converting to PNG)
+
+/home/runner/work/plenty-maps/plenty-maps/app/src/main/res/layout/downloader_status.xml:2: Warning: This <FrameLayout> can be replaced with a <merge> tag [MergeRootFrame]
+<FrameLayout
+^
+/home/runner/work/plenty-maps/plenty-maps/app/src/main/res/layout-land/layout_nav.xml:2: Warning: This <FrameLayout> can be replaced with a <merge> tag [MergeRootFrame]
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+^
+/home/runner/work/plenty-maps/plenty-maps/app/src/main/res/layout/layout_nav.xml:2: Warning: This <FrameLayout> can be replaced with a <merge> tag [MergeRootFrame]
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+^
+/home/runner/work/plenty-maps/plenty-maps/app/src/main/res/layout/place_page_fat_shadow.xml:2: Warning: This <FrameLayout> can be replaced with a <merge> tag [MergeRootFrame]
+<FrameLayout
+^
+
+   Explanation for issues of type "MergeRootFrame":
+   If a <FrameLayout> is the root of a layout and does not provide background
+   or padding etc, it can often be replaced with a <merge> tag which is
+   slightly more efficient. Note that this depends on context, so make sure
+   you understand how the <merge> tag works before proceeding.
+
+   https://android-developers.googleblog.com/2009/03/android-layout-tricks-3-optimize-by.html
+
+/home/runner/work/plenty-maps/plenty-maps/app/src/main/res/layout/plenty_home_work.xml:3: Warning: Set android:baselineAligned="false" on this element for better performance [DisableBaselineAlignment]
+<LinearLayout
+ ~~~~~~~~~~~~
+/home/runner/work/plenty-maps/plenty-maps/app/src/main/res/layout/plenty_home_work_card.xml:13: Warning: Set android:baselineAligned="false" on this element for better performance [DisableBaselineAlignment]
+  <LinearLayout
+   ~~~~~~~~~~~~
+
+   Explanation for issues of type "DisableBaselineAlignment":
+   When a LinearLayout is used to distribute the space proportionally between
+   nested layouts, the baseline alignment property should be turned off to
+   make the layout computation faster.
+
+/home/runner/work/plenty-maps/plenty-maps/app/src/main/res/layout/about.xml:7: Warning: Possible overdraw: Root element paints background ?appBackground with a theme that also paints a background (inferred theme is @style/MwmTheme) [Overdraw]
+    android:background="?appBackground"
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/runner/work/plenty-maps/plenty-maps/app/src/main/res/layout-land/about.xml:8: Warning: Possible overdraw: Root element paints background ?appBackground with a theme that also paints a background (inferred theme is @style/MwmTheme) [Overdraw]
+    android:background="?appBackground"
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/runner/work/plenty-maps/plenty-maps/app/src/main/res/layout/activity_download_resources.xml:8: Warning: Possible overdraw: Root element paints background ?appBackground with a theme that also paints a background (inferred theme is @style/MwmTheme_DownloadResourcesLegacy) [Overdraw]
+  android:background="?appBackground">
+  ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/runner/work/plenty-maps/plenty-maps/app/src/main/res/layout/activity_map_placeholder.xml:7: Warning: Possible overdraw: Root element paints background ?appBackground with a theme that also paints a background (inferred theme is @style/MwmTheme) [Overdraw]
+  android:background="?appBackground"
+  ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/runner/work/plenty-maps/plenty-maps/app/src/main/res/layout/activity_request_permissions.xml:6: Warning: Possible overdraw: Root element paints background ?appBackground with a theme that also paints a background (inferred theme is @style/MwmTheme) [Overdraw]
+    android:background="?appBackground"
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/runner/work/plenty-maps/plenty-maps/app/src/main/res/layout-w1020dp/activity_settings.xml:7: Warning: Possible overdraw: Root element paints background ?appBackground with a theme that also paints a background (inferred theme is @style/MwmTheme) [Overdraw]
+  android:background="?appBackground">
+  ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/runner/work/plenty-maps/plenty-maps/app/src/main/res/layout/activity_settings.xml:7: Warning: Possible overdraw: Root element paints background ?appBackground with a theme that also paints a background (inferred theme is @style/MwmTheme) [Overdraw]
+  android:background="?appBackground">
+  ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/runner/work/plenty-maps/plenty-maps/app/src/main/res/layout/color_row.xml:5: Warning: Possible overdraw: Root element paints background ?clickableBackground with a theme that also paints a background (inferred theme is @style/MwmTheme) [Overdraw]
+                android:background="?clickableBackground">
+                ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/runner/work/plenty-maps/plenty-maps/app/src/main/res/layout/edit_bookmark_common.xml:9: Warning: Possible overdraw: Root element paints background ?appBackground with a theme that also paints a background (inferred theme is @style/MwmTheme) [Overdraw]
+  android:background="?appBackground"
+  ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/runner/work/plenty-maps/plenty-maps/app/src/main/res/layout/elevation_profile.xml:6: Warning: Possible overdraw: Root element paints background ?cardBackground with a theme that also paints a background (inferred theme is @style/MwmTheme) [Overdraw]
+  android:background="?cardBackground"
+  ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/runner/work/plenty-maps/plenty-maps/app/src/main/res/layout/elevation_profile_bottom_sheet.xml:8: Warning: Possible overdraw: Root element paints background ?cardBackground with a theme that also paints a background (inferred theme is @style/MwmTheme) [Overdraw]
+  android:background="?cardBackground"
+  ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/runner/work/plenty-maps/plenty-maps/app/src/main/res/layout-land/elevation_profile_bottom_sheet.xml:10: Warning: Possible overdraw: Root element paints background ?cardBackground with a theme that also paints a background (inferred theme is @style/MwmTheme) [Overdraw]
+  android:background="?cardBackground"
+  ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/runner/work/plenty-maps/plenty-maps/app/src/main/res/layout/fragment_bookmark_category_settings.xml:6: Warning: Possible overdraw: Root element paints background ?appBackground with a theme that also paints a background (inferred theme is @style/MwmTheme) [Overdraw]
+  android:background="?appBackground"
+  ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/runner/work/plenty-maps/plenty-maps/app/src/main/res/layout/fragment_downloader.xml:7: Warning: Possible overdraw: Root element paints background ?appBackground with a theme that also paints a background (inferred theme is @style/MwmTheme) [Overdraw]
+  android:background="?appBackground"
+  ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/runner/work/plenty-maps/plenty-maps/app/src/main/res/layout/fragment_edit_bookmark.xml:7: Warning: Possible overdraw: Root element paints background ?appBackground with a theme that also paints a background (inferred theme is @style/MwmTheme) [Overdraw]
+  android:background="?appBackground">
+  ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/runner/work/plenty-maps/plenty-maps/app/src/main/res/layout/fragment_editor.xml:9: Warning: Possible overdraw: Root element paints background ?colorSurfaceContainerLow with a theme that also paints a background (inferred theme is @style/MwmTheme) [Overdraw]
+    android:background="?colorSurfaceContainerLow"
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/runner/work/plenty-maps/plenty-maps/app/src/main/res/layout/fragment_osm_login.xml:8: Warning: Possible overdraw: Root element paints background ?appBackground with a theme that also paints a background (inferred theme is @style/MwmTheme) [Overdraw]
+  android:background="?appBackground"
+  ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/runner/work/plenty-maps/plenty-maps/app/src/main/res/layout/fragment_osm_profile.xml:9: Warning: Possible overdraw: Root element paints background ?appBackground with a theme that also paints a background (inferred theme is @style/MwmTheme) [Overdraw]
+  android:background="?appBackground">
+  ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/runner/work/plenty-maps/plenty-maps/app/src/main/res/layout/fragment_prefs_storage.xml:8: Warning: Possible overdraw: Root element paints background ?appBackground with a theme that also paints a background (inferred theme is @style/MwmTheme) [Overdraw]
+    android:background="?appBackground">
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/runner/work/plenty-maps/plenty-maps/app/src/main/res/layout/fragment_routing_options.xml:5: Warning: Possible overdraw: Root element paints background ?appBackground with a theme that also paints a background (inferred theme is @style/MwmTheme) [Overdraw]
+  android:background="?appBackground"
+  ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/runner/work/plenty-maps/plenty-maps/app/src/main/res/layout/fragment_timetable_advanced.xml:8: Warning: Possible overdraw: Root element paints background ?colorSurfaceContainerLow with a theme that also paints a background (inferred theme is @style/MwmTheme) [Overdraw]
+  android:background="?colorSurfaceContainerLow">
+  ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/runner/work/plenty-maps/plenty-maps/app/src/main/res/layout/fragment_timetable_simple.xml:7: Warning: Possible overdraw: Root element paints background ?colorSurfaceContainerLow with a theme that also paints a background (inferred theme is @style/MwmTheme) [Overdraw]
+  android:background="?colorSurfaceContainerLow"
+  ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/runner/work/plenty-maps/plenty-maps/app/src/main/res/layout/item_add_street.xml:7: Warning: Possible overdraw: Root element paints background ?clickableBackground with a theme that also paints a background (inferred theme is @style/MwmTheme) [Overdraw]
+  android:background="?clickableBackground"
+  ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/runner/work/plenty-maps/plenty-maps/app/src/main/res/layout/item_bookmark_category_choose.xml:7: Warning: Possible overdraw: Root element paints background ?clickableBackground with a theme that also paints a background (inferred theme is @style/MwmTheme) [Overdraw]
+    android:background="?clickableBackground"
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/runner/work/plenty-maps/plenty-maps/app/src/main/res/layout/item_bookmark_collection.xml:7: Warning: Possible overdraw: Root element paints background ?clickableBackground with a theme that also paints a background (inferred theme is @style/MwmTheme) [Overdraw]
+  android:background="?clickableBackground"
+  ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/runner/work/plenty-maps/plenty-maps/app/src/main/res/layout/item_category_description.xml:6: Warning: Possible overdraw: Root element paints background ?appBackground with a theme that also paints a background (inferred theme is @style/MwmTheme) [Overdraw]
+    android:background="?appBackground"
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/runner/work/plenty-maps/plenty-maps/app/src/main/res/layout/item_category_title.xml:8: Warning: Possible overdraw: Root element paints background ?appBackground with a theme that also paints a background (inferred theme is @style/MwmTheme) [Overdraw]
+  android:background="?appBackground"
+  ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/runner/work/plenty-maps/plenty-maps/app/src/main/res/layout/item_cuisine.xml:7: Warning: Possible overdraw: Root element paints background ?clickableBackground with a theme that also paints a background (inferred theme is @style/MwmTheme) [Overdraw]
+  android:background="?clickableBackground"
+  ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/runner/work/plenty-maps/plenty-maps/app/src/main/res/layout/item_feature_category_footer.xml:9: Warning: Possible overdraw: Root element paints background ?appBackground with a theme that also paints a background (inferred theme is @style/MwmTheme) [Overdraw]
+  android:background="?appBackground"
+  ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/runner/work/plenty-maps/plenty-maps/app/src/main/res/layout/item_language.xml:8: Warning: Possible overdraw: Root element paints background ?clickableBackground with a theme that also paints a background (inferred theme is @style/MwmTheme) [Overdraw]
+  android:background="?clickableBackground"
+  ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/runner/work/plenty-maps/plenty-maps/app/src/main/res/layout/item_missed_map.xml:10: Warning: Possible overdraw: Root element paints background ?colorSurfaceContainerHigh with a theme that also paints a background (inferred theme is @style/MwmTheme) [Overdraw]
+  android:background="?colorSurfaceContainerHigh"
+  ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/runner/work/plenty-maps/plenty-maps/app/src/main/res/layout/item_missed_map_group.xml:10: Warning: Possible overdraw: Root element paints background ?colorSurfaceContainerHigh with a theme that also paints a background (inferred theme is @style/MwmTheme) [Overdraw]
+  android:background="?colorSurfaceContainerHigh"
+  ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/runner/work/plenty-maps/plenty-maps/app/src/main/res/layout/item_opening_hours.xml:8: Warning: Possible overdraw: Root element paints background ?clickableBackground with a theme that also paints a background (inferred theme is @style/MwmTheme) [Overdraw]
+  android:background="?clickableBackground"
+  ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/runner/work/plenty-maps/plenty-maps/app/src/main/res/layout/item_review.xml:7: Warning: Possible overdraw: Root element paints background ?clickableBackground with a theme that also paints a background (inferred theme is @style/MwmTheme) [Overdraw]
+    android:background="?clickableBackground"
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/runner/work/plenty-maps/plenty-maps/app/src/main/res/layout/item_selection.xml:8: Warning: Possible overdraw: Root element paints background ?clickableBackground with a theme that also paints a background (inferred theme is @style/MwmTheme) [Overdraw]
+  android:background="?clickableBackground"
+  ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/runner/work/plenty-maps/plenty-maps/app/src/main/res/layout/item_storage.xml:7: Warning: Possible overdraw: Root element paints background ?clickableBackground with a theme that also paints a background (inferred theme is @style/MwmTheme) [Overdraw]
+    android:background="?clickableBackground"
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/runner/work/plenty-maps/plenty-maps/app/src/main/res/layout/item_street.xml:8: Warning: Possible overdraw: Root element paints background ?clickableBackground with a theme that also paints a background (inferred theme is @style/MwmTheme) [Overdraw]
+  android:background="?clickableBackground"
+  ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/runner/work/plenty-maps/plenty-maps/app/src/main/res/layout/place_page_details.xml:7: Warning: Possible overdraw: Root element paints background ?windowBackgroundForced with a theme that also paints a background (inferred theme is @style/MwmTheme) [Overdraw]
+  android:background="?windowBackgroundForced"
+  ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/runner/work/plenty-maps/plenty-maps/app/src/main/res/layout/place_page_rating_records.xml:6: Warning: Possible overdraw: Root element paints background ?cardBackground with a theme that also paints a background (inferred theme is @style/MwmTheme) [Overdraw]
+  android:background="?cardBackground"
+  ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/runner/work/plenty-maps/plenty-maps/app/src/main/res/layout/place_page_shadow_gap.xml:5: Warning: Possible overdraw: Root element paints background ?appBackground with a theme that also paints a background (inferred theme is @style/MwmTheme) [Overdraw]
+  android:background="?appBackground"
+  ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/runner/work/plenty-maps/plenty-maps/app/src/main/res/layout/pp_buttons_fragment.xml:7: Warning: Possible overdraw: Root element paints background ?windowBackgroundForced with a theme that also paints a background (inferred theme is @style/MwmTheme) [Overdraw]
+  android:background="?windowBackgroundForced"
+  ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/runner/work/plenty-maps/plenty-maps/app/src/main/res/layout/recycler_default.xml:7: Warning: Possible overdraw: Root element paints background ?appBackground with a theme that also paints a background (inferred theme is @style/MwmTheme) [Overdraw]
+  android:background="?appBackground"
+  ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+   Explanation for issues of type "Overdraw":
+   If you set a background drawable on a root view, then you should use a
+   custom theme where the theme background is null. Otherwise, the theme
+   background will be painted first, only to have your custom background
+   completely cover it; this is called "overdraw".
+
+   NOTE: This detector relies on figuring out which layouts are associated
+   with which activities based on scanning the Java code, and it's currently
+   doing that using an inexact pattern matching algorithm. Therefore, it can
+   incorrectly conclude which activity the layout is associated with and then
+   wrongly complain that a background-theme is hidden.
+
+   If you want your custom background on multiple pages, then you should
+   consider making a custom theme with your custom background and just using
+   that theme instead of a root element background.
+
+   Of course it's possible that your custom drawable is translucent and you
+   want it to be mixed with the background. However, you will get better
+   performance if you pre-mix the background with your drawable and use that
+   resulting image or color as a custom theme background instead.
+
+/home/runner/work/plenty-maps/plenty-maps/app/src/main/res/values/anim.xml:7: Warning: The resource R.integer.anim_location_pending_item appears to be unused [UnusedResources]
+  <integer name="anim_location_pending_item">50</integer>
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/runner/work/plenty-maps/plenty-maps/app/src/main/res/values/anim.xml:8: Warning: The resource R.integer.anim_spinner_pending_item appears to be unused [UnusedResources]
+  <integer name="anim_spinner_pending_item">50</integer>
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/runner/work/plenty-maps/plenty-maps/app/src/main/res/xml/backup_content.xml:2: Warning: The resource R.xml.backup_content appears to be unused [UnusedResources]
+<full-backup-content>
+^
+/home/runner/work/plenty-maps/plenty-maps/app/src/main/res/xml/backup_content_v31.xml:2: Warning: The resource R.xml.backup_content_v31 appears to be unused [UnusedResources]
+<data-extraction-rules>
+^
+/home/runner/work/plenty-maps/plenty-maps/app/src/main/res/color/button.xml:2: Warning: The resource R.color.button appears to be unused [UnusedResources]
+<selector xmlns:android="http://schemas.android.com/apk/res/android">
+^
+/home/runner/work/plenty-maps/plenty-maps/app/src/main/res/values/colors.xml:19: Warning: The resource R.color.light_green appears to be unused [UnusedResources]
+  <color name="light_green">#7CBC7B</color> <!-- secondary light -->
+         ~~~~~~~~~~~~~~~~~~
+/home/runner/work/plenty-maps/plenty-maps/app/src/main/res/values/colors.xml:20: Warning: The resource R.color.driving_options_bg_black appears to be unused [UnusedResources]
+  <color name="driving_options_bg_black">#25282B</color>
+         ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/runner/work/plenty-maps/plenty-maps/app/src/main/res/values/colors.xml:25: Warning: The resource R.color.black_8 appears to be unused [UnusedResources]
+  <color name="black_8">#14000000</color> <!-- 8% black -->
+         ~~~~~~~~~~~~~~
+/home/runner/work/plenty-maps/plenty-maps/app/src/main/res/values/colors.xml:26: Warning: The resource R.color.black_11 appears to be unused [UnusedResources]
+  <color name="black_11">#1C000000</color> <!-- 11% black -->
+         ~~~~~~~~~~~~~~~
+/home/runner/work/plenty-maps/plenty-maps/app/src/main/res/values/colors.xml:28: Warning: The resource R.color.black_16 appears to be unused [UnusedResources]
+  <color name="black_16">#29000000</color> <!-- 16% black -->
+         ~~~~~~~~~~~~~~~
+/home/runner/work/plenty-maps/plenty-maps/app/src/main/res/values/colors.xml:30: Warning: The resource R.color.black_24 appears to be unused [UnusedResources]
+  <color name="black_24">#3D000000</color> <!-- 24% black -->
+         ~~~~~~~~~~~~~~~
+/home/runner/work/plenty-maps/plenty-maps/app/src/main/res/values/colors.xml:31: Warning: The resource R.color.black_30 appears to be unused [UnusedResources]
+  <color name="black_30">#4D000000</color>  <!-- 30% black -->
+         ~~~~~~~~~~~~~~~
+/home/runner/work/plenty-maps/plenty-maps/app/src/main/res/values/colors.xml:33: Warning: The resource R.color.black_40 appears to be unused [UnusedResources]
+  <color name="black_40">#66000000</color>  <!-- 40% black -->
+         ~~~~~~~~~~~~~~~
+/home/runner/work/plenty-maps/plenty-maps/app/src/main/res/values/colors.xml:34: Warning: The resource R.color.black_50 appears to be unused [UnusedResources]
+  <color name="black_50">#80000000</color> <!-- 50% black -->
+         ~~~~~~~~~~~~~~~
+/home/runner/work/plenty-maps/plenty-maps/app/src/main/res/values/colors.xml:36: Warning: The resource R.color.black_60 appears to be unused [UnusedResources]
+  <color name="black_60">#99000000</color> <!-- 60% black -->
+         ~~~~~~~~~~~~~~~
+/home/runner/work/plenty-maps/plenty-maps/app/src/main/res/values/colors.xml:41: Warning: The resource R.color.white_8 appears to be unused [UnusedResources]
+  <color name="white_8">#14FFFFFF</color> <!-- 8% white -->
+         ~~~~~~~~~~~~~~
+/home/runner/work/plenty-maps/plenty-maps/app/src/main/res/values/colors.xml:42: Warning: The resource R.color.white_11 appears to be unused [UnusedResources]
+  <color name="white_11">#1CFFFFFF</color> <!-- 11% white -->
+         ~~~~~~~~~~~~~~~
+/home/runner/work/plenty-maps/plenty-maps/app/src/main/res/values/colors.xml:44: Warning: The resource R.color.white_16 appears to be unused [UnusedResources]
+  <color name="white_16">#29FFFFFF</color> <!-- 16% white -->
+         ~~~~~~~~~~~~~~~
+/home/runner/work/plenty-maps/plenty-maps/app/src/main/res/values/colors.xml:45: Warning: The resource R.color.white_20 appears to be unused [UnusedResources]
+  <color name="white_20">#33FFFFFF</color> <!-- 20% white -->
+         ~~~~~~~~~~~~~~~
+/home/runner/work/plenty-maps/plenty-maps/app/src/main/res/values/colors.xml:48: Warning: The resource R.color.white_40 appears to be unused [UnusedResources]
+  <color name="white_40">#66FFFFFF</color>  <!-- 40% white -->
+         ~~~~~~~~~~~~~~~
+/home/runner/work/plenty-maps/plenty-maps/app/src/main/res/values/colors.xml:50: Warning: The resource R.color.white_60 appears to be unused [UnusedResources]
+  <color name="white_60">#99FFFFFF</color> <!-- 60% white -->
+         ~~~~~~~~~~~~~~~
+/home/runner/work/plenty-maps/plenty-maps/app/src/main/res/values/colors.xml:51: Warning: The resource R.color.dark_gray appears to be unused [UnusedResources]
+  <color name="dark_gray">#8B000000</color>
+         ~~~~~~~~~~~~~~~~
+/home/runner/work/plenty-maps/plenty-maps/app/src/main/res/values/colors.xml:53: Warning: The resource R.color.light_gray appears to be unused [UnusedResources]
+  <color name="light_gray">#F5F5F5</color>
+         ~~~~~~~~~~~~~~~~~
+/home/runner/work/plenty-maps/plenty-maps/app/src/main/res/values/colors.xml:54: Warning: The resource R.color.extended_green appears to be unused [UnusedResources]
+  <color name="extended_green">#3C8C3C</color>
+         ~~~~~~~~~~~~~~~~~~~~~
+/home/runner/work/plenty-maps/plenty-maps/app/src/main/res/values/colors.xml:80: Warning: The resource R.color.bg_app_icon_test appears to be unused [UnusedResources]
+  <color name="bg_app_icon_test">#588157</color>
+         ~~~~~~~~~~~~~~~~~~~~~~~
+/home/runner/work/plenty-maps/plenty-maps/app/src/main/res/values/colors.xml:81: Warning: The resource R.color.bg_app_icon_debug appears to be unused [UnusedResources]
+  <color name="bg_app_icon_debug">#f8b42e</color>
+         ~~~~~~~~~~~~~~~~~~~~~~~~
+/home/runner/work/plenty-maps/plenty-maps/app/src/main/res/values/colors.xml:88: Warning: The resource R.color.fg_app_icon_test_border appears to be unused [UnusedResources]
+  <color name="fg_app_icon_test_border">#ccdfca</color>
+         ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/runner/work/plenty-maps/plenty-maps/app/src/main/res/values/colors.xml:93: Warning: The resource R.color.button_normal appears to be unused [UnusedResources]
+  <color name="button_normal">#00000000</color>
+         ~~~~~~~~~~~~~~~~~~~~
+/home/runner/work/plenty-maps/plenty-maps/app/src/main/res/values/colors.xml:94: Warning: The resource R.color.button_pressed appears to be unused [UnusedResources]
+  <color name="button_pressed">#66999999</color>
+         ~~~~~~~~~~~~~~~~~~~~~
+/home/runner/work/plenty-maps/plenty-maps/app/src/main/res/values/colors.xml:95: Warning: The resource R.color.button_disabled appears to be unused [UnusedResources]
+  <color name="button_disabled">#00000000</color>
+         ~~~~~~~~~~~~~~~~~~~~~~
+/home/runner/work/plenty-maps/plenty-maps/app/src/main/res/values/colors.xml:105: Warning: The resource R.color.button_red appears to be unused [UnusedResources]
+  <color name="button_red">@color/base_red</color>
+         ~~~~~~~~~~~~~~~~~
+/home/runner/work/plenty-maps/plenty-maps/app/src/main/res/values/dimens.xml:3: Warning: The resource R.dimen.match_parent appears to be unused [UnusedResources]
+  <item name="match_parent" type="dimen">-1</item>
+        ~~~~~~~~~~~~~~~~~~~
+/home/runner/work/plenty-maps/plenty-maps/app/src/main/res/values/dimens.xml:25: Warning: The resource R.dimen.margin_quadruple_plus_half appears to be unused [UnusedResources]
+  <dimen name="margin_quadruple_plus_half">72dp</dimen>
+         ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/runner/work/plenty-maps/plenty-maps/app/src/main/res/values/dimens.xml:27: Warning: The resource R.dimen.neg_margin_eighth appears to be unused [UnusedResources]
+  <dimen name="neg_margin_eighth">-2dp</dimen>
+         ~~~~~~~~~~~~~~~~~~~~~~~~
+/home/runner/work/plenty-maps/plenty-maps/app/src/main/res/values/dimens.xml:29: Warning: The resource R.dimen.neg_margin_quarter_plus appears to be unused [UnusedResources]
+  <dimen name="neg_margin_quarter_plus">-6dp</dimen>
+         ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/runner/work/plenty-maps/plenty-maps/app/src/main/res/values/dimens.xml:30: Warning: The resource R.dimen.neg_margin_half appears to be unused [UnusedResources]
+  <dimen name="neg_margin_half">-8dp</dimen>
+         ~~~~~~~~~~~~~~~~~~~~~~
+/home/runner/work/plenty-maps/plenty-maps/app/src/main/res/values/dimens.xml:31: Warning: The resource R.dimen.neg_margin_half_plus appears to be unused [UnusedResources]
+  <dimen name="neg_margin_half_plus">-12dp</dimen>
+         ~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/runner/work/plenty-maps/plenty-maps/app/src/main/res/values/dimens.xml:32: Warning: The resource R.dimen.neg_margin_base appears to be unused [UnusedResources]
+  <dimen name="neg_margin_base">-16dp</dimen>
+         ~~~~~~~~~~~~~~~~~~~~~~
+/home/runner/work/plenty-maps/plenty-maps/app/src/main/res/values/dimens.xml:33: Warning: The resource R.dimen.neg_margin_double appears to be unused [UnusedResources]
+  <dimen name="neg_margin_double">-32dp</dimen>
+         ~~~~~~~~~~~~~~~~~~~~~~~~
+/home/runner/work/plenty-maps/plenty-maps/app/src/main/res/values/dimens.xml:39: Warning: The resource R.dimen.height_item_edit_bookmark appears to be unused [UnusedResources]
+  <dimen name="height_item_edit_bookmark">72dp</dimen>
+         ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/runner/work/plenty-maps/plenty-maps/app/src/main/res/values/dimens.xml:40: Warning: The resource R.dimen.primary_button_min_height appears to be unused [UnusedResources]
+  <dimen name="primary_button_min_height">36dp</dimen>
+         ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/runner/work/plenty-maps/plenty-maps/app/src/main/res/values/dimens.xml:41: Warning: The resource R.dimen.primary_button_min_width appears to be unused [UnusedResources]
+  <dimen name="primary_button_min_width">64dp</dimen>
+         ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/runner/work/plenty-maps/plenty-maps/app/src/main/res/values/dimens.xml:47: Warning: The resource R.dimen.place_page_width appears to be unused [UnusedResources]
+  <dimen name="place_page_width">320dp</dimen>
+         ~~~~~~~~~~~~~~~~~~~~~~~
+/home/runner/work/plenty-maps/plenty-maps/app/src/main/res/values/dimens.xml:57: Warning: The resource R.dimen.button_width appears to be unused [UnusedResources]
+  <dimen name="button_width">240dp</dimen>
+         ~~~~~~~~~~~~~~~~~~~
+/home/runner/work/plenty-maps/plenty-maps/app/src/main/res/values/dimens.xml:61: Warning: The resource R.dimen.width_dialog_base appears to be unused [UnusedResources]
+  <dimen name="width_dialog_base">300dp</dimen>
+         ~~~~~~~~~~~~~~~~~~~~~~~~
+/home/runner/work/plenty-maps/plenty-maps/app/src/main/res/values/dimens.xml:75: Warning: The resource R.dimen.viewport_min_width appears to be unused [UnusedResources]
+  <dimen name="viewport_min_width">300dp</dimen>
+         ~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/runner/work/plenty-maps/plenty-maps/app/src/main/res/values/dimens.xml:78: Warning: The resource R.dimen.elevation_profile_chart_info_min_height appears to be unused [UnusedResources]
+  <dimen name="elevation_profile_chart_info_min_height">54dp</dimen>
+         ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/runner/work/plenty-maps/plenty-maps/app/src/main/res/values/dimens.xml:100: Warning: The resource R.dimen.menu_line_button_inset_top appears to be unused [UnusedResources]
+  <dimen name="menu_line_button_inset_top">-20dp</dimen>
+         ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/runner/work/plenty-maps/plenty-maps/app/src/main/res/values/dimens.xml:101: Warning: The resource R.dimen.menu_list_item_height appears to be unused [UnusedResources]
+  <dimen name="menu_list_item_height">48dp</dimen>
+         ~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/runner/work/plenty-maps/plenty-maps/app/src/main/res/values/dimens.xml:105: Warning: The resource R.dimen.nav_street_height appears to be unused [UnusedResources]
+  <dimen name="nav_street_height">50dp</dimen>
+         ~~~~~~~~~~~~~~~~~~~~~~~~
+/home/runner/work/plenty-maps/plenty-maps/app/src/main/res/values/dimens.xml:115: Warning: The resource R.dimen.nav_progress_head appears to be unused [UnusedResources]
+  <dimen name="nav_progress_head">5dp</dimen>
+         ~~~~~~~~~~~~~~~~~~~~~~~~
+/home/runner/work/plenty-maps/plenty-maps/app/src/main/res/values/dimens.xml:126: Warning: The resource R.dimen.map_buttons_bottom_max_width appears to be unused [UnusedResources]
+  <dimen name="map_buttons_bottom_max_width">300dp</dimen>
+         ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/runner/work/plenty-maps/plenty-maps/app/src/main/res/values/dimens.xml:137: Warning: The resource R.dimen.editor_auth_btn_height appears to be unused [UnusedResources]
+  <dimen name="editor_auth_btn_height">@dimen/primary_button_min_height</dimen>
+         ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/runner/work/plenty-maps/plenty-maps/app/src/main/res/values/dimens.xml:145: Warning: The resource R.dimen.altitude_chart_container_padding_bottom appears to be unused [UnusedResources]
+  <dimen name="altitude_chart_container_padding_bottom">10dp</dimen>
+         ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/runner/work/plenty-maps/plenty-maps/app/src/main/res/values/dimens.xml:146: Warning: The resource R.dimen.altitude_chart_margin_bottom appears to be unused [UnusedResources]
+  <dimen name="altitude_chart_margin_bottom">4dp</dimen>
+         ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/runner/work/plenty-maps/plenty-maps/app/src/main/res/values/dimens.xml:147: Warning: The resource R.dimen.altitude_chart_margin_top appears to be unused [UnusedResources]
+  <dimen name="altitude_chart_margin_top">14dp</dimen>
+         ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/runner/work/plenty-maps/plenty-maps/app/src/main/res/values/dimens.xml:149: Warning: The resource R.dimen.altitude_chart_time_distance_text_size appears to be unused [UnusedResources]
+  <dimen name="altitude_chart_time_distance_text_size">16sp</dimen>
+         ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/runner/work/plenty-maps/plenty-maps/app/src/main/res/values/dimens.xml:150: Warning: The resource R.dimen.altitude_chart_time_distance_margin_bottom appears to be unused [UnusedResources]
+  <dimen name="altitude_chart_time_distance_margin_bottom">10dp</dimen>
+         ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/runner/work/plenty-maps/plenty-maps/app/src/main/res/values/dimens.xml:168: Warning: The resource R.dimen.bookmark_hide_btn_padding_top appears to be unused [UnusedResources]
+  <dimen name="bookmark_hide_btn_padding_top">22dp</dimen>
+         ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/runner/work/plenty-maps/plenty-maps/app/src/main/res/values/dimens.xml:169: Warning: The resource R.dimen.bookmark_recycler_view_bottom_margin appears to be unused [UnusedResources]
+  <dimen name="bookmark_recycler_view_bottom_margin">80dp</dimen>
+         ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/runner/work/plenty-maps/plenty-maps/app/src/main/res/values/dimens.xml:173: Warning: The resource R.dimen.bookmark_category_checkbox_width appears to be unused [UnusedResources]
+  <dimen name="bookmark_category_checkbox_width">36dp</dimen>
+         ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/runner/work/plenty-maps/plenty-maps/app/src/main/res/values/dimens.xml:176: Warning: The resource R.dimen.sharing_options_img_size appears to be unused [UnusedResources]
+  <dimen name="sharing_options_img_size">18dp</dimen>
+         ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/runner/work/plenty-maps/plenty-maps/app/src/main/res/values/dimens.xml:182: Warning: The resource R.dimen.about_max_button_width appears to be unused [UnusedResources]
+  <dimen name="about_max_button_width">310dp</dimen>
+         ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/runner/work/plenty-maps/plenty-maps/app/src/main/res/values/font_sizes.xml:7: Warning: The resource R.dimen.text_size_display_2 appears to be unused [UnusedResources]
+  <dimen name="text_size_display_2">40sp</dimen>
+         ~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/runner/work/plenty-maps/plenty-maps/app/src/main/res/values/font_sizes.xml:8: Warning: The resource R.dimen.text_size_display_1 appears to be unused [UnusedResources]
+  <dimen name="text_size_display_1">36sp</dimen>
+         ~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/runner/work/plenty-maps/plenty-maps/app/src/main/res/values/font_sizes.xml:9: Warning: The resource R.dimen.text_size_display_0 appears to be unused [UnusedResources]
+  <dimen name="text_size_display_0">34sp</dimen>
+         ~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/runner/work/plenty-maps/plenty-maps/app/src/main/res/values/font_sizes.xml:19: Warning: The resource R.dimen.text_size_body_6 appears to be unused [UnusedResources]
+  <dimen name="text_size_body_6">8sp</dimen>
+         ~~~~~~~~~~~~~~~~~~~~~~~
+/home/runner/work/plenty-maps/plenty-maps/app/src/main/res/values/font_sizes.xml:23: Warning: The resource R.dimen.text_size_alert_dialog_title appears to be unused [UnusedResources]
+  <dimen name="text_size_alert_dialog_title">20sp</dimen>
+         ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/runner/work/plenty-maps/plenty-maps/app/src/main/res/values/font_sizes.xml:24: Warning: The resource R.dimen.no_line_spacing_extra appears to be unused [UnusedResources]
+  <dimen name="no_line_spacing_extra">0sp</dimen>
+         ~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/runner/work/plenty-maps/plenty-maps/app/src/main/res/values/font_sizes.xml:25: Warning: The resource R.dimen.line_spacing_extra_0 appears to be unused [UnusedResources]
+  <dimen name="line_spacing_extra_0">2sp</dimen>
+         ~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/runner/work/plenty-maps/plenty-maps/app/src/main/res/values/font_sizes.xml:26: Warning: The resource R.dimen.line_spacing_extra_1 appears to be unused [UnusedResources]
+  <dimen name="line_spacing_extra_1">4sp</dimen>
+         ~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/runner/work/plenty-maps/plenty-maps/app/src/main/res/values/font_sizes.xml:29: Warning: The resource R.dimen.text_size_h6_headline appears to be unused [UnusedResources]
+  <dimen name="text_size_h6_headline">20sp</dimen>
+         ~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/runner/work/plenty-maps/plenty-maps/app/src/main/res/values/font_sizes.xml:30: Warning: The resource R.dimen.text_size_h5_headline appears to be unused [UnusedResources]
+  <dimen name="text_size_h5_headline">24sp</dimen>
+         ~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/runner/work/plenty-maps/plenty-maps/app/src/main/res/values/font_sizes.xml:31: Warning: The resource R.dimen.text_size_h4_headline appears to be unused [UnusedResources]
+  <dimen name="text_size_h4_headline">34sp</dimen>
+         ~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/runner/work/plenty-maps/plenty-maps/app/src/main/res/values/font_sizes.xml:32: Warning: The resource R.dimen.text_size_h3_headline appears to be unused [UnusedResources]
+  <dimen name="text_size_h3_headline">48sp</dimen>
+         ~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/runner/work/plenty-maps/plenty-maps/app/src/main/res/values/font_sizes.xml:33: Warning: The resource R.dimen.text_size_h2_headline appears to be unused [UnusedResources]
+  <dimen name="text_size_h2_headline">60sp</dimen>
+         ~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/runner/work/plenty-maps/plenty-maps/app/src/main/res/values/font_sizes.xml:34: Warning: The resource R.dimen.test_size_h1_headline appears to be unused [UnusedResources]
+  <dimen name="test_size_h1_headline">96sp</dimen>
+         ~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/runner/work/plenty-maps/plenty-maps/app/src/main/res/values/font_sizes.xml:51: Warning: The resource R.dimen.text_size_routing_dimension appears to be unused [UnusedResources]
+  <dimen name="text_size_routing_dimension">12sp</dimen>
+         ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/runner/work/plenty-maps/plenty-maps/app/src/main/res/values/font_sizes.xml:52: Warning: The resource R.dimen.text_size_routing_dimension_inline appears to be unused [UnusedResources]
+  <dimen name="text_size_routing_dimension_inline">20sp</dimen>
+         ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/runner/work/plenty-maps/plenty-maps/app/src/main/res/values/font_sizes.xml:54: Warning: The resource R.dimen.text_size_routing_plan_detail_arrival appears to be unused [UnusedResources]
+  <dimen name="text_size_routing_plan_detail_arrival">14sp</dimen>
+         ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/runner/work/plenty-maps/plenty-maps/app/src/main/res/values/font_sizes.xml:55: Warning: The resource R.dimen.text_size_routing_plan_detail_intermediate appears to be unused [UnusedResources]
+  <dimen name="text_size_routing_plan_detail_intermediate">20sp</dimen>
+         ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/runner/work/plenty-maps/plenty-maps/app/src/main/res/values/font_sizes.xml:56: Warning: The resource R.dimen.text_size_time_picker appears to be unused [UnusedResources]
+  <dimen name="text_size_time_picker">56sp</dimen>
+         ~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/runner/work/plenty-maps/plenty-maps/app/src/main/res/values/font_sizes.xml:66: Warning: The resource R.dimen.text_size_banner appears to be unused [UnusedResources]
+  <dimen name="text_size_banner">8sp</dimen>
+         ~~~~~~~~~~~~~~~~~~~~~~~
+/home/runner/work/plenty-maps/plenty-maps/app/src/main/res/values/font_sizes.xml:67: Warning: The resource R.dimen.terms_of_use_line_spacing appears to be unused [UnusedResources]
+  <dimen name="terms_of_use_line_spacing">2sp</dimen>
+         ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/runner/work/plenty-maps/plenty-maps/app/src/main/res/values/font_sizes.xml:68: Warning: The resource R.dimen.text_size_bookmark_all_subs_title appears to be unused [UnusedResources]
+  <dimen name="text_size_bookmark_all_subs_title">32sp</dimen>
+         ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/runner/work/plenty-maps/plenty-maps/app/src/main/res/animator/lift_on_touch.xml:2: Warning: The resource R.animator.lift_on_touch appears to be unused [UnusedResources]
+<selector xmlns:android="http://schemas.android.com/apk/res/android">
+^
+/home/runner/work/plenty-maps/plenty-maps/app/src/main/res/values/m3_colors.xml:3: Warning: The resource R.color.md_theme_primary appears to be unused [UnusedResources]
+    <color name="md_theme_primary">#39693B</color>
+           ~~~~~~~~~~~~~~~~~~~~~~~
+/home/runner/work/plenty-maps/plenty-maps/app/src/main/res/values/m3_colors.xml:7: Warning: The resource R.color.md_theme_secondary appears to be unused [UnusedResources]
+    <color name="md_theme_secondary">#35693F</color>
+           ~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/runner/work/plenty-maps/plenty-maps/app/src/main/res/values/m3_colors.xml:27: Warning: The resource R.color.md_theme_scrim appears to be unused [UnusedResources]
+    <color name="md_theme_scrim">#000000</color>
+           ~~~~~~~~~~~~~~~~~~~~~
+/home/runner/work/plenty-maps/plenty-maps/app/src/main/res/values/m3_colors.xml:50: Warning: The resource R.color.md_theme_primary_mediumContrast appears to be unused [UnusedResources]
+    <color name="md_theme_primary_mediumContrast">#0E3F16</color>
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/runner/work/plenty-maps/plenty-maps/app/src/main/res/values/m3_colors.xml:51: Warning: The resource R.color.md_theme_onPrimary_mediumContrast appears to be unused [UnusedResources]
+    <color name="md_theme_onPrimary_mediumContrast">#FFFFFF</color>
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/runner/work/plenty-maps/plenty-maps/app/src/main/res/values/m3_colors.xml:52: Warning: The resource R.color.md_theme_primaryContainer_mediumContrast appears to be unused [UnusedResources]
+    <color name="md_theme_primaryContainer_mediumContrast">#487849</color>
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/runner/work/plenty-maps/plenty-maps/app/src/main/res/values/m3_colors.xml:53: Warning: The resource R.color.md_theme_onPrimaryContainer_mediumContrast appears to be unused [UnusedResources]
+    <color name="md_theme_onPrimaryContainer_mediumContrast">#FFFFFF</color>
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/runner/work/plenty-maps/plenty-maps/app/src/main/res/values/m3_colors.xml:54: Warning: The resource R.color.md_theme_secondary_mediumContrast appears to be unused [UnusedResources]
+    <color name="md_theme_secondary_mediumContrast">#053F1A</color>
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/runner/work/plenty-maps/plenty-maps/app/src/main/res/values/m3_colors.xml:55: Warning: The resource R.color.md_theme_onSecondary_mediumContrast appears to be unused [UnusedResources]
+    <color name="md_theme_onSecondary_mediumContrast">#FFFFFF</color>
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/runner/work/plenty-maps/plenty-maps/app/src/main/res/values/m3_colors.xml:56: Warning: The resource R.color.md_theme_secondaryContainer_mediumContrast appears to be unused [UnusedResources]
+    <color name="md_theme_secondaryContainer_mediumContrast">#43784C</color>
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/runner/work/plenty-maps/plenty-maps/app/src/main/res/values/m3_colors.xml:57: Warning: The resource R.color.md_theme_onSecondaryContainer_mediumContrast appears to be unused [UnusedResources]
+    <color name="md_theme_onSecondaryContainer_mediumContrast">#FFFFFF</color>
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/runner/work/plenty-maps/plenty-maps/app/src/main/res/values/m3_colors.xml:58: Warning: The resource R.color.md_theme_tertiary_mediumContrast appears to be unused [UnusedResources]
+    <color name="md_theme_tertiary_mediumContrast">#083C42</color>
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/runner/work/plenty-maps/plenty-maps/app/src/main/res/values/m3_colors.xml:59: Warning: The resource R.color.md_theme_onTertiary_mediumContrast appears to be unused [UnusedResources]
+    <color name="md_theme_onTertiary_mediumContrast">#FFFFFF</color>
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/runner/work/plenty-maps/plenty-maps/app/src/main/res/values/m3_colors.xml:60: Warning: The resource R.color.md_theme_tertiaryContainer_mediumContrast appears to be unused [UnusedResources]
+    <color name="md_theme_tertiaryContainer_mediumContrast">#48747A</color>
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/runner/work/plenty-maps/plenty-maps/app/src/main/res/values/m3_colors.xml:61: Warning: The resource R.color.md_theme_onTertiaryContainer_mediumContrast appears to be unused [UnusedResources]
+    <color name="md_theme_onTertiaryContainer_mediumContrast">#FFFFFF</color>
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/runner/work/plenty-maps/plenty-maps/app/src/main/res/values/m3_colors.xml:62: Warning: The resource R.color.md_theme_error_mediumContrast appears to be unused [UnusedResources]
+    <color name="md_theme_error_mediumContrast">#740006</color>
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/runner/work/plenty-maps/plenty-maps/app/src/main/res/values/m3_colors.xml:63: Warning: The resource R.color.md_theme_onError_mediumContrast appears to be unused [UnusedResources]
+    <color name="md_theme_onError_mediumContrast">#FFFFFF</color>
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/runner/work/plenty-maps/plenty-maps/app/src/main/res/values/m3_colors.xml:64: Warning: The resource R.color.md_theme_errorContainer_mediumContrast appears to be unused [UnusedResources]
+    <color name="md_theme_errorContainer_mediumContrast">#CF2C27</color>
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/runner/work/plenty-maps/plenty-maps/app/src/main/res/values/m3_colors.xml:65: Warning: The resource R.color.md_theme_onErrorContainer_mediumContrast appears to be unused [UnusedResources]
+    <color name="md_theme_onErrorContainer_mediumContrast">#FFFFFF</color>
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/runner/work/plenty-maps/plenty-maps/app/src/main/res/values/m3_colors.xml:66: Warning: The resource R.color.md_theme_background_mediumContrast appears to be unused [UnusedResources]
+    <color name="md_theme_background_mediumContrast">#F7FBF2</color>
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/runner/work/plenty-maps/plenty-maps/app/src/main/res/values/m3_colors.xml:67: Warning: The resource R.color.md_theme_onBackground_mediumContrast appears to be unused [UnusedResources]
+    <color name="md_theme_onBackground_mediumContrast">#181D17</color>
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/runner/work/plenty-maps/plenty-maps/app/src/main/res/values/m3_colors.xml:68: Warning: The resource R.color.md_theme_surface_mediumContrast appears to be unused [UnusedResources]
+    <color name="md_theme_surface_mediumContrast">#F5FBF7</color>
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/runner/work/plenty-maps/plenty-maps/app/src/main/res/values/m3_colors.xml:69: Warning: The resource R.color.md_theme_onSurface_mediumContrast appears to be unused [UnusedResources]
+    <color name="md_theme_onSurface_mediumContrast">#0C1210</color>
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/runner/work/plenty-maps/plenty-maps/app/src/main/res/values/m3_colors.xml:70: Warning: The resource R.color.md_theme_surfaceVariant_mediumContrast appears to be unused [UnusedResources]
+    <color name="md_theme_surfaceVariant_mediumContrast">#DEE5D9</color>
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/runner/work/plenty-maps/plenty-maps/app/src/main/res/values/m3_colors.xml:71: Warning: The resource R.color.md_theme_onSurfaceVariant_mediumContrast appears to be unused [UnusedResources]
+    <color name="md_theme_onSurfaceVariant_mediumContrast">#313830</color>
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/runner/work/plenty-maps/plenty-maps/app/src/main/res/values/m3_colors.xml:72: Warning: The resource R.color.md_theme_outline_mediumContrast appears to be unused [UnusedResources]
+    <color name="md_theme_outline_mediumContrast">#4E544B</color>
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/runner/work/plenty-maps/plenty-maps/app/src/main/res/values/m3_colors.xml:73: Warning: The resource R.color.md_theme_outlineVariant_mediumContrast appears to be unused [UnusedResources]
+    <color name="md_theme_outlineVariant_mediumContrast">#686F65</color>
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/runner/work/plenty-maps/plenty-maps/app/src/main/res/values/m3_colors.xml:74: Warning: The resource R.color.md_theme_scrim_mediumContrast appears to be unused [UnusedResources]
+    <color name="md_theme_scrim_mediumContrast">#000000</color>
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/runner/work/plenty-maps/plenty-maps/app/src/main/res/values/m3_colors.xml:75: Warning: The resource R.color.md_theme_inverseSurface_mediumContrast appears to be unused [UnusedResources]
+    <color name="md_theme_inverseSurface_mediumContrast">#2B322F</color>
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/runner/work/plenty-maps/plenty-maps/app/src/main/res/values/m3_colors.xml:76: Warning: The resource R.color.md_theme_inverseOnSurface_mediumContrast appears to be unused [UnusedResources]
+    <color name="md_theme_inverseOnSurface_mediumContrast">#ECF2EE</color>
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/runner/work/plenty-maps/plenty-maps/app/src/main/res/values/m3_colors.xml:77: Warning: The resource R.color.md_theme_inversePrimary_mediumContrast appears to be unused [UnusedResources]
+    <color name="md_theme_inversePrimary_mediumContrast">#9FD49C</color>
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/runner/work/plenty-maps/plenty-maps/app/src/main/res/values/m3_colors.xml:78: Warning: The resource R.color.md_theme_primaryFixed_mediumContrast appears to be unused [UnusedResources]
+    <color name="md_theme_primaryFixed_mediumContrast">#487849</color>
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/runner/work/plenty-maps/plenty-maps/app/src/main/res/values/m3_colors.xml:79: Warning: The resource R.color.md_theme_onPrimaryFixed_mediumContrast appears to be unused [UnusedResources]
+    <color name="md_theme_onPrimaryFixed_mediumContrast">#FFFFFF</color>
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/runner/work/plenty-maps/plenty-maps/app/src/main/res/values/m3_colors.xml:80: Warning: The resource R.color.md_theme_primaryFixedDim_mediumContrast appears to be unused [UnusedResources]
+    <color name="md_theme_primaryFixedDim_mediumContrast">#2F5F32</color>
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/runner/work/plenty-maps/plenty-maps/app/src/main/res/values/m3_colors.xml:81: Warning: The resource R.color.md_theme_onPrimaryFixedVariant_mediumContrast appears to be unused [UnusedResources]
+    <color name="md_theme_onPrimaryFixedVariant_mediumContrast">#FFFFFF</color>
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/runner/work/plenty-maps/plenty-maps/app/src/main/res/values/m3_colors.xml:82: Warning: The resource R.color.md_theme_secondaryFixed_mediumContrast appears to be unused [UnusedResources]
+    <color name="md_theme_secondaryFixed_mediumContrast">#43784C</color>
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/runner/work/plenty-maps/plenty-maps/app/src/main/res/values/m3_colors.xml:83: Warning: The resource R.color.md_theme_onSecondaryFixed_mediumContrast appears to be unused [UnusedResources]
+    <color name="md_theme_onSecondaryFixed_mediumContrast">#FFFFFF</color>
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/runner/work/plenty-maps/plenty-maps/app/src/main/res/values/m3_colors.xml:84: Warning: The resource R.color.md_theme_secondaryFixedDim_mediumContrast appears to be unused [UnusedResources]
+    <color name="md_theme_secondaryFixedDim_mediumContrast">#2B5F36</color>
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/runner/work/plenty-maps/plenty-maps/app/src/main/res/values/m3_colors.xml:85: Warning: The resource R.color.md_theme_onSecondaryFixedVariant_mediumContrast appears to be unused [UnusedResources]
+    <color name="md_theme_onSecondaryFixedVariant_mediumContrast">#FFFFFF</color>
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/runner/work/plenty-maps/plenty-maps/app/src/main/res/values/m3_colors.xml:86: Warning: The resource R.color.md_theme_tertiaryFixed_mediumContrast appears to be unused [UnusedResources]
+    <color name="md_theme_tertiaryFixed_mediumContrast">#48747A</color>
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/runner/work/plenty-maps/plenty-maps/app/src/main/res/values/m3_colors.xml:87: Warning: The resource R.color.md_theme_onTertiaryFixed_mediumContrast appears to be unused [UnusedResources]
+    <color name="md_theme_onTertiaryFixed_mediumContrast">#FFFFFF</color>
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/runner/work/plenty-maps/plenty-maps/app/src/main/res/values/m3_colors.xml:88: Warning: The resource R.color.md_theme_tertiaryFixedDim_mediumContrast appears to be unused [UnusedResources]
+    <color name="md_theme_tertiaryFixedDim_mediumContrast">#2E5B61</color>
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/runner/work/plenty-maps/plenty-maps/app/src/main/res/values/m3_colors.xml:89: Warning: The resource R.color.md_theme_onTertiaryFixedVariant_mediumContrast appears to be unused [UnusedResources]
+    <color name="md_theme_onTertiaryFixedVariant_mediumContrast">#FFFFFF</color>
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/runner/work/plenty-maps/plenty-maps/app/src/main/res/values/m3_colors.xml:90: Warning: The resource R.color.md_theme_surfaceDim_mediumContrast appears to be unused [UnusedResources]
+    <color name="md_theme_surfaceDim_mediumContrast">#C2C8C4</color>
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/runner/work/plenty-maps/plenty-maps/app/src/main/res/values/m3_colors.xml:91: Warning: The resource R.color.md_theme_surfaceBright_mediumContrast appears to be unused [UnusedResources]
+    <color name="md_theme_surfaceBright_mediumContrast">#F5FBF7</color>
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/runner/work/plenty-maps/plenty-maps/app/src/main/res/values/m3_colors.xml:92: Warning: The resource R.color.md_theme_surfaceContainerLowest_mediumContrast appears to be unused [UnusedResources]
+    <color name="md_theme_surfaceContainerLowest_mediumContrast">#FFFFFF</color>
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/runner/work/plenty-maps/plenty-maps/app/src/main/res/values/m3_colors.xml:93: Warning: The resource R.color.md_theme_surfaceContainerLow_mediumContrast appears to be unused [UnusedResources]
+    <color name="md_theme_surfaceContainerLow_mediumContrast">#EFF5F1</color>
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/runner/work/plenty-maps/plenty-maps/app/src/main/res/values/m3_colors.xml:94: Warning: The resource R.color.md_theme_surfaceContainer_mediumContrast appears to be unused [UnusedResources]
+    <color name="md_theme_surfaceContainer_mediumContrast">#E3EAE6</color>
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/runner/work/plenty-maps/plenty-maps/app/src/main/res/values/m3_colors.xml:95: Warning: The resource R.color.md_theme_surfaceContainerHigh_mediumContrast appears to be unused [UnusedResources]
+    <color name="md_theme_surfaceContainerHigh_mediumContrast">#D8DEDB</color>
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/runner/work/plenty-maps/plenty-maps/app/src/main/res/values/m3_colors.xml:96: Warning: The resource R.color.md_theme_surfaceContainerHighest_mediumContrast appears to be unused [UnusedResources]
+    <color name="md_theme_surfaceContainerHighest_mediumContrast">#CDD3CF</color>
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/runner/work/plenty-maps/plenty-maps/app/src/main/res/values/m3_colors.xml:97: Warning: The resource R.color.md_theme_primary_highContrast appears to be unused [UnusedResources]
+    <color name="md_theme_primary_highContrast">#01340D</color>
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/runner/work/plenty-maps/plenty-maps/app/src/main/res/values/m3_colors.xml:98: Warning: The resource R.color.md_theme_onPrimary_highContrast appears to be unused [UnusedResources]
+    <color name="md_theme_onPrimary_highContrast">#FFFFFF</color>
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/runner/work/plenty-maps/plenty-maps/app/src/main/res/values/m3_colors.xml:99: Warning: The resource R.color.md_theme_primaryContainer_highContrast appears to be unused [UnusedResources]
+    <color name="md_theme_primaryContainer_highContrast">#245328</color>
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/runner/work/plenty-maps/plenty-maps/app/src/main/res/values/m3_colors.xml:100: Warning: The resource R.color.md_theme_onPrimaryContainer_highContrast appears to be unused [UnusedResources]
+    <color name="md_theme_onPrimaryContainer_highContrast">#FFFFFF</color>
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/runner/work/plenty-maps/plenty-maps/app/src/main/res/values/m3_colors.xml:101: Warning: The resource R.color.md_theme_secondary_highContrast appears to be unused [UnusedResources]
+    <color name="md_theme_secondary_highContrast">#003413</color>
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/runner/work/plenty-maps/plenty-maps/app/src/main/res/values/m3_colors.xml:102: Warning: The resource R.color.md_theme_onSecondary_highContrast appears to be unused [UnusedResources]
+    <color name="md_theme_onSecondary_highContrast">#FFFFFF</color>
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/runner/work/plenty-maps/plenty-maps/app/src/main/res/values/m3_colors.xml:103: Warning: The resource R.color.md_theme_secondaryContainer_highContrast appears to be unused [UnusedResources]
+    <color name="md_theme_secondaryContainer_highContrast">#1E532B</color>
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/runner/work/plenty-maps/plenty-maps/app/src/main/res/values/m3_colors.xml:104: Warning: The resource R.color.md_theme_onSecondaryContainer_highContrast appears to be unused [UnusedResources]
+    <color name="md_theme_onSecondaryContainer_highContrast">#FFFFFF</color>
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/runner/work/plenty-maps/plenty-maps/app/src/main/res/values/m3_colors.xml:105: Warning: The resource R.color.md_theme_tertiary_highContrast appears to be unused [UnusedResources]
+    <color name="md_theme_tertiary_highContrast">#003237</color>
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/runner/work/plenty-maps/plenty-maps/app/src/main/res/values/m3_colors.xml:106: Warning: The resource R.color.md_theme_onTertiary_highContrast appears to be unused [UnusedResources]
+    <color name="md_theme_onTertiary_highContrast">#FFFFFF</color>
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/runner/work/plenty-maps/plenty-maps/app/src/main/res/values/m3_colors.xml:107: Warning: The resource R.color.md_theme_tertiaryContainer_highContrast appears to be unused [UnusedResources]
+    <color name="md_theme_tertiaryContainer_highContrast">#225055</color>
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/runner/work/plenty-maps/plenty-maps/app/src/main/res/values/m3_colors.xml:108: Warning: The resource R.color.md_theme_onTertiaryContainer_highContrast appears to be unused [UnusedResources]
+    <color name="md_theme_onTertiaryContainer_highContrast">#FFFFFF</color>
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/runner/work/plenty-maps/plenty-maps/app/src/main/res/values/m3_colors.xml:109: Warning: The resource R.color.md_theme_error_highContrast appears to be unused [UnusedResources]
+    <color name="md_theme_error_highContrast">#600004</color>
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/runner/work/plenty-maps/plenty-maps/app/src/main/res/values/m3_colors.xml:110: Warning: The resource R.color.md_theme_onError_highContrast appears to be unused [UnusedResources]
+    <color name="md_theme_onError_highContrast">#FFFFFF</color>
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/runner/work/plenty-maps/plenty-maps/app/src/main/res/values/m3_colors.xml:111: Warning: The resource R.color.md_theme_errorContainer_highContrast appears to be unused [UnusedResources]
+    <color name="md_theme_errorContainer_highContrast">#98000A</color>
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/runner/work/plenty-maps/plenty-maps/app/src/main/res/values/m3_colors.xml:112: Warning: The resource R.color.md_theme_onErrorContainer_highContrast appears to be unused [UnusedResources]
+    <color name="md_theme_onErrorContainer_highContrast">#FFFFFF</color>
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/runner/work/plenty-maps/plenty-maps/app/src/main/res/values/m3_colors.xml:113: Warning: The resource R.color.md_theme_background_highContrast appears to be unused [UnusedResources]
+    <color name="md_theme_background_highContrast">#F7FBF2</color>
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/runner/work/plenty-maps/plenty-maps/app/src/main/res/values/m3_colors.xml:114: Warning: The resource R.color.md_theme_onBackground_highContrast appears to be unused [UnusedResources]
+    <color name="md_theme_onBackground_highContrast">#181D17</color>
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/runner/work/plenty-maps/plenty-maps/app/src/main/res/values/m3_colors.xml:115: Warning: The resource R.color.md_theme_surface_highContrast appears to be unused [UnusedResources]
+    <color name="md_theme_surface_highContrast">#F5FBF7</color>
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/runner/work/plenty-maps/plenty-maps/app/src/main/res/values/m3_colors.xml:116: Warning: The resource R.color.md_theme_onSurface_highContrast appears to be unused [UnusedResources]
+    <color name="md_theme_onSurface_highContrast">#000000</color>
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/runner/work/plenty-maps/plenty-maps/app/src/main/res/values/m3_colors.xml:117: Warning: The resource R.color.md_theme_surfaceVariant_highContrast appears to be unused [UnusedResources]
+    <color name="md_theme_surfaceVariant_highContrast">#DEE5D9</color>
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/runner/work/plenty-maps/plenty-maps/app/src/main/res/values/m3_colors.xml:118: Warning: The resource R.color.md_theme_onSurfaceVariant_highContrast appears to be unused [UnusedResources]
+    <color name="md_theme_onSurfaceVariant_highContrast">#000000</color>
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/runner/work/plenty-maps/plenty-maps/app/src/main/res/values/m3_colors.xml:119: Warning: The resource R.color.md_theme_outline_highContrast appears to be unused [UnusedResources]
+    <color name="md_theme_outline_highContrast">#272E26</color>
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/runner/work/plenty-maps/plenty-maps/app/src/main/res/values/m3_colors.xml:120: Warning: The resource R.color.md_theme_outlineVariant_highContrast appears to be unused [UnusedResources]
+    <color name="md_theme_outlineVariant_highContrast">#444B42</color>
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/runner/work/plenty-maps/plenty-maps/app/src/main/res/values/m3_colors.xml:121: Warning: The resource R.color.md_theme_scrim_highContrast appears to be unused [UnusedResources]
+    <color name="md_theme_scrim_highContrast">#000000</color>
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/runner/work/plenty-maps/plenty-maps/app/src/main/res/values/m3_colors.xml:122: Warning: The resource R.color.md_theme_inverseSurface_highContrast appears to be unused [UnusedResources]
+    <color name="md_theme_inverseSurface_highContrast">#2B322F</color>
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/runner/work/plenty-maps/plenty-maps/app/src/main/res/values/m3_colors.xml:123: Warning: The resource R.color.md_theme_inverseOnSurface_highContrast appears to be unused [UnusedResources]
+    <color name="md_theme_inverseOnSurface_highContrast">#FFFFFF</color>
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/runner/work/plenty-maps/plenty-maps/app/src/main/res/values/m3_colors.xml:124: Warning: The resource R.color.md_theme_inversePrimary_highContrast appears to be unused [UnusedResources]
+    <color name="md_theme_inversePrimary_highContrast">#9FD49C</color>
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/runner/work/plenty-maps/plenty-maps/app/src/main/res/values/m3_colors.xml:125: Warning: The resource R.color.md_theme_primaryFixed_highContrast appears to be unused [UnusedResources]
+    <color name="md_theme_primaryFixed_highContrast">#245328</color>
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/runner/work/plenty-maps/plenty-maps/app/src/main/res/values/m3_colors.xml:126: Warning: The resource R.color.md_theme_onPrimaryFixed_highContrast appears to be unused [UnusedResources]
+    <color name="md_theme_onPrimaryFixed_highContrast">#FFFFFF</color>
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/runner/work/plenty-maps/plenty-maps/app/src/main/res/values/m3_colors.xml:127: Warning: The resource R.color.md_theme_primaryFixedDim_highContrast appears to be unused [UnusedResources]
+    <color name="md_theme_primaryFixedDim_highContrast">#093B13</color>
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/runner/work/plenty-maps/plenty-maps/app/src/main/res/values/m3_colors.xml:128: Warning: The resource R.color.md_theme_onPrimaryFixedVariant_highContrast appears to be unused [UnusedResources]
+    <color name="md_theme_onPrimaryFixedVariant_highContrast">#FFFFFF</color>
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/runner/work/plenty-maps/plenty-maps/app/src/main/res/values/m3_colors.xml:129: Warning: The resource R.color.md_theme_secondaryFixed_highContrast appears to be unused [UnusedResources]
+    <color name="md_theme_secondaryFixed_highContrast">#1E532B</color>
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/runner/work/plenty-maps/plenty-maps/app/src/main/res/values/m3_colors.xml:130: Warning: The resource R.color.md_theme_onSecondaryFixed_highContrast appears to be unused [UnusedResources]
+    <color name="md_theme_onSecondaryFixed_highContrast">#FFFFFF</color>
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/runner/work/plenty-maps/plenty-maps/app/src/main/res/values/m3_colors.xml:131: Warning: The resource R.color.md_theme_secondaryFixedDim_highContrast appears to be unused [UnusedResources]
+    <color name="md_theme_secondaryFixedDim_highContrast">#003C17</color>
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/runner/work/plenty-maps/plenty-maps/app/src/main/res/values/m3_colors.xml:132: Warning: The resource R.color.md_theme_onSecondaryFixedVariant_highContrast appears to be unused [UnusedResources]
+    <color name="md_theme_onSecondaryFixedVariant_highContrast">#FFFFFF</color>
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/runner/work/plenty-maps/plenty-maps/app/src/main/res/values/m3_colors.xml:133: Warning: The resource R.color.md_theme_tertiaryFixed_highContrast appears to be unused [UnusedResources]
+    <color name="md_theme_tertiaryFixed_highContrast">#225055</color>
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/runner/work/plenty-maps/plenty-maps/app/src/main/res/values/m3_colors.xml:134: Warning: The resource R.color.md_theme_onTertiaryFixed_highContrast appears to be unused [UnusedResources]
+    <color name="md_theme_onTertiaryFixed_highContrast">#FFFFFF</color>
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/runner/work/plenty-maps/plenty-maps/app/src/main/res/values/m3_colors.xml:135: Warning: The resource R.color.md_theme_tertiaryFixedDim_highContrast appears to be unused [UnusedResources]
+    <color name="md_theme_tertiaryFixedDim_highContrast">#02393E</color>
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/runner/work/plenty-maps/plenty-maps/app/src/main/res/values/m3_colors.xml:136: Warning: The resource R.color.md_theme_onTertiaryFixedVariant_highContrast appears to be unused [UnusedResources]
+    <color name="md_theme_onTertiaryFixedVariant_highContrast">#FFFFFF</color>
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/runner/work/plenty-maps/plenty-maps/app/src/main/res/values/m3_colors.xml:137: Warning: The resource R.color.md_theme_surfaceDim_highContrast appears to be unused [UnusedResources]
+    <color name="md_theme_surfaceDim_highContrast">#B4BAB7</color>
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/runner/work/plenty-maps/plenty-maps/app/src/main/res/values/m3_colors.xml:138: Warning: The resource R.color.md_theme_surfaceBright_highContrast appears to be unused [UnusedResources]
+    <color name="md_theme_surfaceBright_highContrast">#F5FBF7</color>
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/runner/work/plenty-maps/plenty-maps/app/src/main/res/values/m3_colors.xml:139: Warning: The resource R.color.md_theme_surfaceContainerLowest_highContrast appears to be unused [UnusedResources]
+    <color name="md_theme_surfaceContainerLowest_highContrast">#FFFFFF</color>
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/runner/work/plenty-maps/plenty-maps/app/src/main/res/values/m3_colors.xml:140: Warning: The resource R.color.md_theme_surfaceContainerLow_highContrast appears to be unused [UnusedResources]
+    <color name="md_theme_surfaceContainerLow_highContrast">#ECF2EE</color>
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/runner/work/plenty-maps/plenty-maps/app/src/main/res/values/m3_colors.xml:141: Warning: The resource R.color.md_theme_surfaceContainer_highContrast appears to be unused [UnusedResources]
+    <color name="md_theme_surfaceContainer_highContrast">#DEE4E0</color>
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/runner/work/plenty-maps/plenty-maps/app/src/main/res/values/m3_colors.xml:142: Warning: The resource R.color.md_theme_surfaceContainerHigh_highContrast appears to be unused [UnusedResources]
+    <color name="md_theme_surfaceContainerHigh_highContrast">#CFD6D2</color>
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/runner/work/plenty-maps/plenty-maps/app/src/main/res/values/m3_colors.xml:143: Warning: The resource R.color.md_theme_surfaceContainerHighest_highContrast appears to be unused [UnusedResources]
+    <color name="md_theme_surfaceContainerHighest_highContrast">#C2C8C4</color>
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/runner/work/plenty-maps/plenty-maps/app/src/main/res/color/m3_dark_highlighted_text.xml:18: Warning: The resource R.color.m3_dark_highlighted_text appears to be unused [UnusedResources]
+<selector xmlns:android="http://schemas.android.com/apk/res/android">
+^
+/home/runner/work/plenty-maps/plenty-maps/app/src/main/res/color/m3_highlighted_text.xml:18: Warning: The resource R.color.m3_highlighted_text appears to be unused [UnusedResources]
+<selector xmlns:android="http://schemas.android.com/apk/res/android">
+^
+/home/runner/work/plenty-maps/plenty-maps/app/src/main/res/layout/map_buttons_bookmarks_square.xml:2: Warning: The resource R.layout.map_buttons_bookmarks_square appears to be unused [UnusedResources]
+<com.google.android.material.floatingactionbutton.FloatingActionButton
+^
+/home/runner/work/plenty-maps/plenty-maps/app/src/main/res/layout/map_buttons_help.xml:2: Warning: The resource R.layout.map_buttons_help appears to be unused [UnusedResources]
+<com.google.android.material.floatingactionbutton.FloatingActionButton
+^
+/home/runner/work/plenty-maps/plenty-maps/app/src/main/res/layout/map_buttons_menu.xml:2: Warning: The resource R.layout.map_buttons_menu appears to be unused [UnusedResources]
+<com.google.android.material.floatingactionbutton.FloatingActionButton
+^
+/home/runner/work/plenty-maps/plenty-maps/app/src/main/res/layout/map_buttons_search_square.xml:2: Warning: The resource R.layout.map_buttons_search_square appears to be unused [UnusedResources]
+<com.google.android.material.floatingactionbutton.FloatingActionButton
+^
+/home/runner/work/plenty-maps/plenty-maps/app/src/main/res/layout/place_page_rating_records.xml:2: Warning: The resource R.layout.place_page_rating_records appears to be unused [UnusedResources]
+<LinearLayout
+^
+/home/runner/work/plenty-maps/plenty-maps/app/src/main/res/values/plenty_app_colours.xml:4: Warning: The resource R.color.plenty_default_bar appears to be unused [UnusedResources]
+  <color name="plenty_default_bar">#FF37653F</color>
+         ~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/runner/work/plenty-maps/plenty-maps/app/src/main/res/values/plenty_app_colours.xml:5: Warning: The resource R.color.plenty_default_accent appears to be unused [UnusedResources]
+  <color name="plenty_default_accent">#FF588157</color>
+         ~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/runner/work/plenty-maps/plenty-maps/app/src/main/res/values/plenty_styles.xml:4: Warning: The resource R.style.Plenty_BottomBarItem appears to be unused [UnusedResources]
+  <style name="Plenty.BottomBarItem" parent="">
+         ~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/runner/work/plenty-maps/plenty-maps/app/src/main/res/values/plenty_styles.xml:15: Warning: The resource R.style.Plenty_BottomBarIcon appears to be unused [UnusedResources]
+  <style name="Plenty.BottomBarIcon" parent="">
+         ~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/runner/work/plenty-maps/plenty-maps/app/src/main/res/values/plenty_styles.xml:20: Warning: The resource R.style.Plenty_BottomBarLabel appears to be unused [UnusedResources]
+  <style name="Plenty.BottomBarLabel" parent="">
+         ~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/runner/work/plenty-maps/plenty-maps/app/src/main/res/animator/pull_up_on_touch.xml:2: Warning: The resource R.animator.pull_up_on_touch appears to be unused [UnusedResources]
+<selector xmlns:android="http://schemas.android.com/apk/res/android">
+^
+/home/runner/work/plenty-maps/plenty-maps/app/src/main/res/layout/routing_details.xml:2: Warning: The resource R.layout.routing_details appears to be unused [UnusedResources]
+<RelativeLayout
+^
+/home/runner/work/plenty-maps/plenty-maps/app/src/main/res/values/styles-editor.xml:5: Warning: The resource R.style.MwmWidget_Editor_CardView appears to be unused [UnusedResources]
+  <style name="MwmWidget.Editor.CardView">
+         ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/runner/work/plenty-maps/plenty-maps/app/src/main/res/values/styles-editor.xml:84: Warning: The resource R.style.MwmWidget_M3_CardView appears to be unused [UnusedResources]
+    <style name="MwmWidget.M3.CardView" parent="Widget.Material3.CardView.Elevated">
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/runner/work/plenty-maps/plenty-maps/app/src/main/res/values/styles-place_page.xml:16: Warning: The resource R.style.PlacePageButtonImage appears to be unused [UnusedResources]
+  <style name="PlacePageButtonImage">
+         ~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/runner/work/plenty-maps/plenty-maps/app/src/main/res/values/styles-text.xml:34: Warning: The resource R.style.MwmTextAppearance_Body2_Primary appears to be unused [UnusedResources]
+  <style name="MwmTextAppearance.Body2.Primary">
+         ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/runner/work/plenty-maps/plenty-maps/app/src/main/res/values/styles-text.xml:78: Warning: The resource R.style.MwmTextAppearance_Body6 appears to be unused [UnusedResources]
+  <style name="MwmTextAppearance.Body6">
+         ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/runner/work/plenty-maps/plenty-maps/app/src/main/res/values/styles-text.xml:88: Warning: The resource R.style.MwmTextAppearance_Button_Red appears to be unused [UnusedResources]
+  <style name="MwmTextAppearance.Button.Red">
+         ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/runner/work/plenty-maps/plenty-maps/app/src/main/res/values/styles-text.xml:167: Warning: The resource R.style.MwmTextAppearance_Headline1 appears to be unused [UnusedResources]
+  <style name="MwmTextAppearance.Headline1"
+         ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/runner/work/plenty-maps/plenty-maps/app/src/main/res/values/styles-text.xml:174: Warning: The resource R.style.MwmTextAppearance_Headline2 appears to be unused [UnusedResources]
+  <style name="MwmTextAppearance.Headline2"
+         ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/runner/work/plenty-maps/plenty-maps/app/src/main/res/values/styles-text.xml:181: Warning: The resource R.style.MwmTextAppearance_Headline3 appears to be unused [UnusedResources]
+  <style name="MwmTextAppearance.Headline3"
+         ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/runner/work/plenty-maps/plenty-maps/app/src/main/res/values/styles-text.xml:195: Warning: The resource R.style.MwmTextAppearance_Headline5 appears to be unused [UnusedResources]
+  <style name="MwmTextAppearance.Headline5"
+         ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/runner/work/plenty-maps/plenty-maps/app/src/main/res/values/styles-text.xml:216: Warning: The resource R.style.MwmTextAppearance_Subtitle2 appears to be unused [UnusedResources]
+  <style name="MwmTextAppearance.Subtitle2"
+         ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/runner/work/plenty-maps/plenty-maps/app/src/main/res/values/styles.xml:19: Warning: The resource R.style.MwmWidget_Downloader appears to be unused [UnusedResources]
+  <style name="MwmWidget.Downloader"/>
+         ~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/runner/work/plenty-maps/plenty-maps/app/src/main/res/values/styles.xml:21: Warning: The resource R.style.MwmWidget_MapButton appears to be unused [UnusedResources]
+  <style name="MwmWidget.MapButton" parent="Theme.Material3.Dark">
+         ~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/runner/work/plenty-maps/plenty-maps/app/src/main/res/values/styles.xml:34: Warning: The resource R.style.MwmWidget_MapButton_Zoom appears to be unused [UnusedResources]
+  <style name="MwmWidget.MapButton.Zoom">
+         ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/runner/work/plenty-maps/plenty-maps/app/src/main/res/values/styles.xml:54: Warning: The resource R.style.MwmWidget_MapButton_Bottom appears to be unused [UnusedResources]
+  <style name="MwmWidget.MapButton.Bottom">
+         ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/runner/work/plenty-maps/plenty-maps/app/src/main/res/values/styles.xml:59: Warning: The resource R.style.MwmWidget_MapButton_Square appears to be unused [UnusedResources]
+  <style name="MwmWidget.MapButton.Square">
+         ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/runner/work/plenty-maps/plenty-maps/app/src/main/res/values/styles.xml:65: Warning: The resource R.style.MwmWidget_Button appears to be unused [UnusedResources]
+  <style name="MwmWidget.Button">
+         ~~~~~~~~~~~~~~~~~~~~~~~
+/home/runner/work/plenty-maps/plenty-maps/app/src/main/res/values/styles.xml:75: Warning: The resource R.style.MwmWidget_Button_Accent appears to be unused [UnusedResources]
+  <style name="MwmWidget.Button.Accent">
+         ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/runner/work/plenty-maps/plenty-maps/app/src/main/res/values/styles.xml:100: Warning: The resource R.style.MwmWidget_Button_Primary appears to be unused [UnusedResources]
+  <style name="MwmWidget.Button.Primary">
+         ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/runner/work/plenty-maps/plenty-maps/app/src/main/res/values/styles.xml:222: Warning: The resource R.style.MwmWidget_TextView_PlanDetail_Status appears to be unused [UnusedResources]
+  <style name="MwmWidget.TextView.PlanDetail.Status">
+         ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/runner/work/plenty-maps/plenty-maps/app/src/main/res/values/styles.xml:356: Warning: The resource R.style.MwmWidget_M3_FAB_MapButton_Square appears to be unused [UnusedResources]
+  <style name="MwmWidget.M3.FAB.MapButton.Square">
+         ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/runner/work/plenty-maps/plenty-maps/app/src/main/res/values/styles.xml:369: Warning: The resource R.style.MwmWidget_M3_FAB_MapButton_Bottom appears to be unused [UnusedResources]
+  <style name="MwmWidget.M3.FAB.MapButton.Bottom">
+         ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/runner/work/plenty-maps/plenty-maps/app/src/main/res/values/styles.xml:398: Warning: The resource R.style.ShapeAppearance_MapButton_RoutePreview_Text appears to be unused [UnusedResources]
+  <style name="ShapeAppearance.MapButton.RoutePreview.Text" parent="">
+         ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/runner/work/plenty-maps/plenty-maps/app/src/main/res/values/themes.xml:193: Warning: The resource R.style.MwmTheme_AlertDialog appears to be unused [UnusedResources]
+  <style name="MwmTheme.AlertDialog" parent="Theme.Material3.DayNight.Dialog.Alert">
+         ~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/runner/work/plenty-maps/plenty-maps/app/src/main/res/values/themes.xml:203: Warning: The resource R.style.MwmTheme_DialogTitleBase appears to be unused [UnusedResources]
+  <style name="MwmTheme.DialogTitleBase">
+         ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/runner/work/plenty-maps/plenty-maps/app/src/main/res/values/themes.xml:208: Warning: The resource R.style.MwmTheme_DialogTitleStyle appears to be unused [UnusedResources]
+  <style name="MwmTheme.DialogTitleStyle" parent="MwmTheme.DialogTitleBase">
+         ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/runner/work/plenty-maps/plenty-maps/app/src/main/res/values/themes.xml:228: Warning: The resource R.style.MwmTheme_DialogFragment_NoFullscreen appears to be unused [UnusedResources]
+  <style name="MwmTheme.DialogFragment.NoFullscreen" parent="MwmTheme.DialogFragment.Fullscreen">
+         ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+   Explanation for issues of type "UnusedResources":
+   Unused resources make applications larger and slow down builds.
+
+
+   The unused resource check can ignore tests. If you want to include
+   resources that are only referenced from tests, consider packaging them in a
+   test source set instead.
+
+   You can include test sources in the unused resource check by setting the
+   system property lint.unused-resources.include-tests=true, and to exclude
+   them (usually for performance reasons), use
+   lint.unused-resources.exclude-tests=true.
+
+   Available options:
+
+   **skip-libraries** (default is true):
+   Whether the unused resource check should skip reporting unused resources in libraries.
+
+   Many libraries will declare resources that are part of the library surface; other modules depending on the library will also reference the resources. To avoid reporting all these resources as unused (in the context of a library), the unused resource check normally skips reporting unused resources in libraries. Instead, run the unused resource check on the consuming app module (along with `checkDependencies=true`).
+
+   However, there are cases where you want to check that all the resources declared in a library are used; in that case, you can disable the skip option.
+
+   To configure this option, use a `lint.xml` file with an <option> like this:
+
+   ```xml
+   <lint>
+       <issue id="UnusedResources">
+           <option name="skip-libraries" value="true" />
+       </issue>
+   </lint>
+   ```
+
+/home/runner/work/plenty-maps/plenty-maps/app/src/main/res/layout-land/about.xml:81: Warning: This LinearLayout layout or its LinearLayout parent is unnecessary [UselessParent]
+          <LinearLayout
+           ~~~~~~~~~~~~
+/home/runner/work/plenty-maps/plenty-maps/app/src/main/res/layout-land/layout_nav_top.xml:26: Warning: This RelativeLayout layout or its LinearLayout parent is unnecessary; transfer the background attribute to the other view [UselessParent]
+    <RelativeLayout
+     ~~~~~~~~~~~~~~
+/home/runner/work/plenty-maps/plenty-maps/app/src/main/res/layout-w1020dp-land/layout_nav_top.xml:26: Warning: This RelativeLayout layout or its LinearLayout parent is unnecessary; transfer the background attribute to the other view [UselessParent]
+    <RelativeLayout
+     ~~~~~~~~~~~~~~
+/home/runner/work/plenty-maps/plenty-maps/app/src/main/res/layout/layout_nav_top.xml:26: Warning: This RelativeLayout layout or its LinearLayout parent is unnecessary; transfer the background attribute to the other view [UselessParent]
+    <RelativeLayout
+     ~~~~~~~~~~~~~~
+/home/runner/work/plenty-maps/plenty-maps/app/src/main/res/layout/map_buttons_search_frame.xml:12: Warning: This LinearLayout layout or its RelativeLayout parent is possibly unnecessary; transfer the background attribute to the other view [UselessParent]
+  <LinearLayout
+   ~~~~~~~~~~~~
+/home/runner/work/plenty-maps/plenty-maps/app/src/main/res/layout-h400dp/map_buttons_search_frame.xml:12: Warning: This RelativeLayout layout or its RelativeLayout parent is possibly unnecessary; transfer the background attribute to the other view [UselessParent]
+  <RelativeLayout
+   ~~~~~~~~~~~~~~
+/home/runner/work/plenty-maps/plenty-maps/app/src/main/res/layout/routing_plan.xml:157: Warning: This HorizontalScrollView layout or its FrameLayout parent is unnecessary; transfer the background attribute to the other view [UselessParent]
+        <HorizontalScrollView
+         ~~~~~~~~~~~~~~~~~~~~
+
+   Explanation for issues of type "UselessParent":
+   A layout with children that has no siblings, is not a scrollview or a root
+   layout, and does not have a background, can be removed and have its
+   children moved directly into the parent for a flatter and more efficient
+   layout hierarchy.
+
+/home/runner/work/plenty-maps/plenty-maps/app/src/main/res/values-en-rCA/strings.xml:22: Warning: Replace "..." with ellipsis character (…, &#8230;) ? [TypographyEllipsis]
+    <string name="downloader_check_updates_checking">Checking for updates...</string>
+                                                     ~~~~~~~~~~~~~~~~~~~~~~~
+/home/runner/work/plenty-maps/plenty-maps/app/src/main/res/values-sq/strings.xml:26: Warning: Replace "..." with ellipsis character (…, &#8230;) ? [TypographyEllipsis]
+    <string name="downloader_check_updates_checking">Duke kontrolluar për përditësime...</string>
+                                                     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/runner/work/plenty-maps/plenty-maps/app/src/main/res/values-eo/strings.xml:93: Warning: Replace "..." with ellipsis character (…, &#8230;) ? [TypographyEllipsis]
+    <string name="category_desc_more">...pli</string>
+                                      ~~~~~~
+/home/runner/work/plenty-maps/plenty-maps/app/src/main/res/values-eo/strings.xml:106: Warning: Replace "..." with ellipsis character (…, &#8230;) ? [TypographyEllipsis]
+    <string name="downloader_check_updates_checking">Eltrovado de aktualigaĵoj...</string>
+                                                     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/runner/work/plenty-maps/plenty-maps/app/src/main/res/values-cy/strings.xml:125: Warning: Replace "..." with ellipsis character (…, &#8230;) ? [TypographyEllipsis]
+    <string name="category_desc_more">...mwy</string>
+                                      ~~~~~~
+/home/runner/work/plenty-maps/plenty-maps/app/src/main/res/values-lo/strings.xml:159: Warning: Replace "..." with ellipsis character (…, &#8230;) ? [TypographyEllipsis]
+    <string name="downloader_check_updates_checking">ກຳລັງກວດສອບການອັບເດດ...</string>
+                                                     ~~~~~~~~~~~~~~~~~~~~~~~
+/home/runner/work/plenty-maps/plenty-maps/app/src/main/res/values-en/strings.xml:300: Warning: Replace "..." with ellipsis character (…, &#8230;) ? [TypographyEllipsis]
+    <string name="downloader_check_updates_checking">Checking for updates...</string>
+                                                     ~~~~~~~~~~~~~~~~~~~~~~~
+/home/runner/work/plenty-maps/plenty-maps/app/src/main/res/values/strings.xml:300: Warning: Replace "..." with ellipsis character (…, &#8230;) ? [TypographyEllipsis]
+    <string name="downloader_check_updates_checking">Checking for updates...</string>
+                                                     ~~~~~~~~~~~~~~~~~~~~~~~
+/home/runner/work/plenty-maps/plenty-maps/app/src/main/res/values-sl/strings.xml:692: Warning: Replace "..." with ellipsis character (…, &#8230;) ? [TypographyEllipsis]
+    <string name="downloader_check_updates_checking">Preverjanje posodobitev...</string>
+                                                     ~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/runner/work/plenty-maps/plenty-maps/app/src/main/res/values-kw/strings.xml:693: Warning: Replace "..." with ellipsis character (…, &#8230;) ? [TypographyEllipsis]
+    <string name="downloader_check_updates_checking">Ow checkya rag nowedhyansow...</string>
+                                                     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/runner/work/plenty-maps/plenty-maps/app/src/main/res/values-fa/strings.xml:784: Warning: Replace "..." with ellipsis character (…, &#8230;) ? [TypographyEllipsis]
+    <string name="downloader_check_updates_checking">کاویدن برای بروزرسانی‌ها...</string>
+                                                     ~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/runner/work/plenty-maps/plenty-maps/app/src/main/res/values-sv/strings.xml:883: Warning: Replace "..." with ellipsis character (…, &#8230;) ? [TypographyEllipsis]
+    <string name="downloader_check_updates_checking">Söker efter uppdateringar...</string>
+                                                     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/runner/work/plenty-maps/plenty-maps/app/src/main/res/values-eu/strings.xml:891: Warning: Replace "..." with ellipsis character (…, &#8230;) ? [TypographyEllipsis]
+    <string name="downloader_check_updates_checking">Eguneratzeak bilatzen...</string>
+                                                     ~~~~~~~~~~~~~~~~~~~~~~~~
+/home/runner/work/plenty-maps/plenty-maps/app/src/main/res/values-ro/strings.xml:898: Warning: Replace "..." with ellipsis character (…, &#8230;) ? [TypographyEllipsis]
+    <string name="downloader_check_updates_checking">Se verifică actualizările...</string>
+                                                     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/runner/work/plenty-maps/plenty-maps/app/src/main/res/values-lv/strings.xml:900: Warning: Replace "..." with ellipsis character (…, &#8230;) ? [TypographyEllipsis]
+    <string name="downloader_check_updates_checking">Pārbauda, vai ir pieejami atjauninājumi...</string>
+                                                     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/runner/work/plenty-maps/plenty-maps/app/src/main/res/values-pt-rBR/strings.xml:919: Warning: Replace "..." with ellipsis character (…, &#8230;) ? [TypographyEllipsis]
+    <string name="downloader_check_updates_checking">Buscando atualização...</string>
+                                                     ~~~~~~~~~~~~~~~~~~~~~~~
+/home/runner/work/plenty-maps/plenty-maps/app/src/main/res/values-vi/strings.xml:921: Warning: Replace "..." with ellipsis character (…, &#8230;) ? [TypographyEllipsis]
+    <string name="downloader_check_updates_checking">Đang tìm bản cập nhật...</string>
+                                                     ~~~~~~~~~~~~~~~~~~~~~~~~
+/home/runner/work/plenty-maps/plenty-maps/app/src/main/res/values-el/strings.xml:925: Warning: Replace "..." with ellipsis character (…, &#8230;) ? [TypographyEllipsis]
+    <string name="downloader_check_updates_checking">Γίνεται έλεγχος για ενημερώσεις...</string>
+                                                     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/runner/work/plenty-maps/plenty-maps/app/src/main/res/values-da/strings.xml:929: Warning: Replace "..." with ellipsis character (…, &#8230;) ? [TypographyEllipsis]
+    <string name="downloader_check_updates_checking">Søger efter opdateringer...</string>
+                                                     ~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/runner/work/plenty-maps/plenty-maps/app/src/main/res/values-nb/strings.xml:934: Warning: Replace "..." with ellipsis character (…, &#8230;) ? [TypographyEllipsis]
+    <string name="downloader_check_updates_checking">Ser etter oppdateringer...</string>
+                                                     ~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/runner/work/plenty-maps/plenty-maps/app/src/main/res/values-pt/strings.xml:935: Warning: Replace "..." with ellipsis character (…, &#8230;) ? [TypographyEllipsis]
+    <string name="downloader_check_updates_checking">Procurando atualizações...</string>
+                                                     ~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/runner/work/plenty-maps/plenty-maps/app/src/main/res/values-et/strings.xml:937: Warning: Replace "..." with ellipsis character (…, &#8230;) ? [TypographyEllipsis]
+    <string name="downloader_check_updates_checking">Kontrollin uuendusi...</string>
+                                                     ~~~~~~~~~~~~~~~~~~~~~~
+/home/runner/work/plenty-maps/plenty-maps/app/src/main/res/values-cs/strings.xml:940: Warning: Replace "..." with ellipsis character (…, &#8230;) ? [TypographyEllipsis]
+    <string name="downloader_check_updates_checking">Kontrola aktualizací...</string>
+                                                     ~~~~~~~~~~~~~~~~~~~~~~~
+/home/runner/work/plenty-maps/plenty-maps/app/src/main/res/values-sr/strings.xml:940: Warning: Replace "..." with ellipsis character (…, &#8230;) ? [TypographyEllipsis]
+    <string name="downloader_check_updates_checking">Проверавам ажурирања...</string>
+                                                     ~~~~~~~~~~~~~~~~~~~~~~~
+/home/runner/work/plenty-maps/plenty-maps/app/src/main/res/values-nl/strings.xml:941: Warning: Replace "..." with ellipsis character (…, &#8230;) ? [TypographyEllipsis]
+    <string name="downloader_check_updates_checking">Controleren op updates...</string>
+                                                     ~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/runner/work/plenty-maps/plenty-maps/app/src/main/res/values-fi/strings.xml:945: Warning: Replace "..." with ellipsis character (…, &#8230;) ? [TypographyEllipsis]
+    <string name="downloader_check_updates_checking">Tarkistetaan päivityksiä...</string>
+                                                     ~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/runner/work/plenty-maps/plenty-maps/app/src/main/res/values-ca/strings.xml:946: Warning: Replace "..." with ellipsis character (…, &#8230;) ? [TypographyEllipsis]
+    <string name="downloader_check_updates_checking">Comprovant actualitzacions...</string>
+                                                     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/runner/work/plenty-maps/plenty-maps/app/src/main/res/values-tr/strings.xml:947: Warning: Replace "..." with ellipsis character (…, &#8230;) ? [TypographyEllipsis]
+    <string name="downloader_check_updates_checking">Güncellemeler kontrol ediliyor...</string>
+                                                     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/runner/work/plenty-maps/plenty-maps/app/src/main/res/values-uk/strings.xml:949: Warning: Replace "..." with ellipsis character (…, &#8230;) ? [TypographyEllipsis]
+    <string name="downloader_check_updates_checking">Перевірка оновлень...</string>
+                                                     ~~~~~~~~~~~~~~~~~~~~~
+/home/runner/work/plenty-maps/plenty-maps/app/src/main/res/values-fr/strings.xml:950: Warning: Replace "..." with ellipsis character (…, &#8230;) ? [TypographyEllipsis]
+    <string name="downloader_check_updates_checking">Recherche de mises à jour...</string>
+                                                     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/runner/work/plenty-maps/plenty-maps/app/src/main/res/values-ar/strings.xml:952: Warning: Replace "..." with ellipsis character (…, &#8230;) ? [TypographyEllipsis]
+    <string name="downloader_check_updates_checking">جارٍ التحقق من التحديثات...</string>
+                                                     ~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/runner/work/plenty-maps/plenty-maps/app/src/main/res/values-ru/strings.xml:967: Warning: Replace "..." with ellipsis character (…, &#8230;) ? [TypographyEllipsis]
+    <string name="downloader_check_updates_checking">Проверка обновлений...</string>
+                                                     ~~~~~~~~~~~~~~~~~~~~~~
+
+   Explanation for issues of type "TypographyEllipsis":
+   You can replace the string "..." with a dedicated ellipsis character,
+   ellipsis character (u2026, &#8230;). This can help make the text more
+   readable.
+
+   https://en.wikipedia.org/wiki/Ellipsis
+
+/home/runner/work/plenty-maps/plenty-maps/app/src/main/res/drawable-night/ic_menu_location_pending.png: Warning: Action Bar icons should use a single gray color (#333333 for light themes (with 60%/30% opacity for enabled/disabled), and #FFFFFF with opacity 80%/30% for dark themes [IconColors]
+/home/runner/work/plenty-maps/plenty-maps/app/src/main/res/drawable/ic_menu_location_pending.png: Warning: Action Bar icons should use a single gray color (#333333 for light themes (with 60%/30% opacity for enabled/disabled), and #FFFFFF with opacity 80%/30% for dark themes [IconColors]
+
+   Explanation for issues of type "IconColors":
+   Notification icons and Action Bar icons should only white and shades of
+   gray. See the Android Design Guide for more details. Note that the way Lint
+   decides whether an icon is an action bar icon or a notification icon is
+   based on the filename prefix: ic_menu_ for action bar icons, ic_stat_ for
+   notification icons etc. These correspond to the naming conventions
+   documented in
+   https://d.android.com/r/studio-ui/designer/material/iconography
+
+/home/runner/work/plenty-maps/plenty-maps/app/src/main/res/drawable/ic_menu_location_pending.png: Warning: Found bitmap drawable res/drawable/ic_menu_location_pending.png in densityless folder [IconLocation]
+/home/runner/work/plenty-maps/plenty-maps/app/src/main/res/drawable/ic_openstreetmap_color.webp: Warning: Found bitmap drawable res/drawable/ic_openstreetmap_color.webp in densityless folder [IconLocation]
+/home/runner/work/plenty-maps/plenty-maps/app/src/main/res/drawable/route_finish.png: Warning: Found bitmap drawable res/drawable/route_finish.png in densityless folder [IconLocation]
+/home/runner/work/plenty-maps/plenty-maps/app/src/main/res/drawable/route_point_start.png: Warning: Found bitmap drawable res/drawable/route_point_start.png in densityless folder [IconLocation]
+
+   Explanation for issues of type "IconLocation":
+   The res/drawable folder is intended for density-independent graphics such
+   as shapes defined in XML. For bitmaps, move it to drawable-mdpi and
+   consider providing higher and lower resolution versions in drawable-ldpi,
+   drawable-hdpi and drawable-xhdpi. If the icon really is density independent
+   (for example a solid color) you can place it in drawable-nodpi.
+
+   https://developer.android.com/guide/practices/screens_support.html
+
+/home/runner/work/plenty-maps/plenty-maps/app/src/main/java/org/plentysoftware/maps/MapsPages.kt:69: Warning: Use the KTX extension function SharedPreferences.edit instead? [UseKtx]
+                        prefs.edit().putBoolean(a.getString(app.organicmaps.sdk.R.string.pref_enable_auto_reroute), on).apply()
+                        ~~~~~~~~~~~~
+/home/runner/work/plenty-maps/plenty-maps/app/src/main/java/org/plentysoftware/maps/MapsPages.kt:84: Warning: Use the KTX extension function SharedPreferences.edit instead? [UseKtx]
+                    set = { on -> prefs.edit().putBoolean(s(R.string.pref_speedlimit), on).apply() }),
+                                  ~~~~~~~~~~~~
+/home/runner/work/plenty-maps/plenty-maps/app/src/main/java/org/plentysoftware/maps/MapsPages.kt:132: Warning: Use the KTX extension function SharedPreferences.edit instead? [UseKtx]
+            set = { v -> prefs.edit().putBoolean(s(R.string.pref_tts_street_names), v).apply(); safe { Config.TTS.setAnnounceStreets(v) } },
+                         ~~~~~~~~~~~~
+/home/runner/work/plenty-maps/plenty-maps/app/src/main/java/org/plentysoftware/maps/MapsPages.kt:152: Warning: Use the KTX extension function SharedPreferences.edit instead? [UseKtx]
+                prefs.edit().putString(s(R.string.pref_tts_speed_cameras), v).apply()
+                ~~~~~~~~~~~~
+/home/runner/work/plenty-maps/plenty-maps/app/src/main/java/org/plentysoftware/maps/MapsPages.kt:215: Warning: Use the KTX extension function SharedPreferences.edit instead? [UseKtx]
+                    set = { on -> prefs.edit().putBoolean(s(R.string.pref_long_tap_fullscreen), on).apply() }),
+                                  ~~~~~~~~~~~~
+/home/runner/work/plenty-maps/plenty-maps/app/src/main/java/org/plentysoftware/maps/PlentyMapUpdates.kt:27: Warning: Use the KTX extension function SharedPreferences.edit instead? [UseKtx]
+    fun setMode(c: Context, v: String) = prefs(c).edit().putString(KEY, v).apply()
+                                         ~~~~~~~~~~~~~~~
+/home/runner/work/plenty-maps/plenty-maps/app/src/main/java/org/plentysoftware/maps/PlentyMapUpdates.kt:41: Warning: Use the KTX extension function SharedPreferences.edit instead? [UseKtx]
+            prefs(activity).edit().putLong(LAST, now).apply()
+            ~~~~~~~~~~~~~~~~~~~~~~
+/home/runner/work/plenty-maps/plenty-maps/app/src/main/java/org/plentysoftware/maps/PlentyMaps.kt:36: Warning: Use the KTX extension function SharedPreferences.edit instead? [UseKtx]
+                    p.edit().putBoolean("dark_follows_phone", true).apply()
+                    ~~~~~~~~
+/home/runner/work/plenty-maps/plenty-maps/app/src/main/java/org/plentysoftware/maps/PlentyMapsSync.kt:65: Warning: Use the KTX extension function SharedPreferences.edit instead? [UseKtx]
+            p.edit().putString(SHARES, JSONObject(old).toString()).remove(OLD_SHARED).apply()
+            ~~~~~~~~
+/home/runner/work/plenty-maps/plenty-maps/app/src/main/java/org/plentysoftware/maps/PlentyMapsSync.kt:90: Warning: Use the KTX extension function SharedPreferences.edit instead? [UseKtx]
+        prefs(c).edit().putString(SHARES, JSONObject(s as Map<*, *>).toString()).putStringSet(LOCAL, l).apply()
+        ~~~~~~~~~~~~~~~
+/home/runner/work/plenty-maps/plenty-maps/app/src/main/java/org/plentysoftware/maps/PlentyMapsSync.kt:136: Warning: Use the KTX extension function SharedPreferences.edit instead? [UseKtx]
+        prefs(c).edit().putString(MIRRORS, o.toString()).apply()
+        ~~~~~~~~~~~~~~~
+/home/runner/work/plenty-maps/plenty-maps/app/src/main/java/org/plentysoftware/maps/PlentyMapsSync.kt:213: Warning: Use the KTX extension function SharedPreferences.edit instead? [UseKtx]
+        p.edit().apply { p.all.keys.filter { it.startsWith("rec.") }.forEach { remove(it) } }.putBoolean("migrated_v07", true).apply()
+        ~~~~~~~~
+/home/runner/work/plenty-maps/plenty-maps/app/src/main/java/org/plentysoftware/maps/PlentyMapsSync.kt:487: Warning: Use the KTX extension function SharedPreferences.edit instead? [UseKtx]
+        prefs(app).edit().remove(MIRRORS).putString(SHARES, "{}").putStringSet(FORGET, names).commit()
+        ~~~~~~~~~~~~~~~~~
+/home/runner/work/plenty-maps/plenty-maps/app/src/main/java/org/plentysoftware/maps/PlentyMapsSync.kt:501: Warning: Use the KTX extension function SharedPreferences.edit instead? [UseKtx]
+        if (gone == true) prefs(app).edit().remove(FORGET).apply()
+                          ~~~~~~~~~~~~~~~~~
+/home/runner/work/plenty-maps/plenty-maps/app/src/main/java/org/plentysoftware/maps/PlentyPlaces.kt:51: Warning: Use the KTX extension function SharedPreferences.edit instead? [UseKtx]
+        else prefs(c).edit().putString(which, place.encode()).apply()
+             ~~~~~~~~~~~~~~~
+
+   Explanation for issues of type "UseKtx":
+   The Android KTX libraries decorates the Android platform SDK as well as
+   various libraries with more convenient extension functions available from
+   Kotlin, allowing you to use default parameters, named parameters, and
+   more.
+
+   Available options:
+
+   **remove-defaults** (default is true):
+   Whether to skip arguments that match the defaults provided by the extension.
+
+   Extensions often provide default values for some of the parameters. For example:
+   ```kotlin
+   fun Path.readLines(charset: Charset = Charsets.UTF_8): List<String> { return Files.readAllLines(this, charset) }
+   ```
+   This lint check will by default automatically omit parameters that match the default, so if your code was calling
+
+   ```kotlin
+   Files.readAllLines(file, Charset.UTF_8)
+   ```
+   lint would replace this with
+   ```kotlin
+   file.readLines()
+   ```
+   rather than
+
+   ```kotlin
+   file.readLines(Charset.UTF_8
+   ```
+   You can turn this behavior off using this option.
+
+   To configure this option, use a `lint.xml` file with an <option> like this:
+
+   ```xml
+   <lint>
+       <issue id="UseKtx">
+           <option name="remove-defaults" value="true" />
+       </issue>
+   </lint>
+   ```
+
+   **require-present** (default is true):
+   Whether to only offer extensions already available.
+
+   This option lets you only have lint suggest extension replacements if those extensions are already available on the class path (in other words, you're already depending on the library containing the extension method.)
+
+   To configure this option, use a `lint.xml` file with an <option> like this:
+
+   ```xml
+   <lint>
+       <issue id="UseKtx">
+           <option name="require-present" value="true" />
+       </issue>
+   </lint>
+   ```
+
+/home/runner/work/plenty-maps/plenty-maps/app/src/main/java/app/organicmaps/bookmarks/BookmarkCategoriesAdapter.java:172: Warning: Custom view `ShapeableImageView` has setOnTouchListener called on it but does not override performClick [ClickableViewAccessibility]
+      categoryHolder.mDragHandle.setOnTouchListener((v, event) -> {
+      ^
+/home/runner/work/plenty-maps/plenty-maps/app/src/main/java/app/organicmaps/bookmarks/BookmarkCategoriesAdapter.java:172: Warning: onTouch lambda should call View#performClick when a click is detected [ClickableViewAccessibility]
+      categoryHolder.mDragHandle.setOnTouchListener((v, event) -> {
+                                                    ^
+
+   Explanation for issues of type "ClickableViewAccessibility":
+   If a View that overrides onTouchEvent or uses an OnTouchListener does not
+   also implement performClick and call it when clicks are detected, the View
+   may not handle accessibility actions properly. Logic handling the click
+   actions should ideally be placed in View#performClick as some accessibility
+   services invoke performClick when a click action should occur.
+
+/home/runner/work/plenty-maps/plenty-maps/app/src/main/res/layout/fragment_downloader.xml:42: Warning: Missing contentDescription attribute on image [ContentDescription]
+  <com.google.android.material.floatingactionbutton.FloatingActionButton
+   ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/runner/work/plenty-maps/plenty-maps/app/src/main/res/layout/item_layer.xml:14: Warning: Missing contentDescription attribute on image [ContentDescription]
+    <ImageButton
+     ~~~~~~~~~~~
+/home/runner/work/plenty-maps/plenty-maps/app/src/main/res/layout/map_buttons_bottom.xml:34: Warning: Missing contentDescription attribute on image [ContentDescription]
+        <ImageView style="@style/Plenty.QuickTileIcon" app:srcCompat="@drawable/ic_bookmarks" app:tint="?colorAccent" />
+         ~~~~~~~~~
+/home/runner/work/plenty-maps/plenty-maps/app/src/main/res/layout/map_buttons_bottom.xml:44: Warning: Missing contentDescription attribute on image [ContentDescription]
+        <ImageView style="@style/Plenty.QuickTileIcon" app:srcCompat="@drawable/ic_menu_open" app:tint="?colorAccent" />
+         ~~~~~~~~~
+/home/runner/work/plenty-maps/plenty-maps/app/src/main/res/layout/map_buttons_help.xml:2: Warning: Missing contentDescription attribute on image [ContentDescription]
+<com.google.android.material.floatingactionbutton.FloatingActionButton
+ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/runner/work/plenty-maps/plenty-maps/app/src/main/res/layout/map_status_track_recording.xml:2: Warning: Missing contentDescription attribute on image [ContentDescription]
+<com.google.android.material.floatingactionbutton.FloatingActionButton
+ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/runner/work/plenty-maps/plenty-maps/app/src/main/res/layout/plenty_quick_place.xml:8: Warning: Missing contentDescription attribute on image [ContentDescription]
+    <ImageView
+     ~~~~~~~~~
+
+   Explanation for issues of type "ContentDescription":
+   Non-textual widgets like ImageViews and ImageButtons should use the
+   contentDescription attribute to specify a textual description of the widget
+   such that screen readers and other accessibility tools can adequately
+   describe the user interface.
+
+   Note that elements in application screens that are purely decorative and do
+   not provide any content or enable a user action should not have
+   accessibility content descriptions. In this case, set their descriptions to
+   @null. If your app's minSdkVersion is 16 or higher, you can instead set
+   these graphical elements' android:importantForAccessibility attributes to
+   no.
+
+   Note that for text fields, you should not set both the hint and the
+   contentDescription attributes since the hint will never be shown. Just set
+   the hint.
+
+   https://developer.android.com/guide/topics/ui/accessibility/apps#special-cases
+
+/home/runner/work/plenty-maps/plenty-maps/app/src/main/java/app/organicmaps/widget/placepage/PlacePageView.java:976: Warning: Do not concatenate text displayed with setText. Use resource string with placeholders. [SetTextI18n]
+      mTvLatlon.setText(mCoordsFormat.getLabel() + ": " + latLon);
+                        ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/runner/work/plenty-maps/plenty-maps/app/src/main/java/app/organicmaps/routing/RoutingBottomMenuController.java:365: Warning: Do not concatenate text displayed with setText. Use resource string with placeholders. [SetTextI18n]
+      mAltitudeDifference.setText("↗ " + limits.totalAscentString + " " + unit + " ↘ " + limits.totalDescentString + " "
+                                  ^
+/home/runner/work/plenty-maps/plenty-maps/app/src/main/java/app/organicmaps/settings/StoragePathFragment.java:81: Warning: Do not concatenate text displayed with setText. Use resource string with placeholders. [SetTextI18n]
+    mHeader.setText(getString(R.string.maps_storage_downloaded) + ": "
+                    ^
+
+   Explanation for issues of type "SetTextI18n":
+   When calling TextView#setText
+   * Never call Number#toString() to format numbers; it will not handle
+   fraction separators and locale-specific digits properly. Consider using
+   String#format with proper format specifications (%d or %f) instead.
+   * Do not pass a string literal (e.g. "Hello") to display text. Hardcoded
+   text can not be properly translated to other languages. Consider using
+   Android resource strings instead.
+   * Do not build messages by concatenating text chunks. Such messages can not
+   be properly translated.
+
+   https://developer.android.com/guide/topics/resources/localization.html
+
+/home/runner/work/plenty-maps/plenty-maps/app/src/main/res/layout/current_location_marker.xml:19: Warning: Hardcoded string "you", should use @string resource [HardcodedText]
+    android:text="you"
+    ~~~~~~~~~~~~~~~~~~
+/home/runner/work/plenty-maps/plenty-maps/app/src/main/res/layout/item_charge_socket.xml:26: Warning: Hardcoded string "x ?", should use @string resource [HardcodedText]
+            android:text="x ?"
+            ~~~~~~~~~~~~~~~~~~
+
+   Explanation for issues of type "HardcodedText":
+   Hardcoding text attributes directly in layout files is bad for several
+   reasons:
+
+   * When creating configuration variations (for example for landscape or
+   portrait) you have to repeat the actual text (and keep it up to date when
+   making changes)
+
+   * The application cannot be translated to other languages by just adding
+   new translations for existing string resources.
+
+   There are quickfixes to automatically extract this hardcoded string into a
+   resource lookup.
+
+/home/runner/work/plenty-maps/plenty-maps/app/src/main/res/layout-land/dialog_edit_socket.xml:25: Warning: When you define paddingEnd you should probably also define paddingStart for right-to-left symmetry [RtlSymmetry]
+            android:paddingEnd="16dp"/>
+            ~~~~~~~~~~~~~~~~~~
+/home/runner/work/plenty-maps/plenty-maps/app/src/main/res/layout/dialog_edit_socket.xml:38: Warning: When you define paddingEnd you should probably also define paddingStart for right-to-left symmetry [RtlSymmetry]
+                android:paddingEnd="@dimen/margin_half"
+                ~~~~~~~~~~~~~~~~~~
+/home/runner/work/plenty-maps/plenty-maps/app/src/main/res/layout-land/dialog_edit_socket.xml:51: Warning: When you define paddingEnd you should probably also define paddingStart for right-to-left symmetry [RtlSymmetry]
+                android:paddingEnd="@dimen/margin_half"
+                ~~~~~~~~~~~~~~~~~~
+/home/runner/work/plenty-maps/plenty-maps/app/src/main/res/layout/dialog_edit_socket.xml:61: Warning: When you define paddingEnd you should probably also define paddingStart for right-to-left symmetry [RtlSymmetry]
+                android:paddingEnd="@dimen/margin_half"
+                ~~~~~~~~~~~~~~~~~~
+/home/runner/work/plenty-maps/plenty-maps/app/src/main/res/layout-land/dialog_edit_socket.xml:70: Warning: When you define paddingEnd you should probably also define paddingStart for right-to-left symmetry [RtlSymmetry]
+                android:paddingEnd="@dimen/margin_half"
+                ~~~~~~~~~~~~~~~~~~
+/home/runner/work/plenty-maps/plenty-maps/app/src/main/res/layout/downloader_item_header.xml:12: Warning: When you define paddingStart you should probably also define paddingEnd for right-to-left symmetry [RtlSymmetry]
+    android:paddingStart="@dimen/margin_base"
+    ~~~~~~~~~~~~~~~~~~~~
+
+   Explanation for issues of type "RtlSymmetry":
+   If you specify padding or margin on the left side of a layout, you should
+   probably also specify padding on the right side (and vice versa) for
+   right-to-left layout symmetry.
+
+/home/runner/work/plenty-maps/plenty-maps/app/src/main/res/layout-h400dp-land/map_buttons_layout_planning.xml:69: Warning: Consider replacing android:layout_marginRight with android:layout_marginEnd="@dimen/nav_frame_padding" to better support right-to-left layouts [RtlHardcoded]
+      android:layout_marginRight="@dimen/nav_frame_padding"
+      ~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/runner/work/plenty-maps/plenty-maps/app/src/main/res/layout-land/map_buttons_route_preview.xml:14: Warning: Consider replacing android:layout_marginRight with android:layout_marginEnd="@dimen/margin_base_plus" to better support right-to-left layouts [RtlHardcoded]
+        android:layout_marginRight="@dimen/margin_base_plus"
+        ~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+   Explanation for issues of type "RtlHardcoded":
+   Using Gravity#LEFT and Gravity#RIGHT can lead to problems when a layout is
+   rendered in locales where text flows from right to left. Use Gravity#START
+   and Gravity#END instead. Similarly, in XML gravity and layout_gravity
+   attributes, use start rather than left.
+
+   For XML attributes such as paddingLeft and layout_marginLeft, use
+   paddingStart and layout_marginStart. NOTE: If your minSdkVersion is less
+   than 17, you should add both the older left/right attributes as well as the
+   new start/end attributes. On older platforms, where RTL is not supported
+   and the start/end attributes are unknown and therefore ignored, you need
+   the older left/right attributes. There is a separate lint check which
+   catches that type of error.
+
+   (Note: For Gravity#LEFT and Gravity#START, you can use these constants even
+   when targeting older platforms, because the start bitmask is a superset of
+   the left bitmask. Therefore, you can use gravity="start" rather than
+   gravity="left|start".)
+
+3 errors, 482 warnings
