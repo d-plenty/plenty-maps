@@ -44,6 +44,25 @@ object PlentyMapsShare {
     }
 
     /** The KML inside a .kml, .gpx or .kmz file, as text (null for anything else). */
+    /**
+     * A file that's about to be shared, in the cache folder (the only folder the app's file provider shares): as it
+     * is if it's there already, otherwise copied into cache/share first. Java callers (SharingUtils).
+     */
+    @JvmStatic
+    fun inCache(context: Context, path: String): String {
+        val src = File(path)
+        val cache = context.cacheDir.canonicalFile
+        return try {
+            if (src.canonicalFile.startsWith(cache)) return src.path
+            val dir = File(cache, "share").apply { mkdirs() }
+            val out = File(dir, src.name.ifEmpty { "file" })
+            src.inputStream().use { i -> out.outputStream().use { o -> i.copyTo(o) } }
+            out.path
+        } catch (_: Exception) {
+            src.path
+        }
+    }
+
     private fun kmlText(f: File): String? = try {
         when (f.extension.lowercase()) {
             "kml", "gpx" -> f.readText()

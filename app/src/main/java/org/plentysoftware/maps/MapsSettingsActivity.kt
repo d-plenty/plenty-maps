@@ -134,17 +134,18 @@ class MapsSettingsActivity : BaseSimpleActivity() {
                     )
                 ),
             ),
-            syncRows = listOf(
+            // Navigation's voice and download notifications are Android's own channels: shown by the shared row.
+            connectRows = listOf(
                 SettingsRow.Page(s(R.string.pm_household), org.fossify.commons.R.drawable.plenty_ic_home, HOUSEHOLD,
                     summary = { PlentyMapsSync.sharedCount(this).takeIf { it > 0 }?.toString() }),
+            ),
+            privacyRows = listOf(
+                SettingsRow.Page(s(R.string.pm_settings_more), org.fossify.commons.R.drawable.plenty_ic_lock, MapsPages.MORE),
+                SettingsRow.Page(s(R.string.pm_settings_tinker), org.fossify.commons.R.drawable.plenty_ic_key, MapsPages.TINKER),
             ),
             dataPage = DATA,
             helpUrl = "$REPO#readme",
             aboutPage = ABOUT,
-            extraHelp = listOf(
-                SettingsRow.Page(s(R.string.pm_settings_more), org.fossify.commons.R.drawable.plenty_ic_lock, MapsPages.MORE),
-                SettingsRow.Page(s(R.string.pm_settings_tinker), org.fossify.commons.R.drawable.plenty_ic_key, MapsPages.TINKER),
-            ),
         )
     }
 

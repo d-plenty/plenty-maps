@@ -228,7 +228,8 @@ public class SharingUtils
 
     if (!info.mFileName.isEmpty())
     {
-      final Uri fileUri = StorageUtils.getUriForFilePath(context, info.mFileName);
+      // Plenty: the file provider only shares the cache folder, so anything else (the logs zip) is copied there first
+      final Uri fileUri = StorageUtils.getUriForFilePath(context, org.plentysoftware.maps.PlentyMapsShare.inCache(context, info.mFileName));
       Logger.i(TAG, "Sharing file " + info.mMimeType + " " + info.mFileName + " with URI " + fileUri);
       intent.putParcelableArrayListExtra(Intent.EXTRA_STREAM, new ArrayList<>(List.of(fileUri)));
       intent.setDataAndType(fileUri, info.mMimeType);

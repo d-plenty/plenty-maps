@@ -65,6 +65,16 @@ public class NavigationContentProvider extends ContentProvider
                       @Nullable String sortOrder)
   {
     final int match = URI_MATCHER.match(uri);
+    // Plenty: another app can ask while the map isn't open (Android starts Maps without it); there's no route then,
+    // and the routing engine isn't up to ask
+    if (!app.organicmaps.MwmApplication.isEngineReady())
+    {
+      if (match == ROUTE_GEOMETRY_CODE)
+        return new MatrixCursor(projection != null ? projection : NavigationContract.Route.ALL_COLUMNS, 0);
+      if (match == LIVE_NAVIGATION_DATA_CODE)
+        return new MatrixCursor(projection != null ? projection : NavigationContract.Live.ALL_COLUMNS, 0);
+      return null;
+    }
     if (match == ROUTE_GEOMETRY_CODE)
       return queryRouteGeometry(projection);
 

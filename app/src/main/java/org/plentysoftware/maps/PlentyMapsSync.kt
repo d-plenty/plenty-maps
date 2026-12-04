@@ -9,6 +9,7 @@ import org.plentysoftware.connect.Connect
 import org.plentysoftware.connect.ConnectClient
 import org.plentysoftware.connect.ConnectPull
 import org.plentysoftware.connect.ConnectPush
+import org.plentysoftware.connect.ConnectRestore
 import org.plentysoftware.share.ShareSheet
 import org.plentysoftware.share.Sharing
 import kotlinx.serialization.json.JsonArray
@@ -176,30 +177,118 @@ object PlentyMapsSync {
             done?.invoke(null)
             return
         }
-        forgetPending(app)
         val client = Connect.client(app)
         if (!client.isJoined || (!force && System.currentTimeMillis() - Connect.lastSync(app) < EVERY) || !running.compareAndSet(false, true)) {
+            Thread { if (PlentyEngine.waitForPlaces()) forgetPending(app) }.start()
             done?.invoke(null)
             return
         }
         Thread {
+            var loaded = false
             val problem = try {
-                if (Connect.sends(app, PLACES)) {
-                    migrate(app)
-                    push(app, client)
-                    sendMirrorChanges(app, client)
-                    pull(app, client)
+                // Your places load in the background after the engine starts (a cold start: MwmActivity.onResume
+                // comes first). Until they have, the lists here are empty or half there, and sending them would take
+                // that as you having deleted places.
+                loaded = PlentyEngine.waitForPlaces()
+                if (loaded) {
+                    forgetPending(app)
+                    if (Connect.sends(app, PLACES)) {
+                        migrate(app)
+                        // your own places from an old install of Maps (a reinstall, the old app ID) or an old phone,
+                        // back here before anything is sent
+                        ConnectRestore.run(app, client, Restorer(app, client))
+                        push(app, client)
+                        sendMirrorChanges(app, client)
+                        pull(app, client)
+                    }
+                    Connect.setLastSync(app, System.currentTimeMillis())
                 }
-                Connect.setLastSync(app, System.currentTimeMillis())
                 null
             } catch (e: Exception) {
                 e.message ?: e.javaClass.simpleName
             } finally {
                 running.set(false)
             }
-            Connect.setLastProblem(app, problem)
+            if (loaded || problem != null) Connect.setLastProblem(app, problem)
             done?.invoke(problem)
         }.start()
+    }
+
+    /**
+     * Your own places coming back (ConnectRestore): from an old install of Maps on this phone (a reinstall, the old
+     * family.plenty app) or an old phone that's off the server. Each comes back into its own list, or the one new
+     * places go in if it had none. Never twice: a place with the same name in the same spot, or a list with the same
+     * name, already here is the one it becomes. Nothing here or on the server is deleted or changed, except a place
+     * or list this made itself and the server then wouldn't move ([discard]).
+     */
+    private class Restorer(private val app: Context, private val client: ConnectClient) : ConnectRestore.App {
+        override val collections = listOf(PLACES)
+
+        private val mirrorNames = mirrors(app).values.map { it.name }.toSet()
+        private val madePlaces = HashMap<String, Long>() // local id -> bookmark id
+        private val madeLists = HashMap<String, Long>() // local id -> category id
+        private val here: Set<String> by lazy {
+            PlentyEngine.run(app) {
+                val bm = BookmarkManager.INSTANCE
+                val out = HashSet<String>()
+                for (cat in bm.categories) {
+                    if (cat.name in mirrorNames) continue
+                    out.add(listIdOf(cat.name))
+                    readList(cat.id).forEach { out.add(idOf(it.list, it.lat, it.lon, it.name)) }
+                }
+                out
+            }
+        }
+
+        override fun isHere(change: ConnectPull.Change, localId: String) = localId in here
+
+        override fun restore(change: ConnectPull.Change): String? {
+            val d = change.data ?: return null
+            if (change.collection != PLACES) return null
+            fun str(k: String) = (d[k] as? JsonPrimitive)?.contentOrNull
+            return PlentyEngine.run(app) {
+                val bm = BookmarkManager.INSTANCE
+                fun listNamed(n: String) = bm.categories.firstOrNull { it.name == n }?.id ?: madeLists[listIdOf(n)]
+                if (str("kind") == "list") {
+                    val name = str("name")?.trim()?.take(80)?.takeIf { it.isNotEmpty() && it !in mirrorNames } ?: return@run null
+                    if (listNamed(name) == null) madeLists[listIdOf(name)] = bm.createCategory(name)
+                    return@run listIdOf(name)
+                }
+                val lat = (d["lat"] as? JsonPrimitive)?.doubleOrNull ?: return@run null
+                val lon = (d["lon"] as? JsonPrimitive)?.doubleOrNull ?: return@run null
+                if (lat !in -90.0..90.0 || lon !in -180.0..180.0) return@run null
+                val name = str("name").orEmpty().take(300)
+                // the same place already here (a reinstall sent it again first, or it's in another list): that one
+                for (cat in bm.categories) {
+                    if (cat.name in mirrorNames) continue
+                    readList(cat.id).firstOrNull { it.name == name && kotlin.math.abs(it.lat - lat) < 1e-6 && kotlin.math.abs(it.lon - lon) < 1e-6 }
+                        ?.let { return@run idOf(it.list, it.lat, it.lon, it.name) }
+                }
+                // its list: by the list's record (already moved onto this install's name), then by name
+                val byRecord = str("listId")?.let { ConnectRestore.localIdOf(client, it) }?.let { lid -> bm.categories.firstOrNull { listIdOf(it.name) == lid }?.name }
+                val listName = byRecord ?: str("list")?.trim()?.take(80)?.takeIf { it.isNotEmpty() && it !in mirrorNames }
+                val b = bm.addNewBookmark(lat, lon) ?: return@run null
+                bm.setBookmarkParams(b.bookmarkId, name, (d["color"] as? JsonPrimitive)?.intOrNull ?: 0, (str("notes") ?: str("note")).orEmpty().take(5000))
+                var catId = b.categoryId
+                if (listName != null) {
+                    val want = listNamed(listName) ?: bm.createCategory(listName).also { madeLists[listIdOf(listName)] = it }
+                    if (want != catId) bm.changeBookmarkCategory(catId, want, b.bookmarkId)
+                    catId = want
+                }
+                val info = bm.getBookmarkInfo(b.bookmarkId)
+                val cat = bm.getCategoryById(catId)
+                if (info == null || cat == null) return@run null
+                idOf(cat.name, info.lat, info.lon, info.name).also { madePlaces[it] = b.bookmarkId }
+            }
+        }
+
+        override fun discard(change: ConnectPull.Change, localId: String) {
+            PlentyEngine.run(app) {
+                val bm = BookmarkManager.INSTANCE
+                madePlaces.remove(localId)?.let { bm.deleteBookmark(it) }
+                madeLists.remove(localId)?.let { id -> if ((bm.getCategoryById(id)?.size() ?: 1) == 0) bm.deleteCategory(id) }
+            }
+        }
     }
 
     /** 0.6's "… · Household" lists (only ever copies) go, and come back from the server the 0.7 way. */
@@ -356,7 +445,10 @@ object PlentyMapsSync {
                         if (ch.id.startsWith(prefix)) theirChangeToYours(ch, prefix)
                         else if (!ch.deleted && d != null) {
                             val lid = d["listId"]?.jsonPrimitive?.contentOrNull ?: continue
-                            if (!lid.startsWith(prefix)) continue // your other phone's
+                            // Your other phone's places (one still on the server) stay that phone's: taking them here
+                            // would take them off it (the adopt below). An old install's or old phone's were moved onto
+                            // this install's name by ConnectRestore before this pull, so they aren't skipped here.
+                            if (!lid.startsWith(prefix)) continue
                             val list = d["list"]?.jsonPrimitive?.contentOrNull ?: continue
                             if (addPlace(catFor(list), d)) adopt.add(buildJsonObject { put("c", PLACES); put("id", ch.id); put("base", ch.rev); put("deleted", true) })
                         }

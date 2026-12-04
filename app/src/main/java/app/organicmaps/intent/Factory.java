@@ -56,11 +56,19 @@ public class Factory
         uris = null;
       if (uris == null)
         return false;
+      // Plenty: never a link into the app's own files or providers (another app could use one to get them read in
+      // or handed back); anything else (a file from Files, a download, another app's share) is fine
+      final List<Uri> allowed = new java.util.ArrayList<>();
+      for (Uri u : uris)
+        if (u != null && org.plentysoftware.security.PlentyInbound.INSTANCE.allowed(activity, u))
+          allowed.add(u);
+      if (allowed.isEmpty())
+        return false;
 
       MwmApplication app = MwmApplication.from(activity);
       final File tempDir = new File(StorageUtils.getTempPath(app));
       final ContentResolver resolver = activity.getContentResolver();
-      ThreadPool.getStorage().execute(() -> BookmarkManager.INSTANCE.importBookmarksFiles(resolver, uris, tempDir));
+      ThreadPool.getStorage().execute(() -> BookmarkManager.INSTANCE.importBookmarksFiles(resolver, allowed, tempDir));
       return false;
     }
   }
