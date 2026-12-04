@@ -1,9 +1,9 @@
 # check: success
 
-- commit: fe0f571e47ff06b028abeda98e41c5cda0058212
+- commit: e2c3a7a4e444f9be15f6023a7d1b961e89656bfb
 - ref: round/connect-011
-- run: https://github.com/plentysoftware/plenty-maps/actions/runs/47280960607
-- time: 2026-12-04T06:33:18Z
+- run: https://github.com/plentysoftware/plenty-maps/actions/runs/47290834339
+- time: 2026-12-04T07:50:50Z
 
 ## Errors
 ```
@@ -98,11 +98,11 @@ w: file:///home/runner/work/plenty-maps/plenty-maps/plenty-apps/commons/src/main
 > Task :plenty-apps:commons:bundleReleaseLocalLintAar
 
 > Task :app:compileReleaseKotlin
-w: file:///home/runner/work/plenty-maps/plenty-maps/app/src/main/java/org/plentysoftware/maps/PlentyMapsSync.kt:288:37 Condition is always 'false'.
-w: file:///home/runner/work/plenty-maps/plenty-maps/app/src/main/java/org/plentysoftware/maps/PlentyMapsSync.kt:303:83 Unnecessary safe call on a non-null receiver of type 'BookmarkCategory'.
-w: file:///home/runner/work/plenty-maps/plenty-maps/app/src/main/java/org/plentysoftware/maps/PlentyMapsSync.kt:324:45 Elvis operator (?:) always returns the left operand of non-nullable type 'BookmarkCategory'.
-w: file:///home/runner/work/plenty-maps/plenty-maps/app/src/main/java/org/plentysoftware/maps/PlentyMapsSync.kt:473:43 Condition is always 'false'.
-w: file:///home/runner/work/plenty-maps/plenty-maps/app/src/main/java/org/plentysoftware/maps/PlentyMapsSync.kt:534:45 Elvis operator (?:) always returns the left operand of non-nullable type 'BookmarkCategory'.
+w: file:///home/runner/work/plenty-maps/plenty-maps/app/src/main/java/org/plentysoftware/maps/PlentyMapsSync.kt:300:37 Condition is always 'false'.
+w: file:///home/runner/work/plenty-maps/plenty-maps/app/src/main/java/org/plentysoftware/maps/PlentyMapsSync.kt:315:83 Unnecessary safe call on a non-null receiver of type 'BookmarkCategory'.
+w: file:///home/runner/work/plenty-maps/plenty-maps/app/src/main/java/org/plentysoftware/maps/PlentyMapsSync.kt:336:45 Elvis operator (?:) always returns the left operand of non-nullable type 'BookmarkCategory'.
+w: file:///home/runner/work/plenty-maps/plenty-maps/app/src/main/java/org/plentysoftware/maps/PlentyMapsSync.kt:485:43 Condition is always 'false'.
+w: file:///home/runner/work/plenty-maps/plenty-maps/app/src/main/java/org/plentysoftware/maps/PlentyMapsSync.kt:546:45 Elvis operator (?:) always returns the left operand of non-nullable type 'BookmarkCategory'.
 
 > Task :app:compileReleaseJavaWithJavac
 Note: Some input files use or override a deprecated API.
@@ -117,7 +117,7 @@ Wrote HTML report to file:///home/runner/work/plenty-maps/plenty-maps/app/build/
 Wrote SARIF report to file:///home/runner/work/plenty-maps/plenty-maps/app/build/reports/lint-results-release.sarif
 
 > Task :app:lintRelease
-gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run_6-1796365767015.json
+gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run_6-1796370348430.json
 
 [Incubating] Problems report is available at: file:///home/runner/work/plenty-maps/plenty-maps/build/reports/problems/problems-report.html
 
@@ -127,7 +127,7 @@ You can use '--warning-mode all' to show the individual deprecation warnings and
 
 For more on this, please refer to https://docs.gradle.org/9.8.2/userguide/command_line_interface.html#sec:command_line_warnings in the Gradle documentation.
 
-BUILD SUCCESSFUL in 3m 53s
-83 actionable tasks: 62 executed, 21 from cache
+BUILD SUCCESSFUL in 5m 1s
+83 actionable tasks: 63 executed, 20 from cache
 Consider enabling configuration cache to speed up this build: https://docs.gradle.org/9.8.2/userguide/configuration_cache_enabling.html
 ```

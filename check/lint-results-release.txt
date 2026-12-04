@@ -1,4 +1,4 @@
-/home/runner/work/plenty-maps/plenty-maps/app/src/main/java/org/plentysoftware/maps/PlentyMapsSync.kt:593: Warning: Consider using apply() instead; commit writes its data to persistent storage immediately, whereas apply will handle it in the background [ApplySharedPref]
+/home/runner/work/plenty-maps/plenty-maps/app/src/main/java/org/plentysoftware/maps/PlentyMapsSync.kt:605: Warning: Consider using apply() instead; commit writes its data to persistent storage immediately, whereas apply will handle it in the background [ApplySharedPref]
         prefs(app).edit().remove(MIRRORS).putString(SHARES, "{}").putStringSet(FORGET, names).commit()
                                                                                               ~~~~~~~~
 
@@ -94,18 +94,6 @@
    as @TargetApi(11), such that this check considers 11 rather than your
    manifest file's minimum SDK as the required API level.
 
-/home/runner/work/plenty-maps/plenty-maps/app/src/main/java/org/plentysoftware/maps/PlentyMapsSync.kt:184: Error: Call must be from @{Main,Ui}Thread, but the work passed to constructor Thread is expected to run from @WorkerThread [ThreadConstraint]
-            Thread { if (PlentyEngine.waitForPlaces()) forgetPending(app) }.start()
-                                                       ~~~~~~~~~~~~~~~~~~
-/home/runner/work/plenty-maps/plenty-maps/app/src/main/java/org/plentysoftware/maps/PlentyMapsSync.kt:196: Error: Call must be from @{Main,Ui}Thread, but the work passed to constructor Thread is expected to run from @WorkerThread [ThreadConstraint]
-                    forgetPending(app)
-                    ~~~~~~~~~~~~~~~~~~
-/home/runner/work/plenty-maps/plenty-maps/app/src/main/java/org/plentysoftware/maps/PlentyMapsSync.kt:198: Error: Call must be from @{Main,Ui}Thread, but the work passed to constructor Thread is expected to run from @WorkerThread [ThreadConstraint]
-                        migrate(app)
-                        ~~~~~~~~~~~~
-/home/runner/work/plenty-maps/plenty-maps/app/src/main/java/org/plentysoftware/maps/PlentyMapsSync.kt:202: Error: Call must be from @{Main,Ui}Thread, but the work passed to constructor Thread is expected to run from @WorkerThread [ThreadConstraint]
-                        push(app, client)
-                        ~~~~~~~~~~~~~~~~~
 /home/runner/work/plenty-maps/plenty-maps/app/src/main/java/app/organicmaps/editor/ProfileFragment.java:89: Error: Statement must run from @WorkerThread, incompatible with earlier code that must run from @{Main,Ui}Thread [ThreadConstraint]
       ThreadPool.getWorker().execute(() -> {
                                            ^
@@ -328,7 +316,7 @@ distributionUrl=https://services.gradle.org/distributions/gradle-9.8.2-bin.zip
 /home/runner/work/plenty-maps/plenty-maps/app/src/main/res/values/plenty_strings.xml:31: Warning: Formatting %d followed by words ("files"): This should probably be a plural rather than a string [PluralsCandidate]
   <string name="plenty_restore_adding">Adding saved places from %1$d files…</string>
   ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-/home/runner/work/plenty-maps/plenty-maps/app/src/main/res/values/plenty_strings.xml:150: Warning: Formatting %d followed by words ("maps"): This should probably be a plural rather than a string [PluralsCandidate]
+/home/runner/work/plenty-maps/plenty-maps/app/src/main/res/values/plenty_strings.xml:151: Warning: Formatting %d followed by words ("maps"): This should probably be a plural rather than a string [PluralsCandidate]
   <string name="pm_updating_maps">Updating %d maps in the background</string>
   ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
@@ -1737,13 +1725,13 @@ distributionUrl=https://services.gradle.org/distributions/gradle-9.8.2-bin.zip
 /home/runner/work/plenty-maps/plenty-maps/app/src/main/java/org/plentysoftware/maps/PlentyMapsSync.kt:137: Warning: Use the KTX extension function SharedPreferences.edit instead? [UseKtx]
         prefs(c).edit().putString(MIRRORS, o.toString()).apply()
         ~~~~~~~~~~~~~~~
-/home/runner/work/plenty-maps/plenty-maps/app/src/main/java/org/plentysoftware/maps/PlentyMapsSync.kt:316: Warning: Use the KTX extension function SharedPreferences.edit instead? [UseKtx]
+/home/runner/work/plenty-maps/plenty-maps/app/src/main/java/org/plentysoftware/maps/PlentyMapsSync.kt:328: Warning: Use the KTX extension function SharedPreferences.edit instead? [UseKtx]
         p.edit().apply { p.all.keys.filter { it.startsWith("rec.") }.forEach { remove(it) } }.putBoolean("migrated_v07", true).apply()
         ~~~~~~~~
-/home/runner/work/plenty-maps/plenty-maps/app/src/main/java/org/plentysoftware/maps/PlentyMapsSync.kt:593: Warning: Use the KTX extension function SharedPreferences.edit instead? [UseKtx]
+/home/runner/work/plenty-maps/plenty-maps/app/src/main/java/org/plentysoftware/maps/PlentyMapsSync.kt:605: Warning: Use the KTX extension function SharedPreferences.edit instead? [UseKtx]
         prefs(app).edit().remove(MIRRORS).putString(SHARES, "{}").putStringSet(FORGET, names).commit()
         ~~~~~~~~~~~~~~~~~
-/home/runner/work/plenty-maps/plenty-maps/app/src/main/java/org/plentysoftware/maps/PlentyMapsSync.kt:607: Warning: Use the KTX extension function SharedPreferences.edit instead? [UseKtx]
+/home/runner/work/plenty-maps/plenty-maps/app/src/main/java/org/plentysoftware/maps/PlentyMapsSync.kt:619: Warning: Use the KTX extension function SharedPreferences.edit instead? [UseKtx]
         if (gone == true) prefs(app).edit().remove(FORGET).apply()
                           ~~~~~~~~~~~~~~~~~
 /home/runner/work/plenty-maps/plenty-maps/app/src/main/java/org/plentysoftware/maps/PlentyPlaces.kt:51: Warning: Use the KTX extension function SharedPreferences.edit instead? [UseKtx]
@@ -1955,4 +1943,4 @@ distributionUrl=https://services.gradle.org/distributions/gradle-9.8.2-bin.zip
    the left bitmask. Therefore, you can use gravity="start" rather than
    gravity="left|start".)
 
-5 errors, 482 warnings
+1 error, 482 warnings
