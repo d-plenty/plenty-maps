@@ -53,6 +53,10 @@ def shot(name):
 
 def crash_check(where):
     c = s.crashes()
+    if c.strip() and PKG not in c:
+        # another process's (uiautomator's own, say): not Maps'
+        s.adb("logcat", "-b", "crash", "-c")
+        return False
     if c.strip():
         problems.append(f"CRASH: {where}\n```\n{c.strip()[-6000:]}\n```")
         s.adb("logcat", "-b", "crash", "-c")

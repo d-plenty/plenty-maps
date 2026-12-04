@@ -264,6 +264,10 @@ def main():
 
     def note_crash(where):
         c = crashes()
+        if c.strip() and PKG not in c:
+            # another process's (uiautomator's own, say): not Plenty Maps'
+            adb("logcat", "-b", "crash", "-c")
+            return False
         if c.strip():
             PROBLEMS.append(f"CRASH: {where}")
             say(f"### CRASH: {where}")

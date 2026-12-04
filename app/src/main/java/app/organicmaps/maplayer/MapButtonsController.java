@@ -99,6 +99,13 @@ public class MapButtonsController extends Fragment
 
   private LeftButton mLeftButton;
 
+  // Plenty: the bottom bar (Home, Work, Saved, Menu) steps aside while a place page is open. On a phone the place
+  // page covers it anyway; on a tablet or sideways the place page is narrower, and the bar showed around its edges.
+  private final Observer<app.organicmaps.sdk.bookmarks.data.MapObject> mPlentyPlacePageObserver = o -> {
+    if (mBottomButtonsFrame != null)
+      mBottomButtonsFrame.setVisibility(o == null ? View.VISIBLE : View.INVISIBLE);
+  };
+
   @Nullable
   @Override
   public View onCreateView(@NonNull LayoutInflater inflater, @Nullable ViewGroup container,
@@ -479,6 +486,7 @@ public class MapButtonsController extends Fragment
     super.onStart();
     final FragmentActivity activity = requireActivity();
     mPlacePageViewModel.getPlacePageDistanceToTop().observe(activity, mPlacePageDistanceToTopObserver);
+    mPlacePageViewModel.getMapObject().observe(activity, mPlentyPlacePageObserver);
     mMapButtonsViewModel.getButtonsHidden().observe(activity, mButtonHiddenObserver);
     mMapButtonsViewModel.getMyPositionMode().observe(activity, mMyPositionModeObserver);
     mMapButtonsViewModel.getSearchOption().observe(activity, mSearchOptionObserver);
@@ -502,7 +510,8 @@ public class MapButtonsController extends Fragment
     ViewCompat.setOnApplyWindowInsetsListener(mFrame, (v, windowInsets) -> {
       final androidx.core.graphics.Insets in = windowInsets.getInsets(
           WindowInsetsCompat.Type.systemBars() | WindowInsetsCompat.Type.displayCutout());
-      final boolean bar = mBottomButtonsFrame != null && UiUtils.isVisible(mBottomButtonsFrame);
+      // (stepped aside for a place page still counts: it keeps its room, so nothing jumps)
+      final boolean bar = mBottomButtonsFrame != null && mBottomButtonsFrame.getVisibility() != View.GONE;
       v.setPadding(in.left, in.top, in.right, bar ? 0 : in.bottom);
       if (mBottomButtonsFrame != null)
         mBottomButtonsFrame.setPadding(0, barPad, 0, barPad + in.bottom);
@@ -526,6 +535,7 @@ public class MapButtonsController extends Fragment
     super.onStop();
     mMapButtonsViewModel.getTopButtonsMarginTop().removeObserver(mTopButtonMarginObserver);
     mPlacePageViewModel.getPlacePageDistanceToTop().removeObserver(mPlacePageDistanceToTopObserver);
+    mPlacePageViewModel.getMapObject().removeObserver(mPlentyPlacePageObserver);
     mMapButtonsViewModel.getButtonsHidden().removeObserver(mButtonHiddenObserver);
     mMapButtonsViewModel.getMyPositionMode().removeObserver(mMyPositionModeObserver);
     mMapButtonsViewModel.getSearchOption().removeObserver(mSearchOptionObserver);
