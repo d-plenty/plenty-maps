@@ -53,8 +53,8 @@ jobs:
       - name: Set up Gradle
         uses: gradle/actions/setup-gradle@0723195856401067f7a2779048b490ace7a47d7c # v5
 
-      - name: Apply the Plenty map colours
-        run: python3 tools/plenty/apply_palette.py engine
+      - name: Apply the Plenty map colours and engine additions
+        run: python3 tools/plenty/apply_palette.py engine && python3 tools/plenty/apply_engine.py engine
 
       - name: Configure the engine
         working-directory: engine

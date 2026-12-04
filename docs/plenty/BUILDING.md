@@ -20,6 +20,7 @@ You need JDK 21, the Android SDK with NDK 28.2.13676358, CMake 3.22+, Python 3 w
 git clone --recurse-submodules https://github.com/plentysoftware/plenty-maps.git
 cd plenty-maps
 python3 tools/plenty/apply_palette.py engine
+python3 tools/plenty/apply_engine.py engine   # one JNI call Plenty needs: adding a place without a place page
 (cd engine && ./configure.sh)
 ./gradlew -Parm64 :app:assembleDebug
 ```

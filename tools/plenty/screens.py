@@ -65,15 +65,15 @@ def to_map():
             r = dump()
             if any(n.get("resource-id", "").endswith("btn_search_card") for n in nodes(r)):
                 return
-        if pkg != PKG:
-            start()
-            continue
-        if tries == 5:
+        if tries in (4, 8):
             # Back didn't get there (Android brings back the task that was last open, Settings say): start afresh
             STACKS.append(shell("dumpsys activity activities | grep -E 'Hist #|topResumedActivity' | head -12"))
             shell(f"am force-stop {PKG}")
             start()
             time.sleep(8)
+            continue
+        if pkg != PKG:
+            start()
             continue
         shell("input keyevent KEYCODE_BACK")
         time.sleep(1.2)
@@ -113,8 +113,16 @@ def set_variant():
     elif VARIANT == "tablet":
         shell("wm size 1600x2560; wm density 320")
     elif VARIANT == "sideways":
+        # turning the screen; if the emulator won't turn, a wider-than-tall screen instead
         shell("cmd window user-rotation lock 1")
+        time.sleep(2)
+        w, h = screen_size()
+        if h > w:
+            shell("cmd window user-rotation lock 0; wm size 2400x1080; wm density 420")
     time.sleep(3)
+    shell("input keyevent KEYCODE_HOME")
+    time.sleep(2)
+    clear_dialogs("screen change")
     return screen_size()
 
 

@@ -170,6 +170,8 @@ object PlentyMapsSync {
 
     private fun listIdOf(list: String) = "L" + MessageDigest.getInstance("SHA-256").digest(list.toByteArray()).take(12).joinToString("") { "%02x".format(it) }
 
+    // Lint can't see that onMain and PlentyEngine.run hand the engine's calls to the main thread
+    @android.annotation.SuppressLint("ThreadConstraint")
     fun maybeSync(context: Context, force: Boolean = false, done: ((String?) -> Unit)? = null) {
         val app = context.applicationContext
         // Saved places live in the map engine. Until the map is open (a background sync Android started on its
@@ -198,7 +200,8 @@ object PlentyMapsSync {
                         migrate(app)
                         // your own places from an old install of Maps (a reinstall, the old app ID) or an old phone,
                         // back here before anything is sent
-                        ConnectRestore.run(app, client, Restorer(app, client))
+                        val back = ConnectRestore.run(app, client, Restorer(app, client))
+                        if (back.restored > 0 || back.failed > 0) android.util.Log.i("PlentyMapsSync", "Your own places back: ${back.restored}, couldn't: ${back.failed}")
                         push(app, client)
                         sendMirrorChanges(app, client)
                         pull(app, client)
@@ -253,7 +256,14 @@ object PlentyMapsSync {
 
         override fun isHere(change: ConnectPull.Change, localId: String) = PlentyEngine.run(app) { readPhone(); localId in here }
 
-        override fun restore(change: ConnectPull.Change): String? {
+        override fun restore(change: ConnectPull.Change): String? = try {
+            restoreOne(change)
+        } catch (e: Exception) {
+            android.util.Log.w("PlentyMapsSync", "A place couldn't come back: ${e.javaClass.simpleName}")
+            throw e
+        }
+
+        private fun restoreOne(change: ConnectPull.Change): String? {
             val d = change.data ?: return null
             if (change.collection != PLACES) return null
             fun str(k: String) = (d[k] as? JsonPrimitive)?.contentOrNull
@@ -275,19 +285,21 @@ object PlentyMapsSync {
                 // its list: by the list's record (already moved onto this install's name), then by name
                 val byRecord = str("listId")?.let { ConnectRestore.localIdOf(client, it) }?.let { lid -> bm.categories.firstOrNull { listIdOf(it.name) == lid }?.name }
                 val listName = byRecord ?: str("list")?.trim()?.take(80)?.takeIf { it.isNotEmpty() && it !in mirrorNames }
-                val b = bm.addNewBookmark(lat, lon) ?: return@run null
-                bm.setBookmarkParams(b.bookmarkId, name, (d["color"] as? JsonPrimitive)?.intOrNull ?: 0, (str("notes") ?: str("note")).orEmpty().take(5000))
-                var catId = b.categoryId
-                if (listName != null) {
-                    val want = listNamed(listName) ?: bm.createCategory(listName).also { madeLists[listIdOf(listName)] = it }
-                    if (want != catId) bm.changeBookmarkCategory(catId, want, b.bookmarkId)
-                    catId = want
+                // its list, made if it isn't here; a place that had none goes in your first list (or a new one)
+                val catId = if (listName != null) {
+                    listNamed(listName) ?: bm.createCategory(listName).also { madeLists[listIdOf(listName)] = it }
+                } else {
+                    bm.categories.firstOrNull { it.name !in mirrorNames }?.id ?: app.getString(R.string.pm_restored_list).let { n ->
+                        listNamed(n) ?: bm.createCategory(n).also { madeLists[listIdOf(n)] = it }
+                    }
                 }
-                val info = bm.getBookmarkInfo(b.bookmarkId)
+                val color = (d["color"] as? JsonPrimitive)?.intOrNull ?: 0
+                val bid = PlentyBookmarks.add(catId, lat, lon, name, color, (str("notes") ?: str("note")).orEmpty().take(5000)) ?: return@run null
+                val info = bm.getBookmarkInfo(bid)
                 val cat = bm.getCategoryById(catId)
                 if (info == null || cat == null) return@run null
                 idOf(cat.name, info.lat, info.lon, info.name).also {
-                    madePlaces[it] = b.bookmarkId
+                    madePlaces[it] = bid
                     here.add(it)
                     byPlace[placeKey(name, lat, lon)] = it
                 }
@@ -523,10 +535,10 @@ object PlentyMapsSync {
         val lat = d["lat"]?.jsonPrimitive?.doubleOrNull ?: return false
         val lon = d["lon"]?.jsonPrimitive?.doubleOrNull ?: return false
         if (lat !in -90.0..90.0 || lon !in -180.0..180.0) return false
-        val b = bm.addNewBookmark(lat, lon) ?: return false
-        bm.setBookmarkParams(b.bookmarkId, d["name"]?.jsonPrimitive?.contentOrNull.orEmpty().take(300), d["color"]?.jsonPrimitive?.intOrNull ?: 0, d["notes"]?.jsonPrimitive?.contentOrNull.orEmpty().take(5000))
-        if (b.categoryId != catId) bm.changeBookmarkCategory(b.categoryId, catId, b.bookmarkId)
-        return true
+        return PlentyBookmarks.add(
+            catId, lat, lon, d["name"]?.jsonPrimitive?.contentOrNull.orEmpty().take(300), d["color"]?.jsonPrimitive?.intOrNull ?: 0,
+            d["notes"]?.jsonPrimitive?.contentOrNull.orEmpty().take(5000),
+        ) != null
     }
 
     private fun removeAt(catId: Long, p: Place) {

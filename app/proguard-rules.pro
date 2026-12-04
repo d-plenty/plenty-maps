@@ -35,3 +35,6 @@
 -keep class org.plentysoftware.** { *; }
 -dontwarn org.fossify.**
 -dontwarn org.plentysoftware.**
+
+# Plenty: the engine calls into PlentyBookmarks by name (tools/plenty/apply_engine.py)
+-keep class org.plentysoftware.maps.PlentyBookmarks { native <methods>; }

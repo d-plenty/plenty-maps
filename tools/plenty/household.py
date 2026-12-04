@@ -197,6 +197,20 @@ def joined_screens():
         note(f"- Saved: {words[:400]}")
         if "From your other phone" in words:
             problems.append("Saved shows the work phone's place (that phone's own, still on the server)")
+        # the old phone's place is in a list: open the lists until it's found
+        found = "From your old phone" in words
+        for n in [x for x in s.nodes(s.dump()) if x.get("package") == PKG and x.get("resource-id", "").endswith("name")][:4]:
+            if found:
+                break
+            s.tap(n)
+            time.sleep(2)
+            found = "From your old phone" in " ".join(s.signature(s.dump()))
+            if found:
+                shot("old phones place in its list")
+            s.shell("input keyevent KEYCODE_BACK")
+            time.sleep(1.5)
+        if not found:
+            problems.append("First install: the old phone's place isn't in any list in Saved")
     s.to_map()
     if s.tap_text("Menu", wait=2) and s.tap_text("Settings", wait=3):
         shot("settings joined")
@@ -260,9 +274,17 @@ def scenarios():
     s.to_map()
     if s.tap_text("Saved", wait=3):
         shot("reinstalled saved lists")
-        words = " ".join(s.signature(s.dump()))
-        if "From your old phone" not in words:
-            problems.append("Reinstall: the old phone's place isn't in Saved")
+        found = "From your old phone" in " ".join(s.signature(s.dump()))
+        for n in [x for x in s.nodes(s.dump()) if x.get("package") == PKG and x.get("resource-id", "").endswith("name")][:4]:
+            if found:
+                break
+            s.tap(n)
+            time.sleep(2)
+            found = "From your old phone" in " ".join(s.signature(s.dump()))
+            s.shell("input keyevent KEYCODE_BACK")
+            time.sleep(1.5)
+        if not found:
+            problems.append("Reinstall: the old phone's place isn't in any list in Saved")
     before = totals(st)
     second = live(st)[-1] if live(st) else None
 
@@ -334,6 +356,10 @@ def main():
     scenarios()
     problems.extend(f"Couldn't get back to the map: {x}" for x in s.PROBLEMS)
     problems.extend(f"Not responding: {a}" for a in s.ANRS)
+    note("\n## Plenty's log (sync, restore, the engine)\n")
+    note("```")
+    note(s.adb("logcat", "-d", "-s", "PlentyMapsSync:*", "PlentyEngine:*", "PlentyConnect:*", "ConnectSync:*", "AndroidRuntime:E", timeout=120)[-12000:])
+    note("```")
     with open(os.path.join(OUT, "report.md"), "w") as f:
         f.write(f"# Household check: {PKG}\n\n")
         f.write("## Problems\n\n" + ("\n".join(f"- {p}" for p in problems) if problems else "None found.") + "\n\n")

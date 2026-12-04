@@ -182,11 +182,11 @@ object PlentyMapsShare {
             if (lat !in -90.0..90.0 || lon !in -180.0..180.0) false
             else PlentyEngine.run(c) {
                 val bm = BookmarkManager.INSTANCE
-                val b = bm.addNewBookmark(lat, lon) ?: return@run false
-                bm.setBookmarkParams(b.bookmarkId, o.optString("name").take(300), o.optInt("color", 0), o.optString("desc").take(5000))
-                val cat = o.optLong("cat", -1)
-                if (cat >= 0 && cat != b.categoryId && bm.categories.any { it.id == cat }) bm.changeBookmarkCategory(b.categoryId, cat, b.bookmarkId)
-                true
+                // back in its list if that's still here, otherwise the first one (or a new one)
+                val cat = o.optLong("cat", -1).takeIf { id -> bm.categories.any { it.id == id } }
+                    ?: bm.categories.firstOrNull { !PlentyMapsSync.isMirror(c, it.name) }?.id
+                    ?: bm.createCategory(c.getString(R.string.pm_restored_list))
+                PlentyBookmarks.add(cat, lat, lon, o.optString("name").take(300), o.optInt("color", 0), o.optString("desc").take(5000)) != null
             }
         }
     }
