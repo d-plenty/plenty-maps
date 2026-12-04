@@ -127,7 +127,22 @@ object PlentyMapsShare {
             val ids = PlentyEngine.run(context) { BookmarkManager.INSTANCE.categories.map { it.id }.toLongArray() }
             if (ids.isEmpty()) throw IllegalStateException(context.getString(R.string.plenty_nothing_saved))
             val file = prepare(ids, KmlFileType.Text) ?: throw IllegalStateException(context.getString(R.string.plenty_export_failed))
-            return PlentyExport("plenty-maps-places.${file.extension.ifEmpty { "kmz" }}", "application/octet-stream", file.readBytes())
+            // as a file, a piece at a time (years of places and tracks can be big)
+            val out = org.plentysoftware.share.PlentyFiles.temp(context, "." + file.extension.ifEmpty { "kmz" })
+            file.inputStream().use { i -> out.outputStream().use { o -> i.copyTo(o) } }
+            return PlentyExport("plenty-maps-places.${file.extension.ifEmpty { "kmz" }}", "application/octet-stream", out)
+        }
+
+        /** A file from Move your data or Import: copied a piece at a time, never read whole into memory. */
+        override fun importFile(context: Context, file: File, name: String?): String {
+            val head = ByteArray(2)
+            val n = file.inputStream().use { it.read(head) }
+            val ext = name?.substringAfterLast('.', "")?.lowercase()?.takeIf { it in setOf("kml", "kmz", "gpx", "kmb", "geojson") }
+                ?: if (n == 2 && head[0] == 'P'.code.toByte() && head[1] == 'K'.code.toByte()) "kmz" else "kml"
+            val f = File(context.cacheDir, "plenty-import-${System.currentTimeMillis()}.$ext")
+            file.inputStream().use { i -> f.outputStream().use { o -> i.copyTo(o) } }
+            PlentyEngine.run(context) { BookmarkManager.INSTANCE.loadBookmarksFile(f.absolutePath, true) }
+            return context.getString(R.string.plenty_places_adding)
         }
 
         override fun import(context: Context, bytes: ByteArray, name: String?): String {
