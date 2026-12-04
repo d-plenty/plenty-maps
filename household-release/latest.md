@@ -1,9 +1,9 @@
 # household-release: success
 
-- commit: e2c3a7a4e444f9be15f6023a7d1b961e89656bfb
-- ref: round/connect-011
-- run: https://github.com/plentysoftware/plenty-maps/actions/runs/47290834035
-- time: 2026-12-04T08:16:46Z
+- commit: c58ae211b4de240f1618021884cf76c7818837f0
+- ref: main
+- run: https://github.com/plentysoftware/plenty-maps/actions/runs/47297852756
+- time: 2026-12-04T09:14:32Z
 
 ## Errors
 ```
@@ -62,8 +62,8 @@ w: file:///home/runner/work/plenty-maps/plenty-maps/.household/plenty-connect/an
 > Task :plenty-apps:commons:mergeReleaseGeneratedProguardFiles
 > Task :plenty-apps:commons:exportReleaseConsumerProguardFiles
 > Task :plenty-apps:commons:compressReleaseJavaRes
-> Task :plenty-apps:commons:bundleLibRuntimeToJarRelease
 > Task :plenty-apps:commons:bundleLibCompileToJarRelease
+> Task :plenty-apps:commons:bundleLibRuntimeToJarRelease
 
 > Task :app:compileFossReleaseKotlin
 w: file:///home/runner/work/plenty-maps/plenty-maps/.household/plenty-connect/android/app/src/main/kotlin/org/plentysoftware/connect/app/SignInActivity.kt:33:50 Unnecessary non-null assertion (!!) on a non-null receiver of type 'String'.
@@ -80,7 +80,7 @@ w: file:///home/runner/work/plenty-maps/plenty-maps/.household/plenty-connect/an
 > Task :app:packageFossRelease
 > Task :app:createFossReleaseApkListingFileRedirect
 > Task :app:assembleFossRelease
-gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run_2-1796371302468.json
+gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run_2-1796374317669.json
 
 [Incubating] Problems report is available at: file:///home/runner/work/plenty-maps/plenty-maps/.household/plenty-connect/android/build/reports/problems/problems-report.html
 
@@ -90,7 +90,7 @@ You can use '--warning-mode all' to show the individual deprecation warnings and
 
 For more on this, please refer to https://docs.gradle.org/9.8.2/userguide/command_line_interface.html#sec:command_line_warnings in the Gradle documentation.
 
-BUILD SUCCESSFUL in 2m 54s
+BUILD SUCCESSFUL in 4m 20s
 69 actionable tasks: 69 executed
 Consider enabling configuration cache to speed up this build: https://docs.gradle.org/9.8.2/userguide/configuration_cache_enabling.html
 ## Plenty Connect app first
@@ -106,7 +106,7 @@ Consider enabling configuration cache to speed up this build: https://docs.gradl
 
 ## Scenarios (checked on the server)
 
-- first install, after the Plenty Connect app: {"devices": [["Old Pixel", "dev_FnjWHE8V.", "removed", null], ["Work phone", "dev_2_mGiLSo.", "on", null], ["Google sdk_gphone64_x86_64", "dev_tvzC1ERp.", "on", null]], "records": {"places": {"dev_2_mGiLSo.": 1, "dev_tvzC1ERp.": 2}, "tracks": {}}}
+- first install, after the Plenty Connect app: {"devices": [["Old Pixel", "dev_gDoBmm_P.", "removed", null], ["Work phone", "dev_TNJp8i4d.", "on", null], ["Google sdk_gphone64_x86_64", "dev_SFeR4X5e.", "on", null]], "records": {"places": {"dev_SFeR4X5e.": 2, "dev_TNJp8i4d.": 1}, "tracks": {}}}
 
 ## Joined: the screens
 
@@ -118,16 +118,16 @@ Consider enabling configuration cache to speed up this build: https://docs.gradl
 - reinstalled: tapped “I agree, carry on”
 - reinstalled: tapped “Yes, use Plenty Connect”
 - reinstalled: tapped “Download”
-- uninstalled and installed again: {"devices": [["Old Pixel", "dev_FnjWHE8V.", "removed", null], ["Work phone", "dev_2_mGiLSo.", "on", null], ["Google sdk_gphone64_x86_64", "dev_tvzC1ERp.", "removed", "dev_mXYbA2_A4KZM"], ["Google sdk_gphone64_x86_64", "dev_mXYbA2_A.", "on", null]], "records": {"places": {"dev_2_mGiLSo.": 1, "dev_mXYbA2_A.": 2}, "tracks": {}}}
-- left and joined again: {"devices": [["Old Pixel", "dev_FnjWHE8V.", "removed", null], ["Work phone", "dev_2_mGiLSo.", "on", null], ["Google sdk_gphone64_x86_64", "dev_tvzC1ERp.", "removed", "dev_mXYbA2_A4KZM"], ["Google sdk_gphone64_x86_64", "dev_mXYbA2_A.", "on", null]], "records": {"places": {"dev_2_mGiLSo.": 1, "dev_mXYbA2_A.": 2}, "tracks": {}}}
+- uninstalled and installed again: {"devices": [["Old Pixel", "dev_gDoBmm_P.", "removed", null], ["Work phone", "dev_TNJp8i4d.", "on", null], ["Google sdk_gphone64_x86_64", "dev_SFeR4X5e.", "removed", "dev_IBXUIGZiB4GM"], ["Google sdk_gphone64_x86_64", "dev_IBXUIGZi.", "on", null]], "records": {"places": {"dev_IBXUIGZi.": 2, "dev_TNJp8i4d.": 1}, "tracks": {}}}
+- left and joined again: {"devices": [["Old Pixel", "dev_gDoBmm_P.", "removed", null], ["Work phone", "dev_TNJp8i4d.", "on", null], ["Google sdk_gphone64_x86_64", "dev_SFeR4X5e.", "removed", "dev_IBXUIGZiB4GM"], ["Google sdk_gphone64_x86_64", "dev_IBXUIGZi.", "on", null]], "records": {"places": {"dev_IBXUIGZi.": 2, "dev_TNJp8i4d.": 1}, "tracks": {}}}
 
 ## Plenty's log (sync, restore, the engine)
 
 ```
 --------- beginning of main
-12-04 08:09:20.876  6822  7551 I PlentyMapsSync: Your own places back: 1, couldn't: 0
-12-04 08:13:32.222  9124  9795 I PlentyMapsSync: Your own places back: 2, couldn't: 0
+12-04 09:01:19.187  6681  7508 I PlentyMapsSync: Your own places back: 1, couldn't: 0
+12-04 09:05:54.470  9157  9816 I PlentyMapsSync: Your own places back: 2, couldn't: 0
 
 ```
-1 problems
+0 problems
 ```
