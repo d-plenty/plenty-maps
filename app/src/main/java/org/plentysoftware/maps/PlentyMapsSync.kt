@@ -162,7 +162,9 @@ object PlentyMapsSync {
     }
 
     private fun idOf(list: String, lat: Double, lon: Double, name: String): String {
-        val key = "$list\n${"%.6f".format(lat)}\n${"%.6f".format(lon)}\n$name"
+        // in the same digits whatever the phone's language (a language that writes 19,3 would give every place a
+        // new id, and the server would see each one deleted and added again)
+        val key = "$list\n${"%.6f".format(java.util.Locale.ROOT, lat)}\n${"%.6f".format(java.util.Locale.ROOT, lon)}\n$name"
         return MessageDigest.getInstance("SHA-256").digest(key.toByteArray()).take(12).joinToString("") { "%02x".format(it) }
     }
 
@@ -227,26 +229,36 @@ object PlentyMapsSync {
         private val mirrorNames = mirrors(app).values.map { it.name }.toSet()
         private val madePlaces = HashMap<String, Long>() // local id -> bookmark id
         private val madeLists = HashMap<String, Long>() // local id -> category id
-        private val here: Set<String> by lazy {
-            PlentyEngine.run(app) {
-                val bm = BookmarkManager.INSTANCE
-                val out = HashSet<String>()
-                for (cat in bm.categories) {
-                    if (cat.name in mirrorNames) continue
-                    out.add(listIdOf(cat.name))
-                    readList(cat.id).forEach { out.add(idOf(it.list, it.lat, it.lon, it.name)) }
+        /** What's on the phone, read once (thousands of places would be slow to read for each one coming back). */
+        private val here = HashSet<String>()
+        private val byPlace = HashMap<String, String>() // name and position -> its local id
+        private var read = false
+
+        private fun placeKey(name: String, lat: Double, lon: Double) = "$name\n${"%.6f".format(java.util.Locale.ROOT, lat)}\n${"%.6f".format(java.util.Locale.ROOT, lon)}"
+
+        /** Main thread. */
+        private fun readPhone() {
+            if (read) return
+            read = true
+            for (cat in BookmarkManager.INSTANCE.categories) {
+                if (cat.name in mirrorNames) continue
+                here.add(listIdOf(cat.name))
+                readList(cat.id).forEach {
+                    val id = idOf(it.list, it.lat, it.lon, it.name)
+                    here.add(id)
+                    byPlace.putIfAbsent(placeKey(it.name, it.lat, it.lon), id)
                 }
-                out
             }
         }
 
-        override fun isHere(change: ConnectPull.Change, localId: String) = localId in here
+        override fun isHere(change: ConnectPull.Change, localId: String) = PlentyEngine.run(app) { readPhone(); localId in here }
 
         override fun restore(change: ConnectPull.Change): String? {
             val d = change.data ?: return null
             if (change.collection != PLACES) return null
             fun str(k: String) = (d[k] as? JsonPrimitive)?.contentOrNull
             return PlentyEngine.run(app) {
+                readPhone()
                 val bm = BookmarkManager.INSTANCE
                 fun listNamed(n: String) = bm.categories.firstOrNull { it.name == n }?.id ?: madeLists[listIdOf(n)]
                 if (str("kind") == "list") {
@@ -259,11 +271,7 @@ object PlentyMapsSync {
                 if (lat !in -90.0..90.0 || lon !in -180.0..180.0) return@run null
                 val name = str("name").orEmpty().take(300)
                 // the same place already here (a reinstall sent it again first, or it's in another list): that one
-                for (cat in bm.categories) {
-                    if (cat.name in mirrorNames) continue
-                    readList(cat.id).firstOrNull { it.name == name && kotlin.math.abs(it.lat - lat) < 1e-6 && kotlin.math.abs(it.lon - lon) < 1e-6 }
-                        ?.let { return@run idOf(it.list, it.lat, it.lon, it.name) }
-                }
+                byPlace[placeKey(name, lat, lon)]?.let { return@run it }
                 // its list: by the list's record (already moved onto this install's name), then by name
                 val byRecord = str("listId")?.let { ConnectRestore.localIdOf(client, it) }?.let { lid -> bm.categories.firstOrNull { listIdOf(it.name) == lid }?.name }
                 val listName = byRecord ?: str("list")?.trim()?.take(80)?.takeIf { it.isNotEmpty() && it !in mirrorNames }
@@ -278,7 +286,11 @@ object PlentyMapsSync {
                 val info = bm.getBookmarkInfo(b.bookmarkId)
                 val cat = bm.getCategoryById(catId)
                 if (info == null || cat == null) return@run null
-                idOf(cat.name, info.lat, info.lon, info.name).also { madePlaces[it] = b.bookmarkId }
+                idOf(cat.name, info.lat, info.lon, info.name).also {
+                    madePlaces[it] = b.bookmarkId
+                    here.add(it)
+                    byPlace[placeKey(name, lat, lon)] = it
+                }
             }
         }
 
@@ -286,6 +298,8 @@ object PlentyMapsSync {
             PlentyEngine.run(app) {
                 val bm = BookmarkManager.INSTANCE
                 madePlaces.remove(localId)?.let { bm.deleteBookmark(it) }
+                byPlace.values.removeAll { it == localId }
+                here.remove(localId)
                 madeLists.remove(localId)?.let { id -> if ((bm.getCategoryById(id)?.size() ?: 1) == 0) bm.deleteCategory(id) }
             }
         }
