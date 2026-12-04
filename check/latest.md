@@ -1,9 +1,9 @@
 # check: success
 
-- commit: e2c3a7a4e444f9be15f6023a7d1b961e89656bfb
-- ref: round/connect-011
-- run: https://github.com/plentysoftware/plenty-maps/actions/runs/47290834339
-- time: 2026-12-04T07:50:50Z
+- commit: c58ae211b4de240f1618021884cf76c7818837f0
+- ref: main
+- run: https://github.com/plentysoftware/plenty-maps/actions/runs/47297852831
+- time: 2026-12-04T08:41:47Z
 
 ## Errors
 ```
@@ -117,7 +117,7 @@ Wrote HTML report to file:///home/runner/work/plenty-maps/plenty-maps/app/build/
 Wrote SARIF report to file:///home/runner/work/plenty-maps/plenty-maps/app/build/reports/lint-results-release.sarif
 
 > Task :app:lintRelease
-gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run_6-1796370348430.json
+gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run_6-1796373382732.json
 
 [Incubating] Problems report is available at: file:///home/runner/work/plenty-maps/plenty-maps/build/reports/problems/problems-report.html
 
@@ -127,7 +127,7 @@ You can use '--warning-mode all' to show the individual deprecation warnings and
 
 For more on this, please refer to https://docs.gradle.org/9.8.2/userguide/command_line_interface.html#sec:command_line_warnings in the Gradle documentation.
 
-BUILD SUCCESSFUL in 5m 1s
-83 actionable tasks: 63 executed, 20 from cache
+BUILD SUCCESSFUL in 5m 23s
+83 actionable tasks: 64 executed, 19 from cache
 Consider enabling configuration cache to speed up this build: https://docs.gradle.org/9.8.2/userguide/configuration_cache_enabling.html
 ```
