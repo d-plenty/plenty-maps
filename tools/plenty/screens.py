@@ -559,6 +559,145 @@ def main():
     shell("cmd uimode night no")
     time.sleep(3)
 
+    # ---- Everywhere else: every button on each of these screens, one at a time, photographed ----
+    # (the normal screen only: it's long, and the other sizes are checked on the main screens above)
+    if VARIANT == "normal":
+        say("## Everywhere else")
+        say()
+
+        def open_place():
+            to_map()
+            if not tap_text("Search Plenty Maps", wait=2):
+                return False
+            type_text("Townsville Visitor Information")
+            r = dump()
+            hit = next((n for n in nodes(r) if n.get("package") == PKG and n.get("clickable") == "true"
+                        and "visitor" in label(n).lower()), None)
+            if hit is None:
+                return False
+            shell("input keyevent KEYCODE_BACK")
+            time.sleep(1)
+            tap(hit)
+            time.sleep(4)
+            return True
+
+        def open_place_full():
+            if not open_place():
+                return False
+            swipe(0.5, 0.8, 0.5, 0.25, 600)
+            time.sleep(2)
+            return True
+
+        def open_menu():
+            to_map()
+            return tap_text("Menu", wait=2)
+
+        def open_saved_list():
+            to_map()
+            if not tap_text("Saved", wait=3):
+                return False
+            r = dump()
+            lst = next((n for n in nodes(r) if n.get("package") == PKG and n.get("resource-id", "").endswith("name")), None)
+            if lst is None:
+                return False
+            tap(lst)
+            time.sleep(3)
+            return True
+
+        def open_saved_list_menu():
+            if not open_saved_list():
+                return False
+            r = dump()
+            more = next((n for n in nodes(r) if (n.get("content-desc") or "").lower() in ("more options", "more")), None)
+            if more is None:
+                return False
+            tap(more)
+            time.sleep(1.5)
+            return True
+
+        def open_dropped_pin():
+            to_map()
+            w, h = screen_size()
+            shell(f"input swipe {w // 2} {h // 2} {w // 2} {h // 2} 1200")  # a long press
+            time.sleep(3)
+            return True
+
+        def open_downloader():
+            return open_menu() and tap_text("Download maps", wait=4)
+
+        def open_directions():
+            if not open_place():
+                return False
+            return tap_text("Directions", wait=5)
+
+        def open_osm_account():
+            to_map()
+            if not (tap_text("Menu", wait=2) and tap_text("Settings", wait=3)):
+                return False
+            for _ in range(3):
+                if tap_text("OpenStreetMap account", wait=2):
+                    return True
+                swipe(0.5, 0.75, 0.5, 0.35)
+                time.sleep(1)
+            return False
+
+        # Never on these: they'd change the test phone's data or leave the app in a mode the rest can't undo
+        avoid = re.compile(r"record track|delete|remove|clear|start from here|navigate|go$|^start$", re.I)
+
+        def explore(name, opener, limit=14):
+            slug = re.sub(r"[^a-z0-9]+", "-", name.lower())[:24]
+            if not opener():
+                say(f"- {name}: **couldn't open**")
+                PROBLEMS.append(f"Couldn't open: {name}")
+                return
+            shot(f"{out}/7-{slug}.png")
+            if note_crash(name):
+                return
+            pkg, act = top_package()
+            say(f"- {name} ({act.split('.')[-1]})")
+            r = dump()
+            seen, todo = set(), []
+            for n in nodes(r):
+                if n.get("package") != PKG or n.get("clickable") != "true" or n.get("enabled") != "true":
+                    continue
+                lab = label(n)
+                if not lab or lab in seen or SKIP.search(lab) or avoid.search(lab):
+                    continue
+                if lab.lower() in ("back", "navigate up", "search plenty maps", "close"):
+                    continue
+                if any(c.get("checkable") == "true" for c in n.iter()):
+                    continue
+                seen.add(lab)
+                todo.append(lab)
+            for k, lab in enumerate(todo[:limit]):
+                if not opener():
+                    break
+                if not tap_text(lab, wait=2.5):
+                    continue
+                pkg, act = top_package()
+                shot(f"{out}/7-{slug}-{k + 1:02d}.png")
+                where = act.split(".")[-1] if pkg == PKG else pkg
+                say(f"  - {lab} → {where}")
+                if note_crash(f"{name} › {lab}"):
+                    break
+                old_look(f"{name} › {lab}")
+                shell("input keyevent KEYCODE_BACK")
+                time.sleep(1)
+                if top_package()[0] != PKG:
+                    shell("input keyevent KEYCODE_BACK")
+                    time.sleep(1)
+
+        explore("A place card", open_place)
+        explore("A place card, opened up", open_place_full)
+        explore("A dropped pin", open_dropped_pin)
+        explore("Directions", open_directions)
+        explore("Menu", open_menu)
+        explore("Download maps", open_downloader)
+        explore("A saved list", open_saved_list)
+        explore("A saved list's menu", open_saved_list_menu)
+        explore("OpenStreetMap account", open_osm_account)
+        say()
+
     # ---- Every button on the map ----
     say("## Every button on the map")
     say()

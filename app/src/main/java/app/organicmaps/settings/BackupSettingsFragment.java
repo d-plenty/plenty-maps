@@ -337,7 +337,7 @@ public class BackupSettingsFragment extends BaseXmlSettingsFragment
 
   private void showNoFileManagerError()
   {
-    new MaterialAlertDialogBuilder(requireActivity())
+    new org.plentysoftware.maps.PlentyAlertBuilder(requireActivity())
         .setMessage(R.string.error_no_file_manager_app)
         .setPositiveButton(android.R.string.ok, (dialog, which) -> dialog.dismiss())
         .show();
@@ -347,7 +347,7 @@ public class BackupSettingsFragment extends BaseXmlSettingsFragment
   {
     requireActivity().runOnUiThread(
         ()
-            -> new MaterialAlertDialogBuilder(requireActivity())
+            -> new org.plentysoftware.maps.PlentyAlertBuilder(requireActivity())
                    .setTitle(R.string.pref_backup_now_summary_failed)
                    .setMessage(message)
                    .setPositiveButton(android.R.string.ok, (dialog, which) -> dialog.dismiss())

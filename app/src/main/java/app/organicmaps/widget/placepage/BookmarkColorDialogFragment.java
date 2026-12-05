@@ -47,7 +47,7 @@ public class BookmarkColorDialogFragment extends DialogFragment
         mIconResId = getArguments().getInt(ICON_RES);
     }
 
-    return new MaterialAlertDialogBuilder(requireActivity())
+    return new org.plentysoftware.maps.PlentyAlertBuilder(requireActivity())
         .setView(buildView())
         .setTitle(R.string.choose_color)
         .setNegativeButton(R.string.cancel, null)

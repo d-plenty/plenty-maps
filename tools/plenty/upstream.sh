@@ -14,4 +14,7 @@ git -C engine diff --binary "$old" "$new" -- android/app > /tmp/comaps-app.patch
 git -C engine checkout -q "$new"
 # their paths are android/app/...; ours are app/...
 git apply -3 -p2 --directory=. /tmp/comaps-app.patch || echo "Some changes clash: search app/ for <<<<<<< and sort them out."
+# CoMaps' popups in the Plenty look (see app/src/main/java/org/plentysoftware/maps/PlentyAlertBuilder.kt)
+grep -rlE "new (com\.google\.android\.material\.dialog\.)?MaterialAlertDialogBuilder\(|new ProgressDialog\(" app/src/main/java/app \
+  | xargs -r sed -i -E 's/new (com\.google\.android\.material\.dialog\.)?MaterialAlertDialogBuilder\(/new org.plentysoftware.maps.PlentyAlertBuilder(/g; s/new ProgressDialog\(/new org.plentysoftware.maps.PlentyProgressDialog(/g'  || true
 echo "CoMaps $new is in. Check app/build.gradle.kts against engine/android/app/build.gradle.kts by hand."

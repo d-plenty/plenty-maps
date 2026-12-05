@@ -206,7 +206,7 @@ public class BookmarkCategoriesFragment extends BaseMwmRecyclerFragment<Bookmark
 
       int checked = currentType;
 
-      new MaterialAlertDialogBuilder(requireActivity())
+      new org.plentysoftware.maps.PlentyAlertBuilder(requireActivity())
           .setTitle(R.string.sort_categories)
           .setSingleChoiceItems(options, checked, (dialog, which) -> {
             BookmarkManager.INSTANCE.setCategorySortType(sortTypes[which]);
@@ -486,7 +486,7 @@ public class BookmarkCategoriesFragment extends BaseMwmRecyclerFragment<Bookmark
 
   private void showNoFileManagerError()
   {
-    new MaterialAlertDialogBuilder(requireActivity())
+    new org.plentysoftware.maps.PlentyAlertBuilder(requireActivity())
         .setMessage(R.string.error_no_file_manager_app)
         .setPositiveButton(android.R.string.ok, (dialog, which) -> dialog.dismiss())
         .show();
@@ -538,7 +538,7 @@ public class BookmarkCategoriesFragment extends BaseMwmRecyclerFragment<Bookmark
 
     final Context context = requireActivity();
     final Uri rootUri = data.getData();
-    final ProgressDialog dialog = new ProgressDialog(context, R.style.MwmTheme_ProgressDialog);
+    final ProgressDialog dialog = new org.plentysoftware.maps.PlentyProgressDialog(context, R.style.MwmTheme_ProgressDialog);
     dialog.setMessage(getString(R.string.wait_several_minutes));
     dialog.setProgressStyle(ProgressDialog.STYLE_SPINNER);
     dialog.setIndeterminate(true);

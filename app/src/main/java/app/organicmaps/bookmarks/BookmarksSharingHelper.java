@@ -40,7 +40,7 @@ public enum BookmarksSharingHelper
 
   private void showProgressDialog(@NonNull Activity context)
   {
-    mProgressDialog = new ProgressDialog(context, R.style.MwmTheme_ProgressDialog);
+    mProgressDialog = new org.plentysoftware.maps.PlentyProgressDialog(context, R.style.MwmTheme_ProgressDialog);
     mProgressDialog.setMessage(context.getString(R.string.please_wait));
     mProgressDialog.setProgressStyle(ProgressDialog.STYLE_SPINNER);
     mProgressDialog.setIndeterminate(true);
@@ -64,14 +64,14 @@ public enum BookmarksSharingHelper
     case BookmarkSharingResult.SUCCESS ->
       org.plentysoftware.maps.PlentyMapsShare.file(context, result.getSharingPath(), result.getMimeType());
     case BookmarkSharingResult.EMPTY_CATEGORY ->
-      new MaterialAlertDialogBuilder(context)
+      new org.plentysoftware.maps.PlentyAlertBuilder(context)
           .setTitle(R.string.bookmarks_error_title_share_empty)
           .setMessage(R.string.bookmarks_error_message_share_empty)
           .setPositiveButton(R.string.ok, null)
           .show();
     case BookmarkSharingResult.ARCHIVE_ERROR, BookmarkSharingResult.FILE_ERROR ->
     {
-      new MaterialAlertDialogBuilder(context)
+      new org.plentysoftware.maps.PlentyAlertBuilder(context)
           .setTitle(R.string.dialog_routing_system_error)
           .setMessage(R.string.bookmarks_error_message_share_general)
           .setPositiveButton(R.string.ok, null)

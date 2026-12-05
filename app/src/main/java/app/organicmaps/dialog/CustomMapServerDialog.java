@@ -35,7 +35,7 @@ public final class CustomMapServerDialog
     String current = prefs.getString(context.getString(R.string.pref_custom_map_download_url), "");
     edit.setText(current);
 
-    MaterialAlertDialogBuilder builder = new MaterialAlertDialogBuilder(context)
+    MaterialAlertDialogBuilder builder = new org.plentysoftware.maps.PlentyAlertBuilder(context)
                                              .setTitle(R.string.download_resources_custom_url_title)
                                              .setMessage(R.string.download_resources_custom_url_message)
                                              .setView(dialogView)

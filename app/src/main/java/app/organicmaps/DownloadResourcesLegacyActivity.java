@@ -467,7 +467,7 @@ public class DownloadResourcesLegacyActivity extends BaseMwmFragmentActivity
       default -> throw new AssertionError("Unexpected result code = " + result);
     };
 
-    mAlertDialog = new MaterialAlertDialogBuilder(this)
+    mAlertDialog = new org.plentysoftware.maps.PlentyAlertBuilder(this)
                        .setTitle(titleId)
                        .setMessage(messageId)
                        .setCancelable(true)

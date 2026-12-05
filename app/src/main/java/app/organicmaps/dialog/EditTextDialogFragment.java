@@ -112,7 +112,7 @@ public class EditTextDialogFragment extends DialogFragment
       negativeButtonText = args.getString(ARG_NEGATIVE_BUTTON);
     }
 
-    AlertDialog editTextDialog = new MaterialAlertDialogBuilder(requireActivity())
+    AlertDialog editTextDialog = new org.plentysoftware.maps.PlentyAlertBuilder(requireActivity())
                                      .setTitle(mTitle)
                                      .setView(buildView())
                                      .setNegativeButton(negativeButtonText, null)
