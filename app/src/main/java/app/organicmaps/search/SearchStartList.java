@@ -111,7 +111,7 @@ final class SearchStartList
         v.setTextSize(TypedValue.COMPLEX_UNIT_SP, 14);
         v.setTypeface(v.getTypeface(), Typeface.BOLD);
         final TypedValue tv = new TypedValue();
-        if (c.getTheme().resolveAttribute(com.google.android.material.R.attr.colorPrimary, tv, true))
+        if (c.getTheme().resolveAttribute(androidx.appcompat.R.attr.colorPrimary, tv, true))
           v.setTextColor(tv.data);
         v.setPadding((int) (12 * dp), (int) (20 * dp), (int) (12 * dp), (int) (8 * dp));
         ViewCompat.setAccessibilityHeading(v, true);
