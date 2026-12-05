@@ -1,45 +1,45 @@
 # check: success
 
 - commit: 988f1882435ba1646f86103ce375a969da56182c
-- ref: round/0.10.0
-- run: https://github.com/plentysoftware/plenty-maps/actions/runs/47569100192
-- time: 2026-12-05T21:12:25Z
+- ref: main
+- run: https://github.com/plentysoftware/plenty-maps/actions/runs/47569096185
+- time: 2026-12-05T21:12:54Z
 
 ## Errors
 ```
 ```
 ## End of the log
 ```
+> Task :plenty-apps:commons:compressDebugJavaRes FROM-CACHE
 > Task :plenty-apps:commons:extractDeepLinksRelease FROM-CACHE
+> Task :plenty-apps:commons:processReleaseManifest FROM-CACHE
 > Task :plenty-apps:commons:prepareLintJarForPublish
-> Task :plenty-apps:commons:bundleLibRuntimeToJarDebug
-> Task :plenty-apps:commons:compressReleaseJavaRes FROM-CACHE
 > Task :plenty-apps:commons:extractProguardFiles
-> Task :plenty-apps:commons:bundleLibRuntimeToJarRelease
-> Task :app:compileReleaseKotlin FROM-CACHE
+> Task :plenty-apps:commons:bundleLibRuntimeToJarDebug
 > Task :app:compileReleaseJavaWithJavac FROM-CACHE
-> Task :app:generateDebugResValues FROM-CACHE
 > Task :app:generateDebugResources FROM-CACHE
 > Task :sdk:preDebugBuild UP-TO-DATE
 > Task :sdk:generateDebugResources FROM-CACHE
-> Task :plenty-apps:commons:generateReleaseLintModel
-> Task :plenty-apps:commons:createFullJarRelease
-> Task :plenty-apps:commons:extractDeepLinksForAarRelease FROM-CACHE
-> Task :plenty-apps:commons:checkReleaseAarMetadata
 > Task :sdk:packageDebugResources FROM-CACHE
+> Task :plenty-apps:commons:generateReleaseLintModel
+> Task :plenty-apps:commons:compressReleaseJavaRes FROM-CACHE
+> Task :plenty-apps:commons:extractDeepLinksForAarRelease FROM-CACHE
+> Task :plenty-apps:commons:bundleLibRuntimeToJarRelease
+> Task :plenty-apps:commons:checkReleaseAarMetadata
 > Task :plenty-apps:commons:extractReleaseAnnotations FROM-CACHE
+> Task :plenty-apps:commons:createFullJarRelease
 > Task :plenty-apps:commons:generateReleaseAssets UP-TO-DATE
 > Task :plenty-apps:commons:mergeReleaseAssets
 > Task :plenty-apps:commons:mergeReleaseGeneratedProguardFiles
 > Task :plenty-apps:commons:mergeReleaseConsumerProguardFiles
 > Task :plenty-apps:commons:prepareReleaseArtProfile
 > Task :plenty-apps:commons:writeReleaseAarMetadata
+> Task :plenty-apps:commons:writeReleaseLintModelMetadata
 > Task :plenty-apps:commons:mergeReleaseJavaResource
 > Task :plenty-apps:commons:lintAnalyzeRelease FROM-CACHE
 > Task :plenty-apps:commons:syncReleaseLibJars FROM-CACHE
-> Task :plenty-apps:commons:bundleReleaseLocalLintAar
-> Task :plenty-apps:commons:writeReleaseLintModelMetadata
 > Task :app:mergeDebugResources FROM-CACHE
+> Task :plenty-apps:commons:bundleReleaseLocalLintAar
 > Task :app:packageDebugResources FROM-CACHE
 > Task :sdk:processDebugNavigationResources FROM-CACHE
 > Task :app:processDebugNavigationResources FROM-CACHE
@@ -56,13 +56,13 @@
 > Task :sdk:compileDebugJavaWithJavac FROM-CACHE
 > Task :app:javaPreCompileDebug FROM-CACHE
 > Task :sdk:writeDebugAarMetadata
-> Task :sdk:bundleLibCompileToJarDebug
 > Task :app:mapDebugSourceSetPaths
+> Task :sdk:bundleLibCompileToJarDebug
+> Task :app:checkDebugAarMetadata
 > Task :app:compileDebugKotlin FROM-CACHE
 > Task :app:compileDebugJavaWithJavac FROM-CACHE
 > Task :app:compileDebugNavigationResources FROM-CACHE
 > Task :app:createDebugCompatibleScreenManifests
-> Task :app:checkDebugAarMetadata
 > Task :app:extractDeepLinksDebug FROM-CACHE
 > Task :sdk:extractDeepLinksDebug FROM-CACHE
 > Task :sdk:processDebugManifest FROM-CACHE
@@ -76,9 +76,9 @@
 > Task :app:javaPreCompileDebugUnitTest FROM-CACHE
 > Task :app:compressDebugJavaRes FROM-CACHE
 > Task :sdk:compressDebugJavaRes NO-SOURCE
-> Task :app:bundleDebugClassesToCompileJar
 > Task :sdk:bundleLibRuntimeToJarDebug
 > Task :app:bundleDebugClassesToRuntimeJar
+> Task :app:bundleDebugClassesToCompileJar
 > Task :app:buildKotlinToolingMetadata
 > Task :app:compileDebugUnitTestKotlin NO-SOURCE
 > Task :app:compileDebugUnitTestJavaWithJavac FROM-CACHE
@@ -117,7 +117,7 @@ Wrote HTML report to file:///home/runner/work/plenty-maps/plenty-maps/app/build/
 Wrote SARIF report to file:///home/runner/work/plenty-maps/plenty-maps/app/build/reports/lint-results-release.sarif
 
 > Task :app:lintRelease
-gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run_6-1796505089830.json
+gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run_6-1796505124971.json
 
 [Incubating] Problems report is available at: file:///home/runner/work/plenty-maps/plenty-maps/build/reports/problems/problems-report.html
 
@@ -127,7 +127,7 @@ You can use '--warning-mode all' to show the individual deprecation warnings and
 
 For more on this, please refer to https://docs.gradle.org/9.8.2/userguide/command_line_interface.html#sec:command_line_warnings in the Gradle documentation.
 
-BUILD SUCCESSFUL in 58s
+BUILD SUCCESSFUL in 50s
 148 actionable tasks: 55 executed, 93 from cache
 Consider enabling configuration cache to speed up this build: https://docs.gradle.org/9.8.2/userguide/configuration_cache_enabling.html
 ```
