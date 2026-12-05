@@ -475,15 +475,19 @@ def main():
                     continue
                 if row.startswith("About ") and page != "About":
                     continue  # a row's ⓘ: the shared info card, the same in every app
+                still = signature(dump())
                 if not tap_exact(row, wait=2):
                     continue
                 k += 1
+                opened = signature(dump()) != still
                 pkg, act = top_package()
                 shot(f"{out}/6-{slug}-{k:02d}.png")
                 say(f"  - {row}" + ("" if pkg == PKG else f" (opens {pkg})"))
                 if note_crash(f"settings › {page} › {row}"):
                     break
                 old_look(f"{page} › {row}")
+                if not opened and top_package()[0] == PKG:
+                    continue  # only a short message: still on the page, so no Back (that would leave it)
                 # a dialog closes with Back; a page or another app goes back the same way
                 shell("input keyevent KEYCODE_BACK")
                 time.sleep(1.5)

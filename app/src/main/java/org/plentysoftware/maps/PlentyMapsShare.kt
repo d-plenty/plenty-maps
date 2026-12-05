@@ -118,14 +118,36 @@ object PlentyMapsShare {
 
     // ---------------------------------------------------------------- Move your data
 
+    /** The places file Export everything makes when nothing is saved: a KML with no places or tracks in it. */
+    internal const val EMPTY_KML = "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n" +
+        "<kml xmlns=\"http://www.opengis.net/kml/2.2\"><Document></Document></kml>\n"
+
+    /** True if this KML file has no places or tracks (read a piece at a time; files can be big). */
+    @JvmStatic
+    fun isEmptyKml(f: File): Boolean = try {
+        f.bufferedReader().useLines { lines -> lines.none { it.contains("<Placemark", ignoreCase = true) } }
+    } catch (_: Exception) {
+        false
+    }
+
     object Data : PlentyDataSource {
         override val appName = "Plenty Maps"
         override val kind = "places"
 
         override fun export(context: Context): PlentyExport {
             // from a background thread; the map engine may not be up yet (a screen Android brought back on its own)
-            val ids = PlentyEngine.run(context) { BookmarkManager.INSTANCE.categories.map { it.id }.toLongArray() }
-            if (ids.isEmpty()) throw IllegalStateException(context.getString(R.string.plenty_nothing_saved))
+            val lists = PlentyEngine.run(context) {
+                BookmarkManager.INSTANCE.categories.map { Triple(it.id, it.bookmarksCount, it.tracksCount) }
+            }
+            // Nothing saved yet (a new phone, or only an empty My Places): an empty places file, so Export everything
+            // still saves your settings instead of stopping. Bringing it back in adds nothing (see [isEmptyKml]).
+            if (lists.none { it.second > 0 || it.third > 0 }) {
+                val empty = org.plentysoftware.share.PlentyFiles.temp(context, ".kml")
+                empty.writeText(EMPTY_KML)
+                return PlentyExport("plenty-maps-places.kml", "application/vnd.google-earth.kml+xml", empty)
+            }
+            // CoMaps won't put an empty list in a file, so only the lists with something in them
+            val ids = lists.filter { it.second > 0 || it.third > 0 }.map { it.first }.toLongArray()
             val file = prepare(ids, KmlFileType.Text) ?: throw IllegalStateException(context.getString(R.string.plenty_export_failed))
             // as a file, a piece at a time (years of places and tracks can be big)
             val out = org.plentysoftware.share.PlentyFiles.temp(context, "." + file.extension.ifEmpty { "kmz" })
@@ -139,6 +161,7 @@ object PlentyMapsShare {
             val n = file.inputStream().use { it.read(head) }
             val ext = name?.substringAfterLast('.', "")?.lowercase()?.takeIf { it in setOf("kml", "kmz", "gpx", "kmb", "geojson") }
                 ?: if (n == 2 && head[0] == 'P'.code.toByte() && head[1] == 'K'.code.toByte()) "kmz" else "kml"
+            if (ext == "kml" && isEmptyKml(file)) return context.getString(R.string.pm_data_import_none)
             val f = File(context.cacheDir, "plenty-import-${System.currentTimeMillis()}.$ext")
             file.inputStream().use { i -> f.outputStream().use { o -> i.copyTo(o) } }
             PlentyEngine.run(context) { BookmarkManager.INSTANCE.loadBookmarksFile(f.absolutePath, true) }
@@ -150,6 +173,10 @@ object PlentyMapsShare {
                 ?: if (bytes.size > 2 && bytes[0] == 'P'.code.toByte() && bytes[1] == 'K'.code.toByte()) "kmz" else "kml"
             val f = File(context.cacheDir, "plenty-import-${System.currentTimeMillis()}.$ext")
             f.writeBytes(bytes)
+            if (ext == "kml" && isEmptyKml(f)) {
+                f.delete()
+                return context.getString(R.string.pm_data_import_none)
+            }
             PlentyEngine.run(context) { BookmarkManager.INSTANCE.loadBookmarksFile(f.absolutePath, true) }
             return context.getString(R.string.plenty_places_adding)
         }
