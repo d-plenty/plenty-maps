@@ -1,139 +1,161 @@
 # check: failure
 
-- commit: fc816164d9ecb51bec321fcc0669f7f4eacf336c
+- commit: 5880ebbd3e28faa8433cbfea24af08631f5beabd
 - ref: round/0.10.0
-- run: https://github.com/plentysoftware/plenty-maps/actions/runs/47515151453
-- time: 2026-12-05T11:40:18Z
+- run: https://github.com/plentysoftware/plenty-maps/actions/runs/47515667590
+- time: 2026-12-05T11:47:37Z
 
 ## Errors
 ```
-FAILURE: Build failed with an exception.
+e: file:///home/runner/work/plenty-maps/plenty-maps/app/src/main/java/org/plentysoftware/maps/MapsPages.kt:254:21 No parameter with name 'info' found.
 
-* What went wrong:
-Selection failed
-  Cannot locate tasks that match ':app:testReleaseUnitTest' as task 'testReleaseUnitTest' not found in project ':app'.
-
-* Try:
-```
-## End of the log
-```
-Starting a Gradle Daemon (subsequent builds will be faster)
-Type-safe project accessors is an incubating feature.
-
-> Configure project :app
-WARNING: The option setting 'android.builtInKotlin=false' is deprecated.
-The current default is 'true'.
-It will be removed in version 10.0 of the Android Gradle plugin.
-Add android.sync.suppressAgpWarnings=UNSUPPORTED_PROJECT_OPTION_USE to the gradle.properties file to suppress this warning.
-WARNING: The option setting 'android.newDsl=false' is deprecated.
-The current default is 'true'.
-It will be removed in version 10.0 of the Android Gradle plugin.
-Add android.sync.suppressAgpWarnings=UNSUPPORTED_PROJECT_OPTION_USE to the gradle.properties file to suppress this warning.
-WARNING: The option setting 'android.enableJetifier=true' is deprecated.
-The current default is 'false'.
-It will be removed in version 10.0 of the Android Gradle plugin.
-Add android.sync.suppressAgpWarnings=UNSUPPORTED_PROJECT_OPTION_USE to the gradle.properties file to suppress this warning.
-WARNING: API 'applicationVariants' is obsolete and has been replaced with 'AndroidComponentsExtension'.
-It will be removed in version 10.0 of the Android Gradle plugin.
-The legacy variant API is disabled by default in AGP 9.0, but can be re-enabled by adding 
-    android.newDsl=false
-to this project's gradle.properties file.
-For more information, see http://developer.android.com/build/r/new-dsl.
-
-To determine what is calling applicationVariants, use -Pandroid.debug.obsoleteApi=true on the command line to display more information.
-Add android.sync.suppressAgpWarnings=DEPRECATED_DSL to the gradle.properties file to suppress this warning.
-WARNING: API 'testVariants' is obsolete and has been replaced with 'AndroidComponentsExtension'.
-It will be removed in version 10.0 of the Android Gradle plugin.
-The legacy variant API is disabled by default in AGP 9.0, but can be re-enabled by adding 
-    android.newDsl=false
-to this project's gradle.properties file.
-For more information, see http://developer.android.com/build/r/new-dsl.
-
-To determine what is calling testVariants, use -Pandroid.debug.obsoleteApi=true on the command line to display more information.
-Add android.sync.suppressAgpWarnings=DEPRECATED_DSL to the gradle.properties file to suppress this warning.
-WARNING: API 'unitTestVariants' is obsolete and has been replaced with 'AndroidComponentsExtension'.
-It will be removed in version 10.0 of the Android Gradle plugin.
-The legacy variant API is disabled by default in AGP 9.0, but can be re-enabled by adding 
-    android.newDsl=false
-to this project's gradle.properties file.
-For more information, see http://developer.android.com/build/r/new-dsl.
-
-To determine what is calling unitTestVariants, use -Pandroid.debug.obsoleteApi=true on the command line to display more information.
-Add android.sync.suppressAgpWarnings=DEPRECATED_DSL to the gradle.properties file to suppress this warning.
-Version: 0.10.0
-VersionCode: 2000
-Create separate apks: false
-w: ⚠️ Deprecated 'org.jetbrains.kotlin.android' plugin usage
-The 'org.jetbrains.kotlin.android' plugin in project ':app' is no longer required for Kotlin support since AGP 9.0.
-Solution: Remove both `android.builtInKotlin=true` and `android.newDsl=false` from `gradle.properties`, then migrate to built-in Kotlin.
-See https://kotl.in/gradle/agp-built-in-kotlin for more details.
-
-
-> Configure project :sdk
-WARNING: API 'libraryVariants' is obsolete and has been replaced with 'AndroidComponentsExtension'.
-It will be removed in version 10.0 of the Android Gradle plugin.
-The legacy variant API is disabled by default in AGP 9.0, but can be re-enabled by adding 
-    android.newDsl=false
-to this project's gradle.properties file.
-For more information, see http://developer.android.com/build/r/new-dsl.
-
-To determine what is calling libraryVariants, use -Pandroid.debug.obsoleteApi=true on the command line to display more information.
-Add android.sync.suppressAgpWarnings=DEPRECATED_DSL to the gradle.properties file to suppress this warning.
-Building for [armeabi-v7a, arm64-v8a, x86_64] architectures.
-Checking the license for package NDK (Side by side) 28.2.13676358 in /usr/local/lib/android/sdk/licenses
-License for package NDK (Side by side) 28.2.13676358 accepted.
-Preparing "Install NDK (Side by side) 28.2.13676358 v.28.2.13676358".
-"Install NDK (Side by side) 28.2.13676358 v.28.2.13676358" ready.
-Installing NDK (Side by side) 28.2.13676358 in /usr/local/lib/android/sdk/ndk/28.2.13676358
-"Install NDK (Side by side) 28.2.13676358 v.28.2.13676358" complete.
-"Install NDK (Side by side) 28.2.13676358 v.28.2.13676358" finished.
-Disabling task :sdk:buildCMakeDebug because lint is running.
-Disabling task :sdk:buildCMakeDebug[arm64-v8a][organicmaps] because lint is running.
-Disabling task :sdk:buildCMakeDebug[armeabi-v7a][organicmaps] because lint is running.
-Disabling task :sdk:buildCMakeDebug[x86_64][organicmaps] because lint is running.
-Disabling task :sdk:buildCMakeRelWithDebInfo because lint is running.
-Disabling task :sdk:buildCMakeRelWithDebInfo[arm64-v8a][organicmaps] because lint is running.
-Disabling task :sdk:buildCMakeRelWithDebInfo[armeabi-v7a][organicmaps] because lint is running.
-Disabling task :sdk:buildCMakeRelWithDebInfo[x86_64][organicmaps] because lint is running.
-Disabling task :sdk:configureCMakeDebug because lint is running.
-Disabling task :sdk:configureCMakeDebug[arm64-v8a] because lint is running.
-Disabling task :sdk:configureCMakeDebug[armeabi-v7a] because lint is running.
-Disabling task :sdk:configureCMakeDebug[x86_64] because lint is running.
-Disabling task :sdk:configureCMakeRelWithDebInfo because lint is running.
-Disabling task :sdk:configureCMakeRelWithDebInfo[arm64-v8a] because lint is running.
-Disabling task :sdk:configureCMakeRelWithDebInfo[armeabi-v7a] because lint is running.
-Disabling task :sdk:configureCMakeRelWithDebInfo[x86_64] because lint is running.
-w: ⚠️ Deprecated 'org.jetbrains.kotlin.android' plugin usage
-The 'org.jetbrains.kotlin.android' plugin in project ':sdk' is no longer required for Kotlin support since AGP 9.0.
-Solution: Remove both `android.builtInKotlin=true` and `android.newDsl=false` from `gradle.properties`, then migrate to built-in Kotlin.
-See https://kotl.in/gradle/agp-built-in-kotlin for more details.
-
-WARNING: API 'applicationVariants' is obsolete and has been replaced with 'AndroidComponentsExtension'.
-It will be removed in version 10.0 of the Android Gradle plugin.
-The legacy variant API is disabled by default in AGP 9.0, but can be re-enabled by adding 
-    android.newDsl=false
-to this project's gradle.properties file.
-For more information, see http://developer.android.com/build/r/new-dsl.
-
-To determine what is calling applicationVariants, use -Pandroid.debug.obsoleteApi=true on the command line to display more information.
-Add android.sync.suppressAgpWarnings=DEPRECATED_DSL to the gradle.properties file to suppress this warning.
-gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run_6-1796470781876.json
+> Task :app:compileReleaseKotlin FAILED
+> Task :plenty-apps:commons:compileDebugKotlin
+w: Opt-in requirement marker 'androidx.compose.material.ExperimentalMaterialApi' is unresolved. Make sure it's present in the module dependencies.
+--
+e: file:///home/runner/work/plenty-maps/plenty-maps/app/src/main/java/org/plentysoftware/maps/MapsPages.kt:254:21 No parameter with name 'info' found.
+gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run_6-1796471130556.json
 
 [Incubating] Problems report is available at: file:///home/runner/work/plenty-maps/plenty-maps/build/reports/problems/problems-report.html
 
-FAILURE: Build failed with an exception.
+FAILURE: Build completed with 2 failures.
 
+1: Task failed with an exception.
+-----------
 * What went wrong:
-Selection failed
-  Cannot locate tasks that match ':app:testReleaseUnitTest' as task 'testReleaseUnitTest' not found in project ':app'.
+Execution failed for task ':app:compileReleaseKotlin' (registered by plugin 'org.jetbrains.kotlin.android').
+> A failure occurred while executing org.jetbrains.kotlin.compilerRunner.btapi.BuildToolsApiCompilationWork
+   > Kotlin compiler: NAMED_PARAMETER_NOT_FOUND
+       Kotlin compiler error
+         No parameter with name 'info' found.
+--
+* What went wrong:
+Execution failed for task ':app:compileDebugKotlin' (registered by plugin 'org.jetbrains.kotlin.android').
+> A failure occurred while executing org.jetbrains.kotlin.compilerRunner.btapi.BuildToolsApiCompilationWork
+   > Kotlin compiler: NAMED_PARAMETER_NOT_FOUND
+       Kotlin compiler error
+         No parameter with name 'info' found.
+```
+## End of the log
+```
+w: file:///home/runner/work/plenty-maps/plenty-maps/plenty-apps/commons/src/main/kotlin/org/fossify/commons/helpers/ContactsHelper.kt:1052:47 'class Im : Any, ContactsContract.CommonDataKinds.CommonColumns, ContactsContract.DataColumnsWithJoins' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/plenty-maps/plenty-maps/plenty-apps/commons/src/main/kotlin/org/fossify/commons/helpers/ContactsHelper.kt:1052:50 'static field CUSTOM_PROTOCOL: String' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/plenty-maps/plenty-maps/plenty-apps/commons/src/main/kotlin/org/fossify/commons/helpers/ContactsHelper.kt:1182:50 'static fun getBitmap(p0: ContentResolver!, p1: Uri!): Bitmap!' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/plenty-maps/plenty-maps/plenty-apps/commons/src/main/kotlin/org/fossify/commons/helpers/ContactsHelper.kt:1342:62 'class Im : Any, ContactsContract.CommonDataKinds.CommonColumns, ContactsContract.DataColumnsWithJoins' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/plenty-maps/plenty-maps/plenty-apps/commons/src/main/kotlin/org/fossify/commons/helpers/ContactsHelper.kt:1342:65 'static field CONTENT_ITEM_TYPE: String' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/plenty-maps/plenty-maps/plenty-apps/commons/src/main/kotlin/org/fossify/commons/helpers/ContactsHelper.kt:1343:47 'class Im : Any, ContactsContract.CommonDataKinds.CommonColumns, ContactsContract.DataColumnsWithJoins' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/plenty-maps/plenty-maps/plenty-apps/commons/src/main/kotlin/org/fossify/commons/helpers/ContactsHelper.kt:1344:47 'class Im : Any, ContactsContract.CommonDataKinds.CommonColumns, ContactsContract.DataColumnsWithJoins' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/plenty-maps/plenty-maps/plenty-apps/commons/src/main/kotlin/org/fossify/commons/helpers/ContactsHelper.kt:1344:50 'static field PROTOCOL: String' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/plenty-maps/plenty-maps/plenty-apps/commons/src/main/kotlin/org/fossify/commons/helpers/ContactsHelper.kt:1345:47 'class Im : Any, ContactsContract.CommonDataKinds.CommonColumns, ContactsContract.DataColumnsWithJoins' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/plenty-maps/plenty-maps/plenty-apps/commons/src/main/kotlin/org/fossify/commons/helpers/ContactsHelper.kt:1345:50 'static field CUSTOM_PROTOCOL: String' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/plenty-maps/plenty-maps/plenty-apps/commons/src/main/kotlin/org/fossify/commons/helpers/Converters.kt:41:34 Condition is always 'false'.
+w: file:///home/runner/work/plenty-maps/plenty-maps/plenty-apps/commons/src/main/kotlin/org/fossify/commons/helpers/LocalContactsHelper.kt:21:97 Unchecked cast of 'MutableList<Contact?>' to 'ArrayList<Contact>'.
+w: file:///home/runner/work/plenty-maps/plenty-maps/plenty-apps/commons/src/main/kotlin/org/fossify/commons/helpers/LocalContactsHelper.kt:78:46 'static fun getBitmap(p0: ContentResolver!, p1: Uri!): Bitmap!' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/plenty-maps/plenty-maps/plenty-apps/commons/src/main/kotlin/org/fossify/commons/helpers/LocalContactsHelper.kt:150:67 Unchecked cast of 'MutableList<Long?>' to 'ArrayList<Long>'.
+w: file:///home/runner/work/plenty-maps/plenty-maps/plenty-apps/commons/src/main/kotlin/org/fossify/commons/helpers/MyContextWrapper.kt:25:26 'constructor(p0: String!): Locale' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/plenty-maps/plenty-maps/plenty-apps/commons/src/main/kotlin/org/fossify/commons/helpers/MyContextWrapper.kt:38:71 'field locale: Locale!' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/plenty-maps/plenty-maps/plenty-apps/commons/src/main/kotlin/org/fossify/commons/helpers/MyContextWrapper.kt:44:16 'field locale: Locale!' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/plenty-maps/plenty-maps/plenty-apps/commons/src/main/kotlin/org/fossify/commons/helpers/SimpleContactsHelper.kt:333:38 'fun getDrawable(p0: Int): Drawable!' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/plenty-maps/plenty-maps/plenty-apps/commons/src/main/kotlin/org/fossify/commons/helpers/SimpleContactsHelper.kt:385:22 'fun into(p0: Int, p1: Int): FutureTarget<Bitmap!>!' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/plenty-maps/plenty-maps/plenty-apps/commons/src/main/kotlin/org/fossify/commons/helpers/VcfExporter.kt:141:25 'class Im : Any, ContactsContract.CommonDataKinds.CommonColumns, ContactsContract.DataColumnsWithJoins' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/plenty-maps/plenty-maps/plenty-apps/commons/src/main/kotlin/org/fossify/commons/helpers/VcfExporter.kt:141:28 'static field PROTOCOL_AIM: Int' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/plenty-maps/plenty-maps/plenty-apps/commons/src/main/kotlin/org/fossify/commons/helpers/VcfExporter.kt:142:25 'class Im : Any, ContactsContract.CommonDataKinds.CommonColumns, ContactsContract.DataColumnsWithJoins' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/plenty-maps/plenty-maps/plenty-apps/commons/src/main/kotlin/org/fossify/commons/helpers/VcfExporter.kt:142:28 'static field PROTOCOL_YAHOO: Int' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/plenty-maps/plenty-maps/plenty-apps/commons/src/main/kotlin/org/fossify/commons/helpers/VcfExporter.kt:143:25 'class Im : Any, ContactsContract.CommonDataKinds.CommonColumns, ContactsContract.DataColumnsWithJoins' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/plenty-maps/plenty-maps/plenty-apps/commons/src/main/kotlin/org/fossify/commons/helpers/VcfExporter.kt:143:28 'static field PROTOCOL_MSN: Int' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/plenty-maps/plenty-maps/plenty-apps/commons/src/main/kotlin/org/fossify/commons/helpers/VcfExporter.kt:144:25 'class Im : Any, ContactsContract.CommonDataKinds.CommonColumns, ContactsContract.DataColumnsWithJoins' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/plenty-maps/plenty-maps/plenty-apps/commons/src/main/kotlin/org/fossify/commons/helpers/VcfExporter.kt:144:28 'static field PROTOCOL_ICQ: Int' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/plenty-maps/plenty-maps/plenty-apps/commons/src/main/kotlin/org/fossify/commons/helpers/VcfExporter.kt:145:25 'class Im : Any, ContactsContract.CommonDataKinds.CommonColumns, ContactsContract.DataColumnsWithJoins' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/plenty-maps/plenty-maps/plenty-apps/commons/src/main/kotlin/org/fossify/commons/helpers/VcfExporter.kt:145:28 'static field PROTOCOL_SKYPE: Int' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/plenty-maps/plenty-maps/plenty-apps/commons/src/main/kotlin/org/fossify/commons/helpers/VcfExporter.kt:146:25 'class Im : Any, ContactsContract.CommonDataKinds.CommonColumns, ContactsContract.DataColumnsWithJoins' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/plenty-maps/plenty-maps/plenty-apps/commons/src/main/kotlin/org/fossify/commons/helpers/VcfExporter.kt:146:28 'static field PROTOCOL_GOOGLE_TALK: Int' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/plenty-maps/plenty-maps/plenty-apps/commons/src/main/kotlin/org/fossify/commons/helpers/VcfExporter.kt:147:25 'class Im : Any, ContactsContract.CommonDataKinds.CommonColumns, ContactsContract.DataColumnsWithJoins' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/plenty-maps/plenty-maps/plenty-apps/commons/src/main/kotlin/org/fossify/commons/helpers/VcfExporter.kt:147:28 'static field PROTOCOL_QQ: Int' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/plenty-maps/plenty-maps/plenty-apps/commons/src/main/kotlin/org/fossify/commons/helpers/VcfExporter.kt:148:25 'class Im : Any, ContactsContract.CommonDataKinds.CommonColumns, ContactsContract.DataColumnsWithJoins' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/plenty-maps/plenty-maps/plenty-apps/commons/src/main/kotlin/org/fossify/commons/helpers/VcfExporter.kt:148:28 'static field PROTOCOL_JABBER: Int' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/plenty-maps/plenty-maps/plenty-apps/commons/src/main/kotlin/org/fossify/commons/helpers/VcfExporter.kt:171:66 'static fun getBitmap(p0: ContentResolver!, p1: Uri!): Bitmap!' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/plenty-maps/plenty-maps/plenty-apps/commons/src/main/kotlin/org/fossify/commons/interfaces/ItemMoveCallback.kt:23:40 'val adapterPosition: Int' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/plenty-maps/plenty-maps/plenty-apps/commons/src/main/kotlin/org/fossify/commons/interfaces/ItemMoveCallback.kt:23:64 'val adapterPosition: Int' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/plenty-maps/plenty-maps/plenty-apps/commons/src/main/kotlin/org/fossify/commons/models/SimpleContact.kt:68:38 'static fun compare(p0: String!, p1: String!): Boolean' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/plenty-maps/plenty-maps/plenty-apps/commons/src/main/kotlin/org/fossify/commons/models/SimpleContact.kt:88:38 'static fun compare(p0: String!, p1: String!): Boolean' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/plenty-maps/plenty-maps/plenty-apps/commons/src/main/kotlin/org/fossify/commons/models/contacts/Contact.kt:242:34 'static fun compare(p0: String!, p1: String!): Boolean' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/plenty-maps/plenty-maps/plenty-apps/commons/src/main/kotlin/org/fossify/commons/models/contacts/Contact.kt:261:38 'static fun compare(p0: String!, p1: String!): Boolean' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/plenty-maps/plenty-maps/plenty-apps/commons/src/main/kotlin/org/fossify/commons/views/FingerprintTab.kt:22:35 'constructor(): Handler' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/plenty-maps/plenty-maps/plenty-apps/commons/src/main/kotlin/org/fossify/commons/views/MyRecyclerView.kt:20:37 'constructor(): Handler' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/plenty-maps/plenty-maps/plenty-apps/commons/src/main/kotlin/org/fossify/commons/views/MyRecyclerView.kt:232:23 'val adapterPosition: Int' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/plenty-maps/plenty-maps/plenty-apps/commons/src/main/kotlin/org/fossify/commons/views/RenamePatternTab.kt:135:24 Java type mismatch: inferred type is 'Date?', but 'Date' was expected.
+w: file:///home/runner/work/plenty-maps/plenty-maps/plenty-apps/commons/src/main/kotlin/org/fossify/commons/views/bottomactionmenu/BottomActionMenuItemPopup.kt:124:35 'val defaultDisplay: Display!' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/plenty-maps/plenty-maps/plenty-apps/commons/src/main/kotlin/org/fossify/commons/views/bottomactionmenu/BottomActionMenuItemPopup.kt:124:50 'val width: Int' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/plenty-maps/plenty-maps/plenty-apps/commons/src/main/kotlin/org/fossify/commons/views/bottomactionmenu/BottomActionMenuView.kt:144:35 'val defaultDisplay: Display!' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/plenty-maps/plenty-maps/plenty-apps/commons/src/main/kotlin/org/fossify/commons/views/bottomactionmenu/BottomActionMenuView.kt:144:50 'val width: Int' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/plenty-maps/plenty-maps/plenty-apps/commons/src/main/kotlin/org/plentysoftware/connect/ConnectJoinActivity.kt:222:32 'fun announceForAccessibility(p0: CharSequence!): Unit' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/plenty-maps/plenty-maps/plenty-apps/commons/src/main/kotlin/org/plentysoftware/connect/ConnectJoinActivity.kt:235:32 'fun announceForAccessibility(p0: CharSequence!): Unit' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/plenty-maps/plenty-maps/plenty-apps/commons/src/main/kotlin/org/plentysoftware/connect/FamilyContacts.kt:301:24 Unnecessary non-null assertion (!!) on a non-null receiver of type 'JsonObject'.
+w: file:///home/runner/work/plenty-maps/plenty-maps/plenty-apps/commons/src/main/kotlin/org/plentysoftware/settings/ColourDialog.kt:54:13 'lateinit' is unnecessary: definitely initialized in constructors.
+w: file:///home/runner/work/plenty-maps/plenty-maps/plenty-apps/commons/src/main/kotlin/org/plentysoftware/settings/ColourDialog.kt:55:13 'lateinit' is unnecessary: definitely initialized in constructors.
+w: file:///home/runner/work/plenty-maps/plenty-maps/plenty-apps/commons/src/main/kotlin/org/plentysoftware/settings/ColourDialog.kt:56:13 'lateinit' is unnecessary: definitely initialized in constructors.
+w: file:///home/runner/work/plenty-maps/plenty-maps/plenty-apps/commons/src/main/kotlin/org/plentysoftware/settings/ColourDialog.kt:57:13 'lateinit' is unnecessary: definitely initialized in constructors.
+w: file:///home/runner/work/plenty-maps/plenty-maps/plenty-apps/commons/src/main/kotlin/org/plentysoftware/settings/PlentySettingsScreen.kt:402:30 'var isChecked: Boolean' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/plenty-maps/plenty-maps/plenty-apps/commons/src/main/kotlin/org/plentysoftware/ui/PlentyUi.kt:345:30 'var isChecked: Boolean' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/plenty-maps/plenty-maps/plenty-apps/commons/src/main/kotlin/org/plentysoftware/welcome/PlentyWelcome.kt:155:16 'var statusBarColor: Int' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/plenty-maps/plenty-maps/plenty-apps/commons/src/main/kotlin/org/plentysoftware/welcome/PlentyWelcome.kt:156:16 'var navigationBarColor: Int' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/plenty-maps/plenty-maps/plenty-apps/commons/src/main/kotlin/org/plentysoftware/welcome/PlentyWelcome.kt:344:20 'fun announceForAccessibility(p0: CharSequence!): Unit' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/plenty-maps/plenty-maps/plenty-apps/commons/src/main/kotlin/org/plentysoftware/welcome/PlentyWelcome.kt:366:32 'fun announceForAccessibility(p0: CharSequence!): Unit' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/plenty-maps/plenty-maps/plenty-apps/commons/src/main/kotlin/org/plentysoftware/welcome/PlentyWelcome.kt:426:32 'fun announceForAccessibility(p0: CharSequence!): Unit' is deprecated. Deprecated in Java.
+
+> Task :plenty-apps:commons:compileDebugJavaWithJavac
+> Task :plenty-apps:commons:compressDebugJavaRes FROM-CACHE
+> Task :plenty-apps:commons:bundleLibCompileToJarDebug
+> Task :plenty-apps:commons:bundleLibRuntimeToJarDebug
+
+> Task :app:compileDebugKotlin FAILED
+e: file:///home/runner/work/plenty-maps/plenty-maps/app/src/main/java/org/plentysoftware/maps/MapsPages.kt:254:21 No parameter with name 'info' found.
+gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run_6-1796471130556.json
+
+[Incubating] Problems report is available at: file:///home/runner/work/plenty-maps/plenty-maps/build/reports/problems/problems-report.html
+
+FAILURE: Build completed with 2 failures.
+
+1: Task failed with an exception.
+-----------
+* What went wrong:
+Execution failed for task ':app:compileReleaseKotlin' (registered by plugin 'org.jetbrains.kotlin.android').
+> A failure occurred while executing org.jetbrains.kotlin.compilerRunner.btapi.BuildToolsApiCompilationWork
+   > Kotlin compiler: NAMED_PARAMETER_NOT_FOUND
+       Kotlin compiler error
+         No parameter with name 'info' found.
+         Location: /home/runner/work/plenty-maps/plenty-maps/app/src/main/java/org/plentysoftware/maps/MapsPages.kt:254
 
 * Try:
-> Run gradlew tasks to get a list of available tasks.
-> For more on name expansion, please refer to https://docs.gradle.org/9.8.2/userguide/command_line_interface.html#sec:name_abbreviation in the Gradle documentation.
 > Run with --stacktrace option to get the stack trace.
 > Run with --info or --debug option to get more log output.
 > Run with --scan to get full insights from a Build Scan (powered by Develocity).
 > Get more help at https://help.gradle.org.
+==============================================================================
 
-BUILD FAILED in 39s
+2: Task failed with an exception.
+-----------
+* What went wrong:
+Execution failed for task ':app:compileDebugKotlin' (registered by plugin 'org.jetbrains.kotlin.android').
+> A failure occurred while executing org.jetbrains.kotlin.compilerRunner.btapi.BuildToolsApiCompilationWork
+   > Kotlin compiler: NAMED_PARAMETER_NOT_FOUND
+       Kotlin compiler error
+         No parameter with name 'info' found.
+         Location: /home/runner/work/plenty-maps/plenty-maps/app/src/main/java/org/plentysoftware/maps/MapsPages.kt:254
+
+* Try:
+> Run with --stacktrace option to get the stack trace.
+> Run with --info or --debug option to get more log output.
+> Run with --scan to get full insights from a Build Scan (powered by Develocity).
+> Get more help at https://help.gradle.org.
+==============================================================================
+
+Deprecated Gradle features were used in this build, making it incompatible with Gradle 10.
+
+You can use '--warning-mode all' to show the individual deprecation warnings and determine if they come from your own scripts or plugins.
+
+For more on this, please refer to https://docs.gradle.org/9.8.2/userguide/command_line_interface.html#sec:command_line_warnings in the Gradle documentation.
+
+BUILD FAILED in 2m 7s
+135 actionable tasks: 83 executed, 52 from cache
 ```
