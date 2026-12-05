@@ -2,7 +2,14 @@
 
 ## Problems
 
-None found.
+- Couldn't get back to the map: Couldn't get back to the map (see the activity stacks)
+- Couldn't get back to the map: Couldn't get back to the map (see the activity stacks)
+- Couldn't get back to the map: Couldn't get back to the map (see the activity stacks)
+- Couldn't get back to the map: Couldn't get back to the map (see the activity stacks)
+- Couldn't get back to the map: Couldn't get back to the map (see the activity stacks)
+- Couldn't get back to the map: Couldn't get back to the map (see the activity stacks)
+- Couldn't get back to the map: Couldn't get back to the map (see the activity stacks)
+- Couldn't get back to the map: Couldn't get back to the map (see the activity stacks)
 
 ## Plenty Connect app first
 
@@ -14,14 +21,16 @@ None found.
 - first install: tapped “I agree, carry on”
 - first install: tapped “Yes, use Plenty Connect”
 - first install: tapped “Download”
+- first install: tapped “Download”
+- first install: tapped “OK”
 
 ## Scenarios (checked on the server)
 
-- first install, after the Plenty Connect app: {"devices": [["Old Pixel", "dev_wTZuU3Rd.", "removed", null], ["Work phone", "dev_q4tgGKzv.", "on", null], ["Google sdk_gphone64_x86_64", "dev_R2FjM32f.", "on", null]], "records": {"places": {"dev_R2FjM32f.": 2, "dev_q4tgGKzv.": 1}, "tracks": {}}}
+- first install, after the Plenty Connect app: {"devices": [["Old Pixel", "dev_BQKiixpu.", "removed", null], ["Work phone", "dev_SaLbh0rt.", "on", null], ["Google sdk_gphone64_x86_64", "dev_IZh0vQDy.", "on", null]], "records": {"places": {"dev_IZh0vQDy.": 2, "dev_SaLbh0rt.": 1}, "tracks": {}}}
 
 ## Joined: the screens
 
-- Saved: Navigate up Saved places Search Sort… Home Home Tap to set Work Work Tap to set Lists Hide all ✓ My Places 1 saved place Create a new list Import saved places Export all saved places
+- Saved: Navigate up Saved places Search Sort… Home Home Tap to set Work Work Tap to set Lists Hide all ✓ My Places 1 saved place Create a new list
 - Settings › Plenty Connect: opened
 - Settings › Sharing lists: opened
 - Settings › Your data: opened
@@ -29,15 +38,17 @@ None found.
 - reinstalled: tapped “I agree, carry on”
 - reinstalled: tapped “Yes, use Plenty Connect”
 - reinstalled: tapped “Download”
-- uninstalled and installed again: {"devices": [["Old Pixel", "dev_wTZuU3Rd.", "removed", null], ["Work phone", "dev_q4tgGKzv.", "on", null], ["Google sdk_gphone64_x86_64", "dev_R2FjM32f.", "removed", "dev_XE79z_LUzNpL"], ["Google sdk_gphone64_x86_64", "dev_XE79z_LU.", "on", null]], "records": {"places": {"dev_XE79z_LU.": 2, "dev_q4tgGKzv.": 1}, "tracks": {}}}
-- left and joined again: {"devices": [["Old Pixel", "dev_wTZuU3Rd.", "removed", null], ["Work phone", "dev_q4tgGKzv.", "on", null], ["Google sdk_gphone64_x86_64", "dev_R2FjM32f.", "removed", "dev_XE79z_LUzNpL"], ["Google sdk_gphone64_x86_64", "dev_XE79z_LU.", "on", null]], "records": {"places": {"dev_XE79z_LU.": 2, "dev_q4tgGKzv.": 1}, "tracks": {}}}
+- reinstalled: tapped “Download”
+- reinstalled: tapped “OK”
+- uninstalled and installed again: {"devices": [["Old Pixel", "dev_BQKiixpu.", "removed", null], ["Work phone", "dev_SaLbh0rt.", "on", null], ["Google sdk_gphone64_x86_64", "dev_IZh0vQDy.", "removed", "dev_aN_GXXRrf6P9"], ["Google sdk_gphone64_x86_64", "dev_aN_GXXRr.", "on", null]], "records": {"places": {"dev_SaLbh0rt.": 1, "dev_aN_GXXRr.": 2}, "tracks": {}}}
+- left and joined again: {"devices": [["Old Pixel", "dev_BQKiixpu.", "removed", null], ["Work phone", "dev_SaLbh0rt.", "on", null], ["Google sdk_gphone64_x86_64", "dev_IZh0vQDy.", "removed", "dev_aN_GXXRrf6P9"], ["Google sdk_gphone64_x86_64", "dev_aN_GXXRr.", "on", null]], "records": {"places": {"dev_SaLbh0rt.": 1, "dev_aN_GXXRr.": 2}, "tracks": {}}}
 
 ## Plenty's log (sync, restore, the engine)
 
 ```
 --------- beginning of main
-12-05 08:42:20.023  6972  7803 I PlentyMapsSync: Your own places back: 1, couldn't: 0
-12-05 08:46:51.840  9240  9894 I PlentyMapsSync: Your own places back: 2, couldn't: 0
+12-05 12:23:51.482  6718  7444 I PlentyMapsSync: Your own places back: 1, couldn't: 0
+12-05 12:32:44.051 11399 12065 I PlentyMapsSync: Your own places back: 2, couldn't: 0
 
 ```
 # The test household
@@ -56,5 +67,5 @@ None found.
 ## Server log
 ```
 plenty-connect: not set up yet. Open the web page and use this setup code: TEST-HOUS-EHLD
-Plenty Connect 0.16.0 on port 8787, data in /tmp/household-0vTzmc
+Plenty Connect 0.16.0 on port 8787, data in /tmp/household-s66JzS
 ```

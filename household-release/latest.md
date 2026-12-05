@@ -1,19 +1,15 @@
 # household-release: success
 
-- commit: 3618de38b781fc076ac7bb6f73077a982b9609d0
-- ref: main
-- run: https://github.com/plentysoftware/plenty-maps/actions/runs/47495649569
-- time: 2026-12-05T08:50:18Z
+- commit: 89c9a6a6c96551267f1638c4c687ee599d5abeb0
+- ref: round/0.10.0
+- run: https://github.com/plentysoftware/plenty-maps/actions/runs/47516940249
+- time: 2026-12-05T12:42:34Z
 
 ## Errors
 ```
 ```
 ## End of the log
 ```
-w: file:///home/runner/work/plenty-maps/plenty-maps/.household/plenty-connect/android/plenty-apps/commons/src/main/kotlin/org/fossify/commons/helpers/SimpleContactsHelper.kt:333:38 'fun getDrawable(p0: Int): Drawable!' is deprecated. Deprecated in Java.
-w: file:///home/runner/work/plenty-maps/plenty-maps/.household/plenty-connect/android/plenty-apps/commons/src/main/kotlin/org/fossify/commons/helpers/SimpleContactsHelper.kt:385:22 'fun into(p0: Int, p1: Int): FutureTarget<Bitmap!>!' is deprecated. Deprecated in Java.
-w: file:///home/runner/work/plenty-maps/plenty-maps/.household/plenty-connect/android/plenty-apps/commons/src/main/kotlin/org/fossify/commons/helpers/VcfExporter.kt:141:25 'class Im : Any, ContactsContract.CommonDataKinds.CommonColumns, ContactsContract.DataColumnsWithJoins' is deprecated. Deprecated in Java.
-w: file:///home/runner/work/plenty-maps/plenty-maps/.household/plenty-connect/android/plenty-apps/commons/src/main/kotlin/org/fossify/commons/helpers/VcfExporter.kt:141:28 'static field PROTOCOL_AIM: Int' is deprecated. Deprecated in Java.
 w: file:///home/runner/work/plenty-maps/plenty-maps/.household/plenty-connect/android/plenty-apps/commons/src/main/kotlin/org/fossify/commons/helpers/VcfExporter.kt:142:25 'class Im : Any, ContactsContract.CommonDataKinds.CommonColumns, ContactsContract.DataColumnsWithJoins' is deprecated. Deprecated in Java.
 w: file:///home/runner/work/plenty-maps/plenty-maps/.household/plenty-connect/android/plenty-apps/commons/src/main/kotlin/org/fossify/commons/helpers/VcfExporter.kt:142:28 'static field PROTOCOL_YAHOO: Int' is deprecated. Deprecated in Java.
 w: file:///home/runner/work/plenty-maps/plenty-maps/.household/plenty-connect/android/plenty-apps/commons/src/main/kotlin/org/fossify/commons/helpers/VcfExporter.kt:143:25 'class Im : Any, ContactsContract.CommonDataKinds.CommonColumns, ContactsContract.DataColumnsWithJoins' is deprecated. Deprecated in Java.
@@ -61,8 +57,8 @@ w: file:///home/runner/work/plenty-maps/plenty-maps/.household/plenty-connect/an
 > Task :plenty-apps:commons:compileReleaseJavaWithJavac
 > Task :plenty-apps:commons:mergeReleaseGeneratedProguardFiles
 > Task :plenty-apps:commons:exportReleaseConsumerProguardFiles
-> Task :plenty-apps:commons:compressReleaseJavaRes
 > Task :plenty-apps:commons:bundleLibCompileToJarRelease
+> Task :plenty-apps:commons:compressReleaseJavaRes
 > Task :plenty-apps:commons:bundleLibRuntimeToJarRelease
 
 > Task :app:compileFossReleaseKotlin
@@ -74,13 +70,13 @@ w: file:///home/runner/work/plenty-maps/plenty-maps/.household/plenty-connect/an
 > Task :app:mergeFossReleaseJavaResource
 > Task :app:expandFossReleaseArtProfileWildcards
 > Task :app:minifyFossReleaseWithR8
-> Task :app:compileFossReleaseArtProfile
 > Task :app:convertShrunkResourcesToBinaryFossRelease
+> Task :app:compileFossReleaseArtProfile
 > Task :app:optimizeFossReleaseResources
 > Task :app:packageFossRelease
 > Task :app:createFossReleaseApkListingFileRedirect
 > Task :app:assembleFossRelease
-gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run_2-1796459606576.json
+gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run_2-1796472935281.json
 
 [Incubating] Problems report is available at: file:///home/runner/work/plenty-maps/plenty-maps/.household/plenty-connect/android/build/reports/problems/problems-report.html
 
@@ -90,7 +86,7 @@ You can use '--warning-mode all' to show the individual deprecation warnings and
 
 For more on this, please refer to https://docs.gradle.org/9.8.2/userguide/command_line_interface.html#sec:command_line_warnings in the Gradle documentation.
 
-BUILD SUCCESSFUL in 3m 58s
+BUILD SUCCESSFUL in 3m 23s
 69 actionable tasks: 69 executed
 Consider enabling configuration cache to speed up this build: https://docs.gradle.org/9.8.2/userguide/configuration_cache_enabling.html
 ## Plenty Connect app first
@@ -103,14 +99,16 @@ Consider enabling configuration cache to speed up this build: https://docs.gradl
 - first install: tapped “I agree, carry on”
 - first install: tapped “Yes, use Plenty Connect”
 - first install: tapped “Download”
+- first install: tapped “Download”
+- first install: tapped “OK”
 
 ## Scenarios (checked on the server)
 
-- first install, after the Plenty Connect app: {"devices": [["Old Pixel", "dev_wTZuU3Rd.", "removed", null], ["Work phone", "dev_q4tgGKzv.", "on", null], ["Google sdk_gphone64_x86_64", "dev_R2FjM32f.", "on", null]], "records": {"places": {"dev_R2FjM32f.": 2, "dev_q4tgGKzv.": 1}, "tracks": {}}}
+- first install, after the Plenty Connect app: {"devices": [["Old Pixel", "dev_BQKiixpu.", "removed", null], ["Work phone", "dev_SaLbh0rt.", "on", null], ["Google sdk_gphone64_x86_64", "dev_IZh0vQDy.", "on", null]], "records": {"places": {"dev_IZh0vQDy.": 2, "dev_SaLbh0rt.": 1}, "tracks": {}}}
 
 ## Joined: the screens
 
-- Saved: Navigate up Saved places Search Sort… Home Home Tap to set Work Work Tap to set Lists Hide all ✓ My Places 1 saved place Create a new list Import saved places Export all saved places
+- Saved: Navigate up Saved places Search Sort… Home Home Tap to set Work Work Tap to set Lists Hide all ✓ My Places 1 saved place Create a new list
 - Settings › Plenty Connect: opened
 - Settings › Sharing lists: opened
 - Settings › Your data: opened
@@ -118,16 +116,18 @@ Consider enabling configuration cache to speed up this build: https://docs.gradl
 - reinstalled: tapped “I agree, carry on”
 - reinstalled: tapped “Yes, use Plenty Connect”
 - reinstalled: tapped “Download”
-- uninstalled and installed again: {"devices": [["Old Pixel", "dev_wTZuU3Rd.", "removed", null], ["Work phone", "dev_q4tgGKzv.", "on", null], ["Google sdk_gphone64_x86_64", "dev_R2FjM32f.", "removed", "dev_XE79z_LUzNpL"], ["Google sdk_gphone64_x86_64", "dev_XE79z_LU.", "on", null]], "records": {"places": {"dev_XE79z_LU.": 2, "dev_q4tgGKzv.": 1}, "tracks": {}}}
-- left and joined again: {"devices": [["Old Pixel", "dev_wTZuU3Rd.", "removed", null], ["Work phone", "dev_q4tgGKzv.", "on", null], ["Google sdk_gphone64_x86_64", "dev_R2FjM32f.", "removed", "dev_XE79z_LUzNpL"], ["Google sdk_gphone64_x86_64", "dev_XE79z_LU.", "on", null]], "records": {"places": {"dev_XE79z_LU.": 2, "dev_q4tgGKzv.": 1}, "tracks": {}}}
+- reinstalled: tapped “Download”
+- reinstalled: tapped “OK”
+- uninstalled and installed again: {"devices": [["Old Pixel", "dev_BQKiixpu.", "removed", null], ["Work phone", "dev_SaLbh0rt.", "on", null], ["Google sdk_gphone64_x86_64", "dev_IZh0vQDy.", "removed", "dev_aN_GXXRrf6P9"], ["Google sdk_gphone64_x86_64", "dev_aN_GXXRr.", "on", null]], "records": {"places": {"dev_SaLbh0rt.": 1, "dev_aN_GXXRr.": 2}, "tracks": {}}}
+- left and joined again: {"devices": [["Old Pixel", "dev_BQKiixpu.", "removed", null], ["Work phone", "dev_SaLbh0rt.", "on", null], ["Google sdk_gphone64_x86_64", "dev_IZh0vQDy.", "removed", "dev_aN_GXXRrf6P9"], ["Google sdk_gphone64_x86_64", "dev_aN_GXXRr.", "on", null]], "records": {"places": {"dev_SaLbh0rt.": 1, "dev_aN_GXXRr.": 2}, "tracks": {}}}
 
 ## Plenty's log (sync, restore, the engine)
 
 ```
 --------- beginning of main
-12-05 08:42:20.023  6972  7803 I PlentyMapsSync: Your own places back: 1, couldn't: 0
-12-05 08:46:51.840  9240  9894 I PlentyMapsSync: Your own places back: 2, couldn't: 0
+12-05 12:23:51.482  6718  7444 I PlentyMapsSync: Your own places back: 1, couldn't: 0
+12-05 12:32:44.051 11399 12065 I PlentyMapsSync: Your own places back: 2, couldn't: 0
 
 ```
-0 problems
+8 problems
 ```
