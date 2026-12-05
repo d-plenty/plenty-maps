@@ -172,18 +172,6 @@ distributionUrl=https://services.gradle.org/distributions/gradle-9.8.2-bin.zip
    with an older version. However, you may simply not be aware that a more
    recent version is available, and that is what this lint check helps find.
 
-/home/runner/work/plenty-maps/plenty-maps/app/build.gradle.kts:172: Warning: A newer version of org.jetbrains.kotlinx:kotlinx-serialization-json than 1.11.0 is available: 1.13.0 [NewerVersionAvailable]
-    implementation("org.jetbrains.kotlinx:kotlinx-serialization-json:1.11.0") // Plenty Connect records
-                   ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-
-   Explanation for issues of type "NewerVersionAvailable":
-   This detector checks with a central repository to see if there are newer
-   versions available for the dependencies used by this project. This is
-   similar to the GradleDependency check, which checks for newer versions
-   available in the Android SDK tools and libraries, but this works with any
-   MavenCentral dependency, and connects to the library every time, which
-   makes it more flexible but also much slower.
-
 /home/runner/work/plenty-maps/plenty-maps/app/src/main/java/app/organicmaps/car/CarAppService.java:40: Warning: The resource @array/hosts_allowlist_sample is marked as private in androidx.car.app:app:1.7.0 [PrivateResource]
         .addAllowedHosts(androidx.car.app.R.array.hosts_allowlist_sample)
                          ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
@@ -1961,4 +1949,4 @@ distributionUrl=https://services.gradle.org/distributions/gradle-9.8.2-bin.zip
    the left bitmask. Therefore, you can use gravity="start" rather than
    gravity="left|start".)
 
-1 error, 488 warnings
+1 error, 487 warnings
