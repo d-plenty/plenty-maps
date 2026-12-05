@@ -364,6 +364,7 @@ anyone to check, and built to keep working for years without anyone's cloud.
 | <img src="https://apps.plentysoftware.org/brand/icons/warranty.svg" width="40" alt=""> | [**Plenty Warranty**](https://apps.plentysoftware.org/warranty/) | Keep the receipt. Plenty does. |
 | <img src="https://apps.plentysoftware.org/brand/icons/gallery.svg" width="40" alt=""> | [**Plenty Gallery**](https://apps.plentysoftware.org/gallery/) | Plenty of memories, all yours. |
 | <img src="https://apps.plentysoftware.org/brand/icons/mail.svg" width="40" alt=""> | [**Plenty Mail**](https://apps.plentysoftware.org/mail/) | Plenty of mail, sealed and sent. |
+| <img src="https://apps.plentysoftware.org/brand/icons/plants.svg" width="40" alt=""> | [**Plenty Plants**](https://apps.plentysoftware.org/plants/) | Know your plants. Keep them happy. |
 | <img src="https://apps.plentysoftware.org/brand/icons/connect.svg" width="40" alt=""> | [**Plenty Connect**](https://apps.plentysoftware.org/connect/) | The household server they can all sync with (optional). |
 
 All built on [plenty-apps](https://github.com/plentysoftware/plenty-apps), the shared code that gives them one look, the same settings and
