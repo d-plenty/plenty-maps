@@ -250,8 +250,7 @@ class MapsPages(private val a: Activity, private val redraw: () -> Unit) {
                         if (t == NetworkPolicy.Type.NOT_TODAY || t == NetworkPolicy.Type.TODAY) NetworkPolicy.Type.ASK.name else t.name
                     },
                     set = { v -> Config.setUseMobileDataSettings(NetworkPolicy.Type.valueOf(v)) }),
-                SettingsRow.Page(s(R.string.maps_storage), CR.drawable.plenty_ic_archive, STORAGE, summary = { storageNow() },
-                    info = s(R.string.pm_offline_storage_info)),
+                SettingsRow.Page(s(R.string.maps_storage), CR.drawable.plenty_ic_archive, STORAGE, summary = { storageNow() }),
             )),
         )
     )
