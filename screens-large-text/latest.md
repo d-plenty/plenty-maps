@@ -1,9 +1,9 @@
 # screens-large-text: cancelled
 
-- commit: 7aa59986de7e38dd9ebe9d51863136e8b6436fef
+- commit: b2e09b54ce7eb268ebfda811744e69f8f5ef055a
 - ref: round/0.10.0
-- run: https://github.com/plentysoftware/plenty-maps/actions/runs/47544442825
-- time: 2026-12-05T18:42:58Z
+- run: https://github.com/plentysoftware/plenty-maps/actions/runs/47555334493
+- time: 2026-12-05T20:36:51Z
 
 ## Errors
 ```
