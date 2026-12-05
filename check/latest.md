@@ -1,9 +1,9 @@
 # check: success
 
-- commit: b2e09b54ce7eb268ebfda811744e69f8f5ef055a
+- commit: 083ee005792ae37286c67935a6609e09d73a5488
 - ref: round/0.10.0
-- run: https://github.com/plentysoftware/plenty-maps/actions/runs/47555334435
-- time: 2026-12-05T18:52:30Z
+- run: https://github.com/plentysoftware/plenty-maps/actions/runs/47566420496
+- time: 2026-12-05T20:46:48Z
 
 ## Errors
 ```
@@ -83,8 +83,8 @@ w: file:///home/runner/work/plenty-maps/plenty-maps/plenty-apps/commons/src/main
 
 > Task :plenty-apps:commons:compileDebugJavaWithJavac
 > Task :plenty-apps:commons:compressDebugJavaRes FROM-CACHE
-> Task :plenty-apps:commons:bundleLibRuntimeToJarDebug
 > Task :plenty-apps:commons:bundleLibCompileToJarDebug
+> Task :plenty-apps:commons:bundleLibRuntimeToJarDebug
 
 > Task :app:compileDebugKotlin
 w: file:///home/runner/work/plenty-maps/plenty-maps/app/src/main/java/org/plentysoftware/maps/PlentyAlertBuilder.kt:36:18 This declaration overrides a deprecated member but is not marked as deprecated itself. Add the '@Deprecated' annotation or suppress the diagnostic.
@@ -99,8 +99,8 @@ Note: Some input files use or override a deprecated API.
 Note: Recompile with -Xlint:deprecation for details.
 
 > Task :app:compressDebugJavaRes
-> Task :app:bundleDebugClassesToCompileJar
 > Task :app:bundleDebugClassesToRuntimeJar
+> Task :app:bundleDebugClassesToCompileJar
 > Task :app:compileDebugUnitTestKotlin NO-SOURCE
 
 > Task :app:compileDebugUnitTestJavaWithJavac
@@ -117,7 +117,7 @@ Wrote HTML report to file:///home/runner/work/plenty-maps/plenty-maps/app/build/
 Wrote SARIF report to file:///home/runner/work/plenty-maps/plenty-maps/app/build/reports/lint-results-release.sarif
 
 > Task :app:lintRelease
-gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run_6-1796496513316.json
+gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run_6-1796503381463.json
 
 [Incubating] Problems report is available at: file:///home/runner/work/plenty-maps/plenty-maps/build/reports/problems/problems-report.html
 
@@ -127,7 +127,7 @@ You can use '--warning-mode all' to show the individual deprecation warnings and
 
 For more on this, please refer to https://docs.gradle.org/9.8.2/userguide/command_line_interface.html#sec:command_line_warnings in the Gradle documentation.
 
-BUILD SUCCESSFUL in 3m 55s
+BUILD SUCCESSFUL in 3m 44s
 148 actionable tasks: 96 executed, 52 from cache
 Consider enabling configuration cache to speed up this build: https://docs.gradle.org/9.8.2/userguide/configuration_cache_enabling.html
 ```
