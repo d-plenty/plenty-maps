@@ -283,6 +283,10 @@ def name_of(route):
 
 def main():
     apk, out = sys.argv[1], sys.argv[2]
+    # No animations on the test phone: Android can't read the screen while something's moving, which made buttons
+    # that were plainly there (Directions on the place card) look missing
+    for k in ("window_animation_scale", "transition_animation_scale", "animator_duration_scale"):
+        shell(f"settings put global {k} 0")
     os.makedirs(out, exist_ok=True)
     report = []
 
@@ -544,7 +548,12 @@ def main():
                 shot(f"{out}/{tag}-place-full.png")
                 swipe(0.5, 0.25, 0.5, 0.62, 600)
                 time.sleep(2)
-                found_dir = tap_text("Directions", wait=5)
+                found_dir = False
+                for attempt in range(3):
+                    found_dir = tap_text("Directions", wait=5)
+                    if found_dir:
+                        break
+                    time.sleep(3)  # the map settling, so the screen can be read
                 if not found_dir:
                     swipe(0.5, 0.45, 0.5, 0.9, 600)
                     time.sleep(2)
@@ -681,7 +690,8 @@ def main():
         def explore(name, opener, limit=14):
             slug = re.sub(r"[^a-z0-9]+", "-", name.lower())[:24]
             if not opener():
-                say(f"- {name}: **couldn't open**")
+                shot(f"{out}/7-{slug}-could-not-open.png")
+                say(f"- {name}: **couldn't open** (see 7-{slug}-could-not-open.png)")
                 PROBLEMS.append(f"Couldn't open: {name}")
                 return
             shot(f"{out}/7-{slug}.png")
