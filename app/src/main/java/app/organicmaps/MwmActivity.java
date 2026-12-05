@@ -1230,6 +1230,8 @@ public class MwmActivity extends BaseMwmFragmentActivity
     // Plenty: saved places with Plenty Connect (when joined; at most every 15 minutes)
     org.plentysoftware.maps.PlentyMapsSync.INSTANCE.maybeSync(this, false, null);
     org.plentysoftware.bin.PlentyBin.INSTANCE.tellIfPending(this);
+    // Plenty: a place found from a contact's address in search: offer to keep it in a list
+    org.plentysoftware.maps.PlentyContactSave.showPending(this);
     // Plenty: downloaded maps update by themselves, if you've chosen that (Settings › Offline maps)
     org.plentysoftware.maps.PlentyMapUpdates.maybeUpdate(this);
     ThemeSwitcher.INSTANCE.restart(mMapController.isRenderingActive());

@@ -30,6 +30,9 @@ class MapsSettingsActivity : BaseSimpleActivity() {
     private lateinit var screen: PlentySettingsScreen
     private val pages by lazy { MapsPages(this) { screen.draw() } }
 
+    /** Import and Export all saved places (its file pickers are set up as the screen is made). */
+    private val placesFiles = PlentyPlacesFiles(this)
+
     override fun onCreate(savedInstanceState: Bundle?) {
         // Plenty: Android can bring Settings back on its own after closing the app in the background, without the
         // map. Its pages read the map's settings and your lists, so the map engine starts first.
@@ -144,19 +147,28 @@ class MapsSettingsActivity : BaseSimpleActivity() {
                 SettingsRow.Page(s(R.string.pm_settings_tinker), org.fossify.commons.R.drawable.plenty_ic_key, MapsPages.TINKER),
             ),
             dataPage = DATA,
-            helpUrl = "$REPO#readme",
+            helpUrl = "$REPO#help",
             aboutPage = ABOUT,
         )
     }
 
-    /** Your data: Move your data and Export everything (the same in every app), then Maps' own saved places. */
+    /**
+     * Your data: Move your data and Export everything (the same in every app), then Maps' own saved places: import
+     * and export them as files (these were at the bottom of Saved), and restore from a backup.
+     */
     private fun data() = SharedPages.yourData(this, listOf(
         SettingsSection(s(R.string.pm_data_places), listOf(
-            SettingsRow.Action(s(R.string.pm_data_lists), s(R.string.pm_data_lists_info), icon = org.fossify.commons.R.drawable.plenty_ic_archive) { a ->
-                a.startActivity(Intent(a, app.organicmaps.bookmarks.BookmarkCategoriesActivity::class.java))
+            SettingsRow.Action(s(R.string.pm_data_import), s(R.string.pm_data_import_info), icon = org.fossify.commons.R.drawable.plenty_ic_import) {
+                placesFiles.askImport()
+            },
+            SettingsRow.Action(s(R.string.pm_data_export), s(R.string.pm_data_export_info), icon = org.fossify.commons.R.drawable.plenty_ic_send) {
+                placesFiles.exportAll()
             },
             SettingsRow.Action(s(R.string.plenty_restore_title), s(R.string.pm_data_restore_info), icon = org.fossify.commons.R.drawable.plenty_ic_backup) { a ->
                 a.startActivity(Intent(a, PlentyRestoreActivity::class.java))
+            },
+            SettingsRow.Action(s(R.string.pm_data_open_saved), s(R.string.pm_data_open_saved_info), icon = org.fossify.commons.R.drawable.plenty_ic_archive) { a ->
+                a.startActivity(Intent(a, app.organicmaps.bookmarks.BookmarkCategoriesActivity::class.java))
             },
         )),
     ), id = DATA)
@@ -201,6 +213,9 @@ class MapsSettingsActivity : BaseSimpleActivity() {
             SettingsSection(
                 null, listOf(
                     SettingsRow.Action(s(R.string.pm_version), value = { BuildConfig.VERSION_NAME }) {},
+                    SettingsRow.Action(s(R.string.pm_whats_new), s(R.string.pm_whats_new_info)) {
+                        open(it, "$REPO/releases/tag/v" + BuildConfig.VERSION_NAME.substringBefore("-"))
+                    },
                     SettingsRow.Action(s(R.string.pm_licence), value = { "GPL-3.0" }) { open(it, "$REPO/blob/main/LICENSE") },
                     SettingsRow.Action(s(R.string.pm_source), value = { REPO.removePrefix("https://") }) { open(it, REPO) },
                     SettingsRow.Action(s(R.string.pm_privacy_policy)) { open(it, PlentyMaps.PRIVACY_URL) },

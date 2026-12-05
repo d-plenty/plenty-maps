@@ -205,22 +205,16 @@ public class BookmarkCategoriesAdapter extends BaseBookmarkCategoryAdapter<Recyc
      * - TYPE_ACTION_HEADER              = 0
      * - TYPE_CATEGORY_ITEM 0            = 1
      * - TYPE_CATEGORY_ITEM n            = n + 1
-     * - TYPE_ACTION_ADD                 = count - 3
-     * - TYPE_ACTION_IMPORT              = count - 2
-     * - TYPE_ACTION_EXPORT_ALL_AS_KMZ   = count - 1
+     * - TYPE_ACTION_ADD                 = count - 1
+     *
+     * Plenty: Import and Export all are in Settings › Your data, with the rest of what's done with your data.
      */
 
     if (position == 0)
       return TYPE_ACTION_HEADER;
 
-    if (position == getItemCount() - 3)
-      return TYPE_ACTION_ADD;
-
-    if (position == getItemCount() - 2)
-      return TYPE_ACTION_IMPORT;
-
     if (position == getItemCount() - 1)
-      return TYPE_ACTION_EXPORT_ALL_AS_KMZ;
+      return TYPE_ACTION_ADD;
 
     return TYPE_CATEGORY_ITEM;
   }
@@ -241,7 +235,7 @@ public class BookmarkCategoriesAdapter extends BaseBookmarkCategoryAdapter<Recyc
     int count = super.getItemCount();
     if (count == 0)
       return 0;
-    return 1 /* header */ + count + 1 /* add button */ + 1 /* import button */ + 1 /* export button */;
+    return 1 /* header */ + count + 1 /* add button */;
   }
 
   void onItemMove(int fromAdapterPosition, int toAdapterPosition)

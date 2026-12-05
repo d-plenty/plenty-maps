@@ -117,6 +117,27 @@ The map is OpenStreetMap, which anyone can fix: edit it at [openstreetmap.org](h
 
 </details>
 
+<details>
+<summary><b>How do I get directions to a friend's house?</b></summary>
+
+Tap the search bar, then **Contact's address** and pick them. Plenty Maps searches their address; pick the right place and it offers to save it in one of your lists under their name, so it's there next time.
+
+</details>
+
+<details>
+<summary><b>How do I bring in places from another app, or save them all to a file?</b></summary>
+
+Settings › Your data › **Import saved places** takes a KML, KMZ or GPX file, or a whole folder of them. **Export all saved places** puts every list and track in one file.
+
+</details>
+
+<details>
+<summary><b>Why does my location take a moment?</b></summary>
+
+Plenty Maps shows where your phone last was straight away, then moves the dot once the GPS has a fresh fix (quickest outdoors). If you'd like it faster indoors and your phone has Google Play services, turn on Settings › Privacy and security › Map privacy › **Faster location with Google Play services**. It's off by default because it may send nearby Wi-Fi and mobile towers to Google.
+
+</details>
+
 ### Every Plenty app
 
 The same in every app, so you only learn it once. Also on [the help page](https://apps.plentysoftware.org/help/).

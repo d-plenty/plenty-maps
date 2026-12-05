@@ -18,6 +18,15 @@ import app.organicmaps.sdk.util.PowerManagment
 import app.organicmaps.settings.SettingsActivity
 import app.organicmaps.util.ThemeSwitcher
 import app.organicmaps.util.Utils
+import app.organicmaps.sdk.editor.data.Language
+import app.organicmaps.sdk.Router
+import app.organicmaps.sdk.settings.MapLanguageCode
+import app.organicmaps.sdk.settings.RoadType
+import app.organicmaps.sdk.settings.StoragePathManager
+import app.organicmaps.sdk.util.StorageUtils
+import app.organicmaps.sdk.util.concurrency.ThreadPool
+import app.organicmaps.sdk.util.concurrency.UiThread
+import app.organicmaps.sdk.util.log.LogsManager
 import org.plentysoftware.settings.SettingsPage
 import org.plentysoftware.settings.SettingsRow
 import org.plentysoftware.settings.SettingsSection
@@ -52,6 +61,8 @@ class MapsPages(private val a: Activity, private val redraw: () -> Unit) {
         BATTERY -> battery()
         MORE -> more()
         TINKER -> tinker()
+        AVOID -> avoid()
+        STORAGE -> storage()
         else -> null
     }
 
@@ -60,9 +71,9 @@ class MapsPages(private val a: Activity, private val redraw: () -> Unit) {
     private fun navigation() = SettingsPage(
         NAVIGATION, s(R.string.pm_settings_navigation), CR.drawable.plenty_ic_send, s(R.string.pm_settings_navigation_info), listOf(
             SettingsSection(s(R.string.pm_nav_route), listOf(
-                SettingsRow.Action(s(R.string.routing_options_title), s(R.string.pm_nav_options_info), value = {
-                    s(if (try { RoutingOptions.hasAnyOptions(RoutingController.get().lastRouterType) } catch (_: Throwable) { false }) R.string.pm_nav_avoid_some else R.string.pm_nav_avoid_none)
-                }) { screen("settings.RoutingOptionsFragment", s(R.string.routing_options_title)) },
+                SettingsRow.Page(s(R.string.routing_options_title), R.drawable.plenty_ic_directions, AVOID, summary = {
+                    s(if (avoidsAnything()) R.string.pm_nav_avoid_some else R.string.pm_nav_avoid_none)
+                }),
                 SettingsRow.Toggle(s(R.string.pref_enable_auto_reroute_title), s(R.string.pref_enable_auto_reroute_description),
                     get = { prefs.getBoolean(a.getString(app.organicmaps.sdk.R.string.pref_enable_auto_reroute), true) },
                     set = { on ->
@@ -186,9 +197,10 @@ class MapsPages(private val a: Activity, private val redraw: () -> Unit) {
                     set = { on -> safe { Framework.nativeSetShowBookmarkLabels(on) } }),
             )),
             SettingsSection(s(R.string.pm_look_language), listOf(
-                SettingsRow.Action(s(R.string.change_map_locale), s(R.string.pm_look_map_lang_info)) {
-                    screen("editor.MapLanguagesFragment", s(R.string.change_map_locale))
-                },
+                SettingsRow.Choice(s(R.string.change_map_locale), s(R.string.pm_look_map_lang_info),
+                    options = { mapLanguages() },
+                    get = { try { MapLanguageCode.getMapLanguageCode() } catch (_: Throwable) { Language.AUTO_LANG_CODE } },
+                    set = { code -> safe { MapLanguageCode.setMapLanguageCode(code) } }),
                 SettingsRow.Choice(s(R.string.pref_alt_map_lang_handling),
                     options = {
                         val names = a.resources.getStringArray(R.array.pref_alt_map_lang_handling_options)
@@ -238,9 +250,8 @@ class MapsPages(private val a: Activity, private val redraw: () -> Unit) {
                         if (t == NetworkPolicy.Type.NOT_TODAY || t == NetworkPolicy.Type.TODAY) NetworkPolicy.Type.ASK.name else t.name
                     },
                     set = { v -> Config.setUseMobileDataSettings(NetworkPolicy.Type.valueOf(v)) }),
-                SettingsRow.Action(s(R.string.maps_storage), s(R.string.pm_offline_storage_info)) {
-                    screen("settings.StoragePathFragment", s(R.string.maps_storage))
-                },
+                SettingsRow.Page(s(R.string.maps_storage), CR.drawable.plenty_ic_archive, STORAGE, summary = { storageNow() },
+                    info = s(R.string.pm_offline_storage_info)),
             )),
         )
     )
@@ -272,19 +283,220 @@ class MapsPages(private val a: Activity, private val redraw: () -> Unit) {
                         Config.setSearchHistoryEnabled(on)
                         if (!on) safe { app.organicmaps.sdk.search.SearchRecents.clear() }
                     }),
+                SettingsRow.Toggle(s(R.string.pm_more_google), s(R.string.pm_more_google_info),
+                    get = { Config.useGoogleServices() },
+                    set = { on -> setGoogleLocation(on) },
+                    visible = { googleLocationAvailable() }),
             )),
+            SettingsSection(null, listOf(SettingsRow.Note(s(R.string.pm_more_location_note)))),
         )
     )
 
     private fun tinker() = SettingsPage(
         TINKER, s(R.string.pm_settings_tinker), CR.drawable.plenty_ic_key, s(R.string.pm_settings_tinker_info), listOf(
-            SettingsSection(null, listOf(
-                SettingsRow.Action(s(R.string.pm_tinker_engine), s(R.string.pm_tinker_engine_info)) {
-                    screen("settings.AdvancedSettingsFragment", s(R.string.pm_settings_tinker))
+            SettingsSection(s(R.string.pm_tinker_maps), listOf(
+                SettingsRow.Action(s(R.string.download_resources_custom_url_title), s(R.string.pm_tinker_server_info), value = {
+                    customServer().ifEmpty { s(R.string.pm_tinker_server_default) }
+                }) { act -> editServer(act) },
+            )),
+            SettingsSection(s(R.string.pm_tinker_problems), listOf(
+                SettingsRow.Toggle(s(R.string.enable_logging), s(R.string.pm_tinker_logs_info),
+                    get = { try { LogsManager.INSTANCE.isFileLoggingEnabled() } catch (_: Throwable) { false } },
+                    set = { on ->
+                        val ok = try { LogsManager.INSTANCE.setFileLoggingEnabled(on) } catch (_: Throwable) { false }
+                        if (!ok) Toast.makeText(a, R.string.pm_tinker_logs_failed, Toast.LENGTH_LONG).show()
+                        redraw()
+                    }),
+            )),
+            SettingsSection(s(R.string.pm_tinker_links), listOf(
+                SettingsRow.Action(s(R.string.pref_openexternallinks_title), s(R.string.pm_tinker_links_info),
+                    visible = { Build.VERSION.SDK_INT >= Build.VERSION_CODES.S }) {
+                    safe {
+                        a.startActivity(Intent(android.provider.Settings.ACTION_APP_OPEN_BY_DEFAULT_SETTINGS)
+                            .setData(android.net.Uri.fromParts("package", a.packageName, null)))
+                    }
                 },
             )),
         )
     )
+
+    // ------------------------------------------------------------------ Roads to avoid
+
+    private val avoidRows = listOf(
+        Router.Vehicle to listOf(RoadType.Toll, RoadType.Motorway, RoadType.Ferry, RoadType.Dirty, RoadType.Paved),
+        Router.Bicycle to listOf(RoadType.Ferry, RoadType.Dirty, RoadType.Steps, RoadType.Paved),
+        Router.Pedestrian to listOf(RoadType.Ferry, RoadType.Dirty, RoadType.Steps, RoadType.Paved),
+    )
+
+    private fun avoidsAnything() = try {
+        avoidRows.any { (router, _) -> RoutingOptions.hasAnyOptions(router) }
+    } catch (_: Throwable) {
+        false
+    }
+
+    private fun roadName(t: RoadType) = s(when (t) {
+        RoadType.Toll -> R.string.avoid_tolls
+        RoadType.Motorway -> R.string.avoid_motorways
+        RoadType.Ferry -> R.string.avoid_ferry
+        RoadType.Dirty -> R.string.avoid_unpaved
+        RoadType.Steps -> R.string.avoid_steps
+        else -> R.string.avoid_paved
+    })
+
+    private fun routerName(r: Router) = s(when (r) {
+        Router.Vehicle -> R.string.pm_avoid_driving
+        Router.Bicycle -> R.string.pm_avoid_cycling
+        else -> R.string.pm_avoid_walking
+    })
+
+    private fun avoid() = SettingsPage(
+        AVOID, s(R.string.routing_options_title), R.drawable.plenty_ic_directions, s(R.string.pm_avoid_desc),
+        avoidRows.map { (router, roads) ->
+            SettingsSection(routerName(router), roads.map { road ->
+                SettingsRow.Toggle(roadName(road), info = if (road == RoadType.Dirty || road == RoadType.Paved) s(R.string.pm_avoid_surface_info) else null,
+                    get = { try { RoutingOptions.hasOption(road, router) } catch (_: Throwable) { false } },
+                    set = { on ->
+                        safe {
+                            if (on) {
+                                // Avoiding unpaved and avoiding paved roads can't both be on
+                                if (road == RoadType.Dirty) RoutingOptions.removeOption(RoadType.Paved, router)
+                                if (road == RoadType.Paved) RoutingOptions.removeOption(RoadType.Dirty, router)
+                                RoutingOptions.addOption(road, router)
+                            } else RoutingOptions.removeOption(road, router)
+                        }
+                        redraw()
+                    })
+            })
+        },
+    )
+
+    // ------------------------------------------------------------------ Map language
+
+    /** Automatic, the local names, then the phone's languages, then every other language the map has, A to Z. */
+    private fun mapLanguages(): List<Pair<String, String>> {
+        val all = try {
+            app.organicmaps.sdk.editor.Editor.nativeGetSupportedLanguages(false).toList()
+        } catch (_: Throwable) {
+            emptyList()
+        }
+        val phone = androidx.core.os.ConfigurationCompat.getLocales(a.resources.configuration).let { l ->
+            (0 until l.size()).mapNotNull { l.get(it)?.language }
+        }
+        val first = phone.mapNotNull { code -> all.firstOrNull { it.code == code } }.distinctBy { it.code }
+        val rest = all.filter { l -> first.none { it.code == l.code } }.sortedBy { it.name.lowercase() }
+        return listOf(Language.AUTO_LANG_CODE to s(R.string.auto), Language.DEFAULT_LANG_CODE to s(R.string.pref_maplanguage_local)) +
+            (first + rest).map { it.code to it.name }
+    }
+
+    // ------------------------------------------------------------------ Where maps are kept
+
+    private val storages by lazy { StoragePathManager(a) }
+
+    private fun storageNow(): String? = try {
+        storages.scanAvailableStorages()
+        storages.mStorages.getOrNull(storages.mCurrentStorageIndex)?.mLabel
+    } catch (_: Throwable) {
+        null
+    }
+
+    private fun mapsSize() = try {
+        StorageUtils.getDirSizeRecursively(java.io.File(Framework.nativeGetWritableDir()), StoragePathManager.MOVABLE_FILES_FILTER)
+    } catch (_: Throwable) {
+        0L
+    }
+
+    private fun storage(): SettingsPage {
+        safe { storages.scanAvailableStorages() }
+        val size = mapsSize()
+        val fmt = { n: Long -> android.text.format.Formatter.formatShortFileSize(a, n) }
+        val rows = storages.mStorages.mapIndexed { i, item ->
+            val current = i == storages.mCurrentStorageIndex
+            val fits = item.mFreeSize >= size
+            SettingsRow.Action(
+                title = item.mLabel,
+                info = item.mPath,
+                value = {
+                    when {
+                        current -> s(R.string.pm_storage_in_use)
+                        item.mIsReadonly -> s(R.string.pm_storage_read_only)
+                        else -> a.getString(R.string.pm_storage_free, fmt(item.mFreeSize))
+                    }
+                },
+                icon = if (current) R.drawable.plenty_ic_check else CR.drawable.plenty_ic_archive,
+            ) { act ->
+                when {
+                    current -> {}
+                    item.mIsReadonly -> Toast.makeText(act, R.string.pm_storage_read_only_info, Toast.LENGTH_LONG).show()
+                    !fits -> Toast.makeText(act, act.getString(R.string.pm_storage_too_small, fmt(size)), Toast.LENGTH_LONG).show()
+                    else -> moveMaps(act, storages.mStorages[storages.mCurrentStorageIndex].mPath, item.mPath, item.mLabel)
+                }
+            }
+        }
+        return SettingsPage(
+            STORAGE, s(R.string.maps_storage), CR.drawable.plenty_ic_archive, a.getString(R.string.pm_storage_desc, fmt(size)),
+            listOf(SettingsSection(null, rows.ifEmpty { listOf(SettingsRow.Note(s(R.string.pm_storage_none))) })),
+        )
+    }
+
+    private fun moveMaps(act: Activity, from: String, to: String, label: String) {
+        MapsDialogs.message(act, s(R.string.move_maps), act.getString(R.string.pm_storage_move_q, label), s(R.string.pm_storage_move), {
+            val wait = MapsDialogs.progress(act, s(R.string.wait_several_minutes))
+            ThreadPool.getStorage().execute {
+                val ok = try { StoragePathManager.moveStorage(to, from) } catch (_: Throwable) { false }
+                UiThread.run {
+                    wait.dismiss()
+                    if (ok) {
+                        safe {
+                            Framework.nativeChangeWritableDir(to)
+                            Config.setStoragePath(to)
+                        }
+                    } else {
+                        MapsDialogs.message(act, s(R.string.move_maps_error), s(R.string.pm_storage_move_failed), s(android.R.string.ok), {})
+                    }
+                    redraw()
+                }
+            }
+        }, no = s(android.R.string.cancel))
+    }
+
+    // ------------------------------------------------------------------ Google Play location, your own map server
+
+    private fun googleLocationAvailable() = try {
+        (a.application as app.organicmaps.MwmApplication).locationProviderFactory.isGoogleLocationAvailable(a)
+    } catch (_: Throwable) {
+        false
+    }
+
+    @android.annotation.SuppressLint("MissingPermission")
+    private fun setGoogleLocation(on: Boolean) {
+        if (Config.useGoogleServices() == on) return
+        Config.setUseGoogleService(on)
+        safe {
+            val helper = (a.application as app.organicmaps.MwmApplication).locationHelper
+            if (helper.isActive) {
+                helper.stop()
+                helper.start()
+            }
+        }
+    }
+
+    private fun customServer() = Framework.normalizeServerUrl(prefs.getString(s(R.string.pref_custom_map_download_url), "") ?: "")
+
+    private fun editServer(act: Activity) {
+        MapsDialogs.text(act, s(R.string.download_resources_custom_url_title), s(R.string.download_resources_custom_url_message),
+            customServer(), s(R.string.pm_tinker_server_hint)) { typed ->
+            val url = typed.trim()
+            if (url.isNotEmpty() && !url.startsWith("http://") && !url.startsWith("https://")) {
+                s(R.string.download_resources_custom_url_error_scheme)
+            } else {
+                val normal = Framework.normalizeServerUrl(url)
+                prefs.edit().putString(s(R.string.pref_custom_map_download_url), normal).apply()
+                safe { Framework.applyCustomMapDownloadUrl(a, normal) }
+                redraw()
+                null
+            }
+        }
+    }
 
     companion object {
         const val NAVIGATION = "pm_navigation"
@@ -295,5 +507,7 @@ class MapsPages(private val a: Activity, private val redraw: () -> Unit) {
         const val BATTERY = "pm_battery"
         const val MORE = "pm_more"
         const val TINKER = "pm_tinker"
+        const val AVOID = "pm_avoid"
+        const val STORAGE = "pm_storage"
     }
 }

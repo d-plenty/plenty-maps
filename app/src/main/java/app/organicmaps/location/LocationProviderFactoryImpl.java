@@ -21,15 +21,16 @@ public class LocationProviderFactoryImpl implements LocationProviderFactory
 
   public BaseLocationProvider getProvider(@NonNull Context context, @NonNull BaseLocationProvider.Listener listener)
   {
-    if (isGoogleLocationAvailable(context) && Config.useGoogleServices())
-    {
-      Logger.d(TAG, "Use google provider.");
-      return new GoogleFusedLocationProvider(context, listener);
-    }
-    else
-    {
+    // Plenty Maps: either way, the last known location shows straight away while the live one comes. Which live
+    // provider is decided at every start, so the "Use Google Play services" setting works without a restart.
+    return new QuickStartLocationProvider(context, listener, live -> {
+      if (isGoogleLocationAvailable(context) && Config.useGoogleServices())
+      {
+        Logger.d(TAG, "Use google provider.");
+        return new GoogleFusedLocationProvider(context, live);
+      }
       Logger.d(TAG, "Use native provider");
-      return new AndroidNativeProvider(context, listener);
-    }
+      return new AndroidNativeProvider(context, live);
+    });
   }
 }

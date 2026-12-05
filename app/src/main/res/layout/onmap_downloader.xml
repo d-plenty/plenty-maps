@@ -1,4 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
+<!-- Plenty: a wider card with a bold title and a lighter line under it, like the rest of Plenty Maps -->
 <ScrollView
   xmlns:android="http://schemas.android.com/apk/res/android"
   xmlns:app="http://schemas.android.com/apk/res-auto"
@@ -12,6 +13,7 @@
     android:layout_height="wrap_content"
     android:orientation="vertical"
     android:padding="20dp"
+    android:minWidth="280dp"
     android:elevation="6dp"
     android:clipToPadding="false"
     android:clipChildren="false"
@@ -29,17 +31,18 @@
           android:layout_marginBottom="@dimen/margin_eighth"
           android:gravity="center_horizontal"
           android:textStyle="bold"
-          android:textAppearance="?android:attr/textAppearanceLarge"
+          android:textSize="20sp"
           android:text="@string/offline_explanation_title"/>
       <com.google.android.material.textview.MaterialTextView
           android:layout_width="wrap_content"
           android:layout_height="wrap_content"
-          android:maxWidth="212dp"
+          android:maxWidth="280dp"
           android:layout_marginBottom="@dimen/margin_eighth"
           android:gravity="center_horizontal"
           android:layout_gravity="center"
           android:textStyle="normal"
-          android:textAppearance="@style/MwmTextAppearance.Body1"
+          android:alpha="0.8"
+          android:textAppearance="@style/MwmTextAppearance.Body2"
           android:text="@string/offline_explanation_text"/>
       <com.google.android.material.divider.MaterialDivider
           android:layout_width="match_parent"
@@ -59,10 +62,9 @@
       android:id="@+id/downloader_title"
       android:layout_width="wrap_content"
       android:layout_height="wrap_content"
-      android:maxWidth="212dp"
-      android:textAppearance="?android:attr/textAppearanceLarge"
-      android:fontFamily="@string/robotoMedium"
-      android:textStyle="normal"
+      android:maxWidth="280dp"
+      android:textSize="20sp"
+      android:textStyle="bold"
       android:gravity="center_horizontal"
       tools:text="Some name very loooooooooong name"/>
     <com.google.android.material.textview.MaterialTextView

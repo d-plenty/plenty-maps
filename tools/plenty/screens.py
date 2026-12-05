@@ -186,6 +186,22 @@ def signature(root):
     return parts
 
 
+# Settings pages whose rows are opened one by one (each row's screen or dialog is photographed).
+DEEP_PAGES = ["Navigation", "Map look", "Offline maps and storage", "Map privacy", "Map engine", "Your data", "About"]
+
+# CoMaps' own screens that Plenty has replaced with its own pages: landing on one from Settings means a row still
+# opens the old look.
+OLD_SCREENS = ("app.organicmaps.settings.SettingsActivity",)
+
+
+def old_look(where):
+    _, act = top_package()
+    if any(act == o or act.endswith(o.replace("app.organicmaps", "")) for o in OLD_SCREENS):
+        PROBLEMS.append(f"Still CoMaps' old settings screen: {where}")
+        return True
+    return False
+
+
 def top_package():
     out = shell("dumpsys window | grep -E 'mCurrentFocus|mFocusedApp' | head -2")
     m = re.search(r"([a-zA-Z0-9_.]+)/([a-zA-Z0-9_.$]+)", out)
@@ -404,6 +420,51 @@ def main():
         say("- settings: **couldn't open**")
     say()
 
+    # ---- Inside each Settings page: every row that opens something, and whether it's still CoMaps' old look ----
+    say("## Inside Settings pages")
+    for page in DEEP_PAGES:
+        to_map()
+        if not (tap_text("Menu", wait=2) and tap_text("Settings", wait=3)):
+            say("- **couldn't open Settings**")
+            break
+        found = False
+        for _ in range(4):
+            if tap_text(page, wait=2):
+                found = True
+                break
+            swipe(0.5, 0.75, 0.5, 0.35)
+            time.sleep(1)
+        if not found:
+            say(f"- {page}: **not found**")
+            PROBLEMS.append(f"Settings page not found: {page}")
+            continue
+        slug = re.sub(r"[^a-z0-9]+", "-", page.lower())[:24]
+        shot(f"{out}/6-{slug}.png")
+        say(f"- {page}")
+        old_look(page)
+        r = dump()
+        # rows that open something (not switches: flipping them would change the test phone's settings)
+        rows = [label(n) for n in nodes(r) if n.get("package") == PKG and n.get("clickable") == "true" and label(n)
+                and not any(c.get("checkable") == "true" for c in n.iter())]
+        for k, row in enumerate(dict.fromkeys(rows)):
+            if SKIP.search(row) or row.lower() in ("back", "navigate up", "search", "search settings") or row == page:
+                continue
+            if not tap_text(row, wait=2):
+                continue
+            pkg, act = top_package()
+            shot(f"{out}/6-{slug}-{k + 1:02d}.png")
+            say(f"  - {row}" + ("" if pkg == PKG else f" (opens {pkg})"))
+            if note_crash(f"settings › {page} › {row}"):
+                break
+            old_look(f"{page} › {row}")
+            # a dialog closes with Back; a page or another app goes back the same way
+            shell("input keyevent KEYCODE_BACK")
+            time.sleep(1.5)
+            if top_package()[0] != PKG:
+                shell("input keyevent KEYCODE_BACK")
+                time.sleep(1.5)
+    say()
+
     # ---- A place, directions, maps to download, layers (light, then dark) ----
     for mode in ("light", "dark"):
         say(f"## More screens ({mode})")
@@ -428,6 +489,12 @@ def main():
         to_map()
         if tap_text("Search Plenty Maps", wait=2):
             shot(f"{out}/{tag}-search-empty.png")
+            r = dump()
+            for want in ("Contact's address", "Categories"):
+                if find(r, want) is None:
+                    PROBLEMS.append(f"Search ({mode}): no “{want}” before typing")
+            if find(r, "History") is not None and find(r, "Categories") is not None:
+                say("- search: History, Contact's address and the categories under it")
             type_text("Townsville")
             shot(f"{out}/{tag}-search-results.png")
             r = dump()
@@ -445,7 +512,12 @@ def main():
                 shot(f"{out}/{tag}-place-full.png")
                 swipe(0.5, 0.25, 0.5, 0.62, 600)
                 time.sleep(2)
-                if tap_text("Directions", wait=5):
+                found_dir = tap_text("Directions", wait=5)
+                if not found_dir:
+                    swipe(0.5, 0.45, 0.5, 0.9, 600)
+                    time.sleep(2)
+                    found_dir = tap_text("Directions", wait=5)
+                if found_dir:
                     shot(f"{out}/{tag}-directions.png")
                     say("- directions: opened")
                     note_crash("directions")
@@ -458,6 +530,7 @@ def main():
                         say("- route options: opened")
                 else:
                     say("- directions: **button not found**")
+                    PROBLEMS.append(f"Place card ({mode}): no Directions button")
             else:
                 say("- place page: **no result to tap**")
         note_crash("place")

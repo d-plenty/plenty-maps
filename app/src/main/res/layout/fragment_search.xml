@@ -30,28 +30,58 @@
       android:layout_width="match_parent"
       android:layout_height="match_parent"
       app:layout_behavior="@string/appbar_scrolling_view_behavior">
-      <!-- Tabs -->
+      <!-- Plenty: what shows before you type. History and a contact's address along the top (where the History and
+           Categories tabs were), then your recent searches with every category under them, in one list. -->
       <LinearLayout
         android:id="@+id/tab_frame"
         android:layout_width="match_parent"
         android:layout_height="match_parent"
         android:orientation="vertical">
-        <com.google.android.material.tabs.TabLayout
-          android:id="@+id/tabs"
-          style="@style/MwmWidget.TabLayout"
+        <LinearLayout
+          android:id="@+id/search_start_bar"
           android:layout_width="match_parent"
-          android:layout_height="@dimen/tabs_height"
-          android:elevation="@dimen/appbar_elevation"/>
+          android:layout_height="wrap_content"
+          android:gravity="center_vertical"
+          android:orientation="horizontal"
+          android:paddingHorizontal="12dp"
+          android:paddingTop="8dp"
+          android:paddingBottom="4dp">
+          <com.google.android.material.button.MaterialButton
+            android:id="@+id/search_history_button"
+            style="@style/Widget.Material3.Button.TonalButton.Icon"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginEnd="6dp"
+            android:layout_weight="1"
+            android:minHeight="48dp"
+            android:maxLines="1"
+            android:ellipsize="end"
+            android:text="@string/pm_search_history"
+            android:textAllCaps="false"
+            app:icon="@drawable/ic_search_recent" />
+          <com.google.android.material.button.MaterialButton
+            android:id="@+id/open_contact_picker"
+            style="@style/Widget.Material3.Button.TonalButton.Icon"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="6dp"
+            android:layout_weight="1"
+            android:minHeight="48dp"
+            android:maxLines="1"
+            android:ellipsize="end"
+            android:text="@string/pm_search_contact_short"
+            android:contentDescription="@string/pm_search_contact"
+            android:textAllCaps="false"
+            app:icon="@drawable/plenty_ic_contact" />
+        </LinearLayout>
 
-        <include
-          android:id="@+id/tabs_divider"
-          layout="@layout/item_divider" />
-
-        <androidx.viewpager2.widget.ViewPager2
-          android:id="@+id/pages"
-          style="@style/MwmWidget.Floating"
+        <androidx.recyclerview.widget.RecyclerView
+          android:id="@+id/search_start_list"
           android:layout_width="match_parent"
-          android:layout_height="match_parent"/>
+          android:layout_height="match_parent"
+          android:clipToPadding="false"
+          android:paddingHorizontal="8dp"
+          android:paddingBottom="16dp" />
       </LinearLayout>
 
       <!-- Results -->
@@ -96,21 +126,6 @@
       android:layout_height="wrap_content"
       android:layout_gravity="bottom|center"
       android:layout_margin="@dimen/margin_base"/>
-
-    <!-- Plenty: says what it does (directions to a contact's address), instead of an unlabelled round button -->
-    <com.google.android.material.floatingactionbutton.ExtendedFloatingActionButton
-      android:id="@+id/open_contact_picker"
-      android:layout_width="wrap_content"
-      android:layout_height="wrap_content"
-      android:layout_gravity="bottom|end"
-      android:layout_margin="@dimen/margin_base"
-      android:text="@string/pm_search_contact"
-      android:textAllCaps="false"
-      android:textStyle="bold"
-      app:backgroundTint="?colorSecondary"
-      android:textColor="?colorOnSecondary"
-      app:iconTint="?colorOnSecondary"
-      app:icon="@drawable/ic_contacts"/>
 
   </androidx.coordinatorlayout.widget.CoordinatorLayout>
 </FrameLayout>

@@ -19,7 +19,6 @@ import androidx.fragment.app.Fragment;
 import androidx.fragment.app.FragmentManager;
 import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
-import androidx.viewpager2.widget.ViewPager2;
 import app.organicmaps.MwmActivity;
 import app.organicmaps.MwmApplication;
 import app.organicmaps.R;
@@ -48,7 +47,6 @@ import com.google.android.material.appbar.AppBarLayout;
 import com.google.android.material.appbar.MaterialToolbar;
 import com.google.android.material.floatingactionbutton.ExtendedFloatingActionButton;
 import com.google.android.material.floatingactionbutton.FloatingActionButton;
-import com.google.android.material.tabs.TabLayout;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
@@ -148,7 +146,9 @@ public class SearchFragment extends BaseMwmFragment implements SearchListener, C
   private View mTabFrame;
   private PlaceholderView mResultsPlaceholder;
   private ExtendedFloatingActionButton mShowOnMapFab;
-  private com.google.android.material.floatingactionbutton.ExtendedFloatingActionButton mOpenContactPicker;
+  // Plenty: a button along the top of search (where the Categories tab was)
+  private View mOpenContactPicker;
+  private RecyclerView mStartList;
 
   @NonNull
   private SearchToolbarController mToolbarController;
@@ -183,7 +183,11 @@ public class SearchFragment extends BaseMwmFragment implements SearchListener, C
           result -> {
             if (result.getResultCode() == Activity.RESULT_OK && result.getData() != null)
             {
-              mToolbarController.setQuery(Utils.getContactAddress(requireContext(), result.getData().getData()));
+              final String address = Utils.getContactAddress(requireContext(), result.getData().getData());
+              // Plenty: once a place is picked for this address, offer to keep it in a list under their name
+              org.plentysoftware.maps.PlentyContactSave.lookingUp(
+                  org.plentysoftware.maps.PlentyContactSave.contactName(requireContext(), result.getData().getData()), address);
+              mToolbarController.setQuery(address);
             }
           }
   );
@@ -242,7 +246,7 @@ public class SearchFragment extends BaseMwmFragment implements SearchListener, C
       mTabFrame.setImportantForAccessibility(View.IMPORTANT_FOR_ACCESSIBILITY_NO_HIDE_DESCENDANTS);
     else
       mTabFrame.setImportantForAccessibility(View.IMPORTANT_FOR_ACCESSIBILITY_YES);
-    UiUtils.showIf(!hasQuery && compatibleContactsAppInstalled, mOpenContactPicker);
+    UiUtils.showIf(compatibleContactsAppInstalled, mOpenContactPicker);
     if (hasQuery)
       hideDownloadSuggest();
     else if (doShowDownloadSuggest())
@@ -274,18 +278,20 @@ public class SearchFragment extends BaseMwmFragment implements SearchListener, C
 
     ViewGroup root = (ViewGroup) view;
     mTabFrame = root.findViewById(R.id.tab_frame);
-    ViewPager2 pager = mTabFrame.findViewById(R.id.pages);
 
     mToolbarController = new ToolbarController(view);
     mToolbarController.setHint(R.string.pm_search_hint);
-    TabLayout tabLayout = root.findViewById(R.id.tabs);
 
-    if (Config.isSearchHistoryEnabled())
-      tabLayout.setVisibility(View.VISIBLE);
-    else
-      tabLayout.setVisibility(View.GONE);
-
-    final TabAdapter tabAdapter = new TabAdapter(this, pager, tabLayout);
+    // Plenty: recent searches with every category under them, in one list (no History and Categories tabs)
+    mStartList = mTabFrame.findViewById(R.id.search_start_list);
+    SearchStartList.fill(this, mStartList, mToolbarController);
+    setRecyclerScrollListener(mStartList);
+    final View historyButton = root.findViewById(R.id.search_history_button);
+    historyButton.setOnClickListener(v -> {
+      mToolbarController.deactivate();
+      mStartList.smoothScrollToPosition(0);
+    });
+    UiUtils.showIf(Config.isSearchHistoryEnabled(), historyButton);
 
     mResultsFrame = root.findViewById(R.id.results_frame);
     RecyclerView mResults = mResultsFrame.findViewById(R.id.recycler);
@@ -311,7 +317,7 @@ public class SearchFragment extends BaseMwmFragment implements SearchListener, C
       }
       else {
         Logger.i("mOpenContactPicker", "No compatible contacts app (needs to support postal-address_v2) installed, hiding contacts picker...");
-        mOpenContactPicker.hide();
+        UiUtils.hide(mOpenContactPicker);
       }
     });
 
@@ -320,7 +326,8 @@ public class SearchFragment extends BaseMwmFragment implements SearchListener, C
       compatibleContactsAppInstalled = false;
     }
 
-    ViewCompat.setOnApplyWindowInsetsListener(mResultsPlaceholder, new WindowInsetUtils.ScrollableContentInsetsListener(mResultsPlaceholder, mOpenContactPicker));
+    ViewCompat.setOnApplyWindowInsetsListener(mResultsPlaceholder, new WindowInsetUtils.ScrollableContentInsetsListener(mResultsPlaceholder));
+    ViewCompat.setOnApplyWindowInsetsListener(mStartList, new WindowInsetUtils.ScrollableContentInsetsListener(mStartList));
 
     mResults.setLayoutManager(new LinearLayoutManager(view.getContext()));
     mResults.setAdapter(mSearchAdapter);
@@ -334,7 +341,6 @@ public class SearchFragment extends BaseMwmFragment implements SearchListener, C
 
     SearchEngine.INSTANCE.addListener(this);
 
-    tabAdapter.setTabSelectedListener(tab -> mToolbarController.deactivate());
 
     if (mInitialSearchOnMap)
       showAllResultsOnMap();
@@ -451,6 +457,7 @@ public class SearchFragment extends BaseMwmFragment implements SearchListener, C
     else
     {
       SearchEngine.INSTANCE.showResult(resultIndex);
+      org.plentysoftware.maps.PlentyContactSave.resultPicked(requireActivity(), query, result.lat, result.lon);
     }
 
     mToolbarController.deactivate();

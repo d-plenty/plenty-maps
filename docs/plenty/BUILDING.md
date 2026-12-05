@@ -3,8 +3,9 @@
 ## How the project fits together
 
 ```
-app/            Plenty Maps: every screen and feature (Kotlin, Jetpack Compose)
-engine/         The CoMaps map engine, a Git submodule pinned to one CoMaps commit (unchanged)
+app/            Plenty Maps: CoMaps' own Android app with Plenty's screens and features (Java and Kotlin)
+engine/         The CoMaps map engine, a Git submodule pinned to one CoMaps commit
+plenty-apps/    The shared Plenty Apps code (settings, Plenty Connect, sharing, backups), a Git submodule
 tools/plenty/   Plenty map colours (applied to the engine's styles at build time) and CI helpers
 (F-Droid: Plenty Maps is in the Plenty Apps repo, plentysoftware/plenty-fdroid)
 ```
