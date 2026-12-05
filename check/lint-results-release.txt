@@ -71,6 +71,9 @@
 /home/runner/work/plenty-maps/plenty-maps/app/src/main/java/app/organicmaps/settings/AdvancedSettingsFragment.java:52: Warning: Field requires API level 31 (current min is 26): android.provider.Settings#ACTION_APP_OPEN_BY_DEFAULT_SETTINGS [InlinedApi]
       final Intent intent = new Intent(Settings.ACTION_APP_OPEN_BY_DEFAULT_SETTINGS);
                                        ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/runner/work/plenty-maps/plenty-maps/app/src/main/java/org/plentysoftware/maps/MapsPages.kt:314: Warning: Field requires API level 31 (current min is 26): android.provider.Settings#ACTION_APP_OPEN_BY_DEFAULT_SETTINGS [InlinedApi]
+                        a.startActivity(Intent(android.provider.Settings.ACTION_APP_OPEN_BY_DEFAULT_SETTINGS)
+                                               ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
    Explanation for issues of type "InlinedApi":
    This check scans through all the Android API field references in the
@@ -414,10 +417,10 @@ distributionUrl=https://services.gradle.org/distributions/gradle-9.8.2-bin.zip
 /home/runner/work/plenty-maps/plenty-maps/app/src/main/java/app/organicmaps/bookmarks/BaseBookmarkCategoryAdapter.java:25: Warning: It will always be more efficient to use more specific change events if you can. Rely on notifyDataSetChanged as a last resort. [NotifyDataSetChanged]
     notifyDataSetChanged();
     ~~~~~~~~~~~~~~~~~~~~~~
-/home/runner/work/plenty-maps/plenty-maps/app/src/main/java/app/organicmaps/bookmarks/BookmarkCategoriesAdapter.java:312: Warning: It will always be more efficient to use more specific change events if you can. Rely on notifyDataSetChanged as a last resort. [NotifyDataSetChanged]
+/home/runner/work/plenty-maps/plenty-maps/app/src/main/java/app/organicmaps/bookmarks/BookmarkCategoriesAdapter.java:306: Warning: It will always be more efficient to use more specific change events if you can. Rely on notifyDataSetChanged as a last resort. [NotifyDataSetChanged]
       notifyDataSetChanged();
       ~~~~~~~~~~~~~~~~~~~~~~
-/home/runner/work/plenty-maps/plenty-maps/app/src/main/java/app/organicmaps/bookmarks/BookmarkCategoriesAdapter.java:319: Warning: It will always be more efficient to use more specific change events if you can. Rely on notifyDataSetChanged as a last resort. [NotifyDataSetChanged]
+/home/runner/work/plenty-maps/plenty-maps/app/src/main/java/app/organicmaps/bookmarks/BookmarkCategoriesAdapter.java:313: Warning: It will always be more efficient to use more specific change events if you can. Rely on notifyDataSetChanged as a last resort. [NotifyDataSetChanged]
       notifyDataSetChanged();
       ~~~~~~~~~~~~~~~~~~~~~~
 /home/runner/work/plenty-maps/plenty-maps/app/src/main/java/app/organicmaps/bookmarks/BookmarkCategoriesFragment.java:286: Warning: It will always be more efficient to use more specific change events if you can. Rely on notifyDataSetChanged as a last resort. [NotifyDataSetChanged]
@@ -513,6 +516,9 @@ distributionUrl=https://services.gradle.org/distributions/gradle-9.8.2-bin.zip
 /home/runner/work/plenty-maps/plenty-maps/app/src/main/java/app/organicmaps/search/SearchHistoryAdapter.java:63: Warning: It will always be more efficient to use more specific change events if you can. Rely on notifyDataSetChanged as a last resort. [NotifyDataSetChanged]
         notifyDataSetChanged();
         ~~~~~~~~~~~~~~~~~~~~~~
+/home/runner/work/plenty-maps/plenty-maps/app/src/main/java/app/organicmaps/search/SearchStartList.java:57: Warning: It will always be more efficient to use more specific change events if you can. Rely on notifyDataSetChanged as a last resort. [NotifyDataSetChanged]
+          note.notifyDataSetChanged();
+          ~~~~~~~~~~~~~~~~~~~~~~~~~~~
 /home/runner/work/plenty-maps/plenty-maps/app/src/main/java/app/organicmaps/editor/SelfServiceAdapter.java:79: Warning: It will always be more efficient to use more specific change events if you can. Rely on notifyDataSetChanged as a last resort. [NotifyDataSetChanged]
       notifyDataSetChanged();
       ~~~~~~~~~~~~~~~~~~~~~~
@@ -556,10 +562,10 @@ distributionUrl=https://services.gradle.org/distributions/gradle-9.8.2-bin.zip
 /home/runner/work/plenty-maps/plenty-maps/app/src/main/java/app/organicmaps/help/FaqFragment.java:76: Warning: Unnecessary; SDK_INT is always >= 26 [ObsoleteSdkInt]
     if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.M)
         ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-/home/runner/work/plenty-maps/plenty-maps/app/src/main/java/org/plentysoftware/maps/MapsPages.kt:92: Warning: Unnecessary; SDK_INT is always >= 26 [ObsoleteSdkInt]
+/home/runner/work/plenty-maps/plenty-maps/app/src/main/java/org/plentysoftware/maps/MapsPages.kt:103: Warning: Unnecessary; SDK_INT is always >= 26 [ObsoleteSdkInt]
                     s(if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O && Utils.isAndroidAutoSupported(a)) R.string.on else R.string.off)
                           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-/home/runner/work/plenty-maps/plenty-maps/app/src/main/java/org/plentysoftware/maps/MapsPages.kt:93: Warning: Unnecessary; SDK_INT is always >= 26 [ObsoleteSdkInt]
+/home/runner/work/plenty-maps/plenty-maps/app/src/main/java/org/plentysoftware/maps/MapsPages.kt:104: Warning: Unnecessary; SDK_INT is always >= 26 [ObsoleteSdkInt]
                 }, visible = { Build.VERSION.SDK_INT >= Build.VERSION_CODES.O }) {
                                ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 /home/runner/work/plenty-maps/plenty-maps/app/src/main/java/app/organicmaps/routing/NavigationService.java:133: Warning: Unnecessary; SDK_INT is always >= 26 [ObsoleteSdkInt]
@@ -669,7 +675,7 @@ distributionUrl=https://services.gradle.org/distributions/gradle-9.8.2-bin.zip
 
    https://android-developers.googleblog.com/2009/03/android-layout-tricks-3-optimize-by.html
 
-/home/runner/work/plenty-maps/plenty-maps/app/src/main/res/layout/plenty_home_work.xml:3: Warning: Set android:baselineAligned="false" on this element for better performance [DisableBaselineAlignment]
+/home/runner/work/plenty-maps/plenty-maps/app/src/main/res/layout/plenty_home_work.xml:4: Warning: Set android:baselineAligned="false" on this element for better performance [DisableBaselineAlignment]
 <LinearLayout
  ~~~~~~~~~~~~
 /home/runner/work/plenty-maps/plenty-maps/app/src/main/res/layout/plenty_home_work_card.xml:13: Warning: Set android:baselineAligned="false" on this element for better performance [DisableBaselineAlignment]
@@ -985,6 +991,9 @@ distributionUrl=https://services.gradle.org/distributions/gradle-9.8.2-bin.zip
 /home/runner/work/plenty-maps/plenty-maps/app/src/main/res/values/dimens.xml:126: Warning: The resource R.dimen.map_buttons_bottom_max_width appears to be unused [UnusedResources]
   <dimen name="map_buttons_bottom_max_width">300dp</dimen>
          ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/runner/work/plenty-maps/plenty-maps/app/src/main/res/values/dimens.xml:130: Warning: The resource R.dimen.tabs_height appears to be unused [UnusedResources]
+  <dimen name="tabs_height">64dp</dimen>
+         ~~~~~~~~~~~~~~~~~~
 /home/runner/work/plenty-maps/plenty-maps/app/src/main/res/values/dimens.xml:137: Warning: The resource R.dimen.editor_auth_btn_height appears to be unused [UnusedResources]
   <dimen name="editor_auth_btn_height">@dimen/primary_button_min_height</dimen>
          ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
@@ -1438,6 +1447,9 @@ distributionUrl=https://services.gradle.org/distributions/gradle-9.8.2-bin.zip
 /home/runner/work/plenty-maps/plenty-maps/app/src/main/res/values/styles-text.xml:88: Warning: The resource R.style.MwmTextAppearance_Button_Red appears to be unused [UnusedResources]
   <style name="MwmTextAppearance.Button.Red">
          ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/runner/work/plenty-maps/plenty-maps/app/src/main/res/values/styles-text.xml:160: Warning: The resource R.style.MwmTextAppearance_Tab appears to be unused [UnusedResources]
+  <style name="MwmTextAppearance.Tab" parent="MwmTextAppearance.Body3">
+         ~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 /home/runner/work/plenty-maps/plenty-maps/app/src/main/res/values/styles-text.xml:167: Warning: The resource R.style.MwmTextAppearance_Headline1 appears to be unused [UnusedResources]
   <style name="MwmTextAppearance.Headline1"
          ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
@@ -1480,6 +1492,9 @@ distributionUrl=https://services.gradle.org/distributions/gradle-9.8.2-bin.zip
 /home/runner/work/plenty-maps/plenty-maps/app/src/main/res/values/styles.xml:222: Warning: The resource R.style.MwmWidget_TextView_PlanDetail_Status appears to be unused [UnusedResources]
   <style name="MwmWidget.TextView.PlanDetail.Status">
          ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/runner/work/plenty-maps/plenty-maps/app/src/main/res/values/styles.xml:257: Warning: The resource R.style.MwmWidget_TabLayout appears to be unused [UnusedResources]
+  <style name="MwmWidget.TabLayout" parent="Widget.Design.TabLayout">
+         ~~~~~~~~~~~~~~~~~~~~~~~~~~
 /home/runner/work/plenty-maps/plenty-maps/app/src/main/res/values/styles.xml:356: Warning: The resource R.style.MwmWidget_M3_FAB_MapButton_Square appears to be unused [UnusedResources]
   <style name="MwmWidget.M3.FAB.MapButton.Square">
          ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
@@ -1692,21 +1707,24 @@ distributionUrl=https://services.gradle.org/distributions/gradle-9.8.2-bin.zip
 
    https://developer.android.com/guide/practices/screens_support.html
 
-/home/runner/work/plenty-maps/plenty-maps/app/src/main/java/org/plentysoftware/maps/MapsPages.kt:69: Warning: Use the KTX extension function SharedPreferences.edit instead? [UseKtx]
+/home/runner/work/plenty-maps/plenty-maps/app/src/main/java/org/plentysoftware/maps/MapsPages.kt:80: Warning: Use the KTX extension function SharedPreferences.edit instead? [UseKtx]
                         prefs.edit().putBoolean(a.getString(app.organicmaps.sdk.R.string.pref_enable_auto_reroute), on).apply()
                         ~~~~~~~~~~~~
-/home/runner/work/plenty-maps/plenty-maps/app/src/main/java/org/plentysoftware/maps/MapsPages.kt:84: Warning: Use the KTX extension function SharedPreferences.edit instead? [UseKtx]
+/home/runner/work/plenty-maps/plenty-maps/app/src/main/java/org/plentysoftware/maps/MapsPages.kt:95: Warning: Use the KTX extension function SharedPreferences.edit instead? [UseKtx]
                     set = { on -> prefs.edit().putBoolean(s(R.string.pref_speedlimit), on).apply() }),
                                   ~~~~~~~~~~~~
-/home/runner/work/plenty-maps/plenty-maps/app/src/main/java/org/plentysoftware/maps/MapsPages.kt:132: Warning: Use the KTX extension function SharedPreferences.edit instead? [UseKtx]
+/home/runner/work/plenty-maps/plenty-maps/app/src/main/java/org/plentysoftware/maps/MapsPages.kt:143: Warning: Use the KTX extension function SharedPreferences.edit instead? [UseKtx]
             set = { v -> prefs.edit().putBoolean(s(R.string.pref_tts_street_names), v).apply(); safe { Config.TTS.setAnnounceStreets(v) } },
                          ~~~~~~~~~~~~
-/home/runner/work/plenty-maps/plenty-maps/app/src/main/java/org/plentysoftware/maps/MapsPages.kt:152: Warning: Use the KTX extension function SharedPreferences.edit instead? [UseKtx]
+/home/runner/work/plenty-maps/plenty-maps/app/src/main/java/org/plentysoftware/maps/MapsPages.kt:163: Warning: Use the KTX extension function SharedPreferences.edit instead? [UseKtx]
                 prefs.edit().putString(s(R.string.pref_tts_speed_cameras), v).apply()
                 ~~~~~~~~~~~~
-/home/runner/work/plenty-maps/plenty-maps/app/src/main/java/org/plentysoftware/maps/MapsPages.kt:215: Warning: Use the KTX extension function SharedPreferences.edit instead? [UseKtx]
+/home/runner/work/plenty-maps/plenty-maps/app/src/main/java/org/plentysoftware/maps/MapsPages.kt:227: Warning: Use the KTX extension function SharedPreferences.edit instead? [UseKtx]
                     set = { on -> prefs.edit().putBoolean(s(R.string.pref_long_tap_fullscreen), on).apply() }),
                                   ~~~~~~~~~~~~
+/home/runner/work/plenty-maps/plenty-maps/app/src/main/java/org/plentysoftware/maps/MapsPages.kt:492: Warning: Use the KTX extension function SharedPreferences.edit instead? [UseKtx]
+                prefs.edit().putString(s(R.string.pref_custom_map_download_url), normal).apply()
+                ~~~~~~~~~~~~
 /home/runner/work/plenty-maps/plenty-maps/app/src/main/java/org/plentysoftware/maps/PlentyMapUpdates.kt:27: Warning: Use the KTX extension function SharedPreferences.edit instead? [UseKtx]
     fun setMode(c: Context, v: String) = prefs(c).edit().putString(KEY, v).apply()
                                          ~~~~~~~~~~~~~~~
@@ -1943,4 +1961,4 @@ distributionUrl=https://services.gradle.org/distributions/gradle-9.8.2-bin.zip
    the left bitmask. Therefore, you can use gravity="start" rather than
    gravity="left|start".)
 
-1 error, 482 warnings
+1 error, 488 warnings
