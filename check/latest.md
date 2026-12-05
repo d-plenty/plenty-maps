@@ -1,9 +1,9 @@
 # check: success
 
-- commit: d1a534d371199ab4fcd49dc2b5b538dc3fa982dc
+- commit: 3618de38b781fc076ac7bb6f73077a982b9609d0
 - ref: main
-- run: https://github.com/plentysoftware/plenty-maps/actions/runs/47450315071
-- time: 2026-12-05T00:12:30Z
+- run: https://github.com/plentysoftware/plenty-maps/actions/runs/47495649519
+- time: 2026-12-05T08:11:20Z
 
 ## Errors
 ```
@@ -18,16 +18,16 @@ The current default is 'false'.
 It will be removed in version 10.0 of the Android Gradle plugin.
 Add android.sync.suppressAgpWarnings=UNSUPPORTED_PROJECT_OPTION_USE to the gradle.properties file to suppress this warning.
 
-> Task :plenty-apps:commons:preBuild UP-TO-DATE
 > Task :app:checkKotlinGradlePluginConfigurationErrors SKIPPED
+> Task :plenty-apps:commons:preBuild UP-TO-DATE
 > Task :plenty-apps:commons:preReleaseBuild UP-TO-DATE
 > Task :app:preBuild UP-TO-DATE
 > Task :app:preReleaseBuild UP-TO-DATE
 > Task :plenty-apps:commons:generateReleaseResources FROM-CACHE
 > Task :plenty-apps:commons:packageReleaseResources FROM-CACHE
 > Task :plenty-apps:commons:processReleaseNavigationResources FROM-CACHE
-> Task :app:generateReleaseResValues FROM-CACHE
 > Task :app:dataBindingMergeDependencyArtifactsRelease
+> Task :app:generateReleaseResValues FROM-CACHE
 > Task :app:generateReleaseResources FROM-CACHE
 > Task :sdk:preBuild UP-TO-DATE
 > Task :sdk:preReleaseBuild UP-TO-DATE
@@ -37,12 +37,10 @@ Add android.sync.suppressAgpWarnings=UNSUPPORTED_PROJECT_OPTION_USE to the gradl
 > Task :plenty-apps:commons:parseReleaseLocalResources FROM-CACHE
 > Task :plenty-apps:commons:dataBindingGenBaseClassesRelease FROM-CACHE
 > Task :plenty-apps:commons:generateReleaseRFile FROM-CACHE
-> Task :plenty-apps:commons:kspReleaseKotlin FROM-CACHE
 > Task :app:mergeReleaseResources FROM-CACHE
+> Task :plenty-apps:commons:kspReleaseKotlin FROM-CACHE
 > Task :app:packageReleaseResources FROM-CACHE
-> Task :plenty-apps:commons:compileReleaseKotlin FROM-CACHE
 > Task :sdk:processReleaseNavigationResources FROM-CACHE
-> Task :plenty-apps:commons:javaPreCompileRelease FROM-CACHE
 > Task :app:processReleaseNavigationResources FROM-CACHE
 > Task :app:parseReleaseLocalResources FROM-CACHE
 > Task :sdk:parseReleaseLocalResources FROM-CACHE
@@ -54,15 +52,18 @@ Add android.sync.suppressAgpWarnings=UNSUPPORTED_PROJECT_OPTION_USE to the gradl
 > Task :sdk:generateReleaseBuildConfig FROM-CACHE
 > Task :sdk:compileReleaseKotlin NO-SOURCE
 > Task :sdk:javaPreCompileRelease FROM-CACHE
-> Task :plenty-apps:commons:compileReleaseJavaWithJavac FROM-CACHE
+> Task :plenty-apps:commons:compileReleaseKotlin FROM-CACHE
+> Task :plenty-apps:commons:javaPreCompileRelease FROM-CACHE
 > Task :sdk:compileReleaseJavaWithJavac FROM-CACHE
-> Task :plenty-apps:commons:processReleaseManifest FROM-CACHE
+> Task :plenty-apps:commons:compileReleaseJavaWithJavac FROM-CACHE
 > Task :plenty-apps:commons:extractDeepLinksRelease FROM-CACHE
-> Task :app:javaPreCompileRelease FROM-CACHE
+> Task :plenty-apps:commons:processReleaseManifest FROM-CACHE
 > Task :plenty-apps:commons:extractProguardFiles
+> Task :plenty-apps:commons:bundleLibCompileToJarRelease
+> Task :app:dataBindingGenBaseClassesRelease FROM-CACHE
+> Task :app:javaPreCompileRelease FROM-CACHE
 > Task :sdk:bundleLibCompileToJarRelease
 > Task :app:buildKotlinToolingMetadata
-> Task :plenty-apps:commons:bundleLibCompileToJarRelease
 > Task :app:extractProguardFiles
 > Task :app:extractDeepLinksRelease FROM-CACHE
 > Task :sdk:extractDeepLinksRelease FROM-CACHE
@@ -80,18 +81,17 @@ Add android.sync.suppressAgpWarnings=UNSUPPORTED_PROJECT_OPTION_USE to the gradl
 > Task :plenty-apps:commons:extractDeepLinksForAarRelease FROM-CACHE
 > Task :plenty-apps:commons:extractReleaseAnnotations FROM-CACHE
 > Task :plenty-apps:commons:generateReleaseAssets UP-TO-DATE
-> Task :app:dataBindingGenBaseClassesRelease FROM-CACHE
 > Task :plenty-apps:commons:mergeReleaseAssets
 > Task :plenty-apps:commons:mergeReleaseGeneratedProguardFiles
 > Task :plenty-apps:commons:mergeReleaseConsumerProguardFiles
 > Task :plenty-apps:commons:prepareReleaseArtProfile
 > Task :plenty-apps:commons:writeReleaseAarMetadata
+> Task :plenty-apps:commons:writeReleaseLintModelMetadata
 > Task :plenty-apps:commons:mergeReleaseJavaResource
 > Task :plenty-apps:commons:lintAnalyzeRelease FROM-CACHE
-> Task :plenty-apps:commons:syncReleaseLibJars FROM-CACHE
 > Task :app:compileReleaseKotlin FROM-CACHE
+> Task :plenty-apps:commons:syncReleaseLibJars FROM-CACHE
 > Task :plenty-apps:commons:bundleReleaseLocalLintAar
-> Task :plenty-apps:commons:writeReleaseLintModelMetadata
 > Task :app:compileReleaseJavaWithJavac FROM-CACHE
 > Task :app:processReleaseMainManifest FROM-CACHE
 > Task :sdk:createFullJarRelease
@@ -105,8 +105,8 @@ Add android.sync.suppressAgpWarnings=UNSUPPORTED_PROJECT_OPTION_USE to the gradl
 > Task :sdk:mergeReleaseGeneratedProguardFiles
 > Task :sdk:mergeReleaseConsumerProguardFiles
 > Task :sdk:prepareReleaseArtProfile
-> Task :sdk:mergeReleaseJavaResource
 > Task :sdk:writeReleaseAarMetadata
+> Task :sdk:mergeReleaseJavaResource
 > Task :sdk:writeReleaseLintModelMetadata
 > Task :sdk:syncReleaseLibJars FROM-CACHE
 > Task :sdk:bundleReleaseLocalLintAar
@@ -117,7 +117,7 @@ Wrote HTML report to file:///home/runner/work/plenty-maps/plenty-maps/app/build/
 Wrote SARIF report to file:///home/runner/work/plenty-maps/plenty-maps/app/build/reports/lint-results-release.sarif
 
 > Task :app:lintRelease
-gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run_6-1796429507302.json
+gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run_6-1796458236299.json
 
 [Incubating] Problems report is available at: file:///home/runner/work/plenty-maps/plenty-maps/build/reports/problems/problems-report.html
 
@@ -127,7 +127,7 @@ You can use '--warning-mode all' to show the individual deprecation warnings and
 
 For more on this, please refer to https://docs.gradle.org/9.8.2/userguide/command_line_interface.html#sec:command_line_warnings in the Gradle documentation.
 
-BUILD SUCCESSFUL in 44s
+BUILD SUCCESSFUL in 42s
 83 actionable tasks: 38 executed, 45 from cache
 Consider enabling configuration cache to speed up this build: https://docs.gradle.org/9.8.2/userguide/configuration_cache_enabling.html
 ```
