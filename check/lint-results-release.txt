@@ -589,10 +589,10 @@ distributionUrl=https://services.gradle.org/distributions/gradle-9.8.2-bin.zip
 /home/runner/work/plenty-maps/plenty-maps/app/src/main/java/app/organicmaps/widget/placepage/ReviewListFragment.java:62: Warning: Unnecessary; SDK_INT is always >= 26 [ObsoleteSdkInt]
     if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.N)
         ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-/home/runner/work/plenty-maps/plenty-maps/app/src/main/java/app/organicmaps/util/SharingUtils.java:241: Warning: Unnecessary; SDK_INT is never < 26 [ObsoleteSdkInt]
+/home/runner/work/plenty-maps/plenty-maps/app/src/main/java/app/organicmaps/util/SharingUtils.java:259: Warning: Unnecessary; SDK_INT is never < 26 [ObsoleteSdkInt]
       if (Build.VERSION.SDK_INT <= Build.VERSION_CODES.LOLLIPOP_MR1)
           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-/home/runner/work/plenty-maps/plenty-maps/app/src/main/java/app/organicmaps/util/SharingUtils.java:257: Warning: Unnecessary; SDK_INT is always >= 26 [ObsoleteSdkInt]
+/home/runner/work/plenty-maps/plenty-maps/app/src/main/java/app/organicmaps/util/SharingUtils.java:275: Warning: Unnecessary; SDK_INT is always >= 26 [ObsoleteSdkInt]
       if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.N)
           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 /home/runner/work/plenty-maps/plenty-maps/app/src/main/java/app/organicmaps/car/renderer/SurfaceCallback.java:31: Warning: Unnecessary; SDK_INT is always >= 23 [ObsoleteSdkInt]
