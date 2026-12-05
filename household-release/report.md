@@ -1,45 +1,3 @@
-# Household check: org.plentysoftware.maps
-
-## Problems
-
-None found.
-
-## Plenty Connect app first
-
-- the Plenty Connect app joined the test household
-
-## Maps' first start, with the Plenty Connect app joined
-
-- first install: tapped “Let's start”
-- first install: tapped “I agree, carry on”
-- first install: tapped “Yes, use Plenty Connect”
-- first install: tapped “Download”
-
-## Scenarios (checked on the server)
-
-- first install, after the Plenty Connect app: {"devices": [["Old Pixel", "dev_0srBK5hb.", "removed", null], ["Work phone", "dev_p0wCohpp.", "on", null], ["Google sdk_gphone64_x86_64", "dev_2TnRspso.", "on", null]], "records": {"places": {"dev_2TnRspso.": 2, "dev_p0wCohpp.": 1}, "tracks": {}}}
-
-## Joined: the screens
-
-- Saved: Navigate up Saved places Search Sort… Home Home Tap to set Work Work Tap to set Lists Hide all ✓ My Places 1 saved place Create a new list
-- Settings › Plenty Connect: opened
-- Settings › Sharing lists: opened
-- Settings › Your data: opened
-- reinstalled: tapped “Let's start”
-- reinstalled: tapped “I agree, carry on”
-- reinstalled: tapped “Yes, use Plenty Connect”
-- reinstalled: tapped “Download”
-- uninstalled and installed again: {"devices": [["Old Pixel", "dev_0srBK5hb.", "removed", null], ["Work phone", "dev_p0wCohpp.", "on", null], ["Google sdk_gphone64_x86_64", "dev_2TnRspso.", "removed", "dev_PEBfseZ_VGYk"], ["Google sdk_gphone64_x86_64", "dev_PEBfseZ_.", "on", null]], "records": {"places": {"dev_PEBfseZ_.": 2, "dev_p0wCohpp.": 1}, "tracks": {}}}
-- left and joined again: {"devices": [["Old Pixel", "dev_0srBK5hb.", "removed", null], ["Work phone", "dev_p0wCohpp.", "on", null], ["Google sdk_gphone64_x86_64", "dev_2TnRspso.", "removed", "dev_PEBfseZ_VGYk"], ["Google sdk_gphone64_x86_64", "dev_PEBfseZ_.", "on", null]], "records": {"places": {"dev_PEBfseZ_.": 2, "dev_p0wCohpp.": 1}, "tracks": {}}}
-
-## Plenty's log (sync, restore, the engine)
-
-```
---------- beginning of main
-12-05 19:10:18.687  6803  7562 I PlentyMapsSync: Your own places back: 1, couldn't: 0
-12-05 19:14:34.537  9347 10053 I PlentyMapsSync: Your own places back: 2, couldn't: 0
-
-```
 # The test household
 
 - Declan (admin): the app on the emulator joins as him.
@@ -56,5 +14,5 @@ None found.
 ## Server log
 ```
 plenty-connect: not set up yet. Open the web page and use this setup code: TEST-HOUS-EHLD
-Plenty Connect 0.16.0 on port 8787, data in /tmp/household-WpjRUj
+Plenty Connect 0.16.0 on port 8787, data in /tmp/household-B3ozP2
 ```
