@@ -1,6 +1,5 @@
 package org.plentysoftware.maps
 
-import android.content.res.ColorStateList
 import android.view.View
 import android.view.ViewGroup
 import android.widget.ImageView
@@ -14,7 +13,7 @@ import org.fossify.commons.extensions.getProperTextColor
 
 /**
  * Gives CoMaps' plain lists of switches (Roads to avoid for walking, cycling and driving) the Plenty look:
- * the rows on one rounded card, each icon on a small filled tile like the settings pages.
+ * the rows on one rounded card, like Plenty's own Roads to avoid page in Settings.
  */
 object PlentyRows {
     @JvmStatic
@@ -54,16 +53,9 @@ object PlentyRows {
         (row as? LinearLayout)?.gravity = android.view.Gravity.CENTER_VERTICAL
         for (i in 0 until row.childCount) {
             when (val v = row.getChildAt(i)) {
-                is ImageView -> {
-                    v.background = PlentyUi.rounded(row.context, accent, 10)
-                    v.imageTintList = ColorStateList.valueOf(PlentyTheme.onColor(accent))
-                    v.setPadding(dp(6), dp(6), dp(6), dp(6))
-                    (v.layoutParams as? LinearLayout.LayoutParams)?.let {
-                        it.width = dp(36); it.height = dp(36); it.topMargin = 0; it.marginEnd = dp(14)
-                        it.gravity = android.view.Gravity.CENTER_VERTICAL
-                        v.layoutParams = it
-                    }
-                }
+                // CoMaps' little pictures (a ferry, a toll sign) are old pixel art that can't be recoloured: the rows
+                // read like Plenty's own Roads to avoid page without them
+                is ImageView -> v.visibility = View.GONE
                 is TextView -> {
                     v.setTextColor(text)
                     v.textSize = 16f
