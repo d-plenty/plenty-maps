@@ -64,6 +64,11 @@ def to_map():
         if pkg == PKG and act.endswith("MwmActivity"):
             r = dump()
             if any(n.get("resource-id", "").endswith("btn_search_card") for n in nodes(r)):
+                # a place card still open covers the bar along the bottom (Menu, Saved): Back closes it
+                if any(label(n) == "Start from here" for n in nodes(r)):
+                    shell("input keyevent KEYCODE_BACK")
+                    time.sleep(1.2)
+                    continue
                 return
         if tries in (4, 8):
             # Back didn't get there (Android brings back the task that was last open, Settings say): start afresh

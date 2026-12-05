@@ -98,8 +98,8 @@ class PlentyPlacesFiles(private val activity: ComponentActivity) {
         // CoMaps won't put an empty list in a file: only the lists with places or tracks
         val ids = BookmarkManager.INSTANCE.categories.filter { it.bookmarksCount + it.tracksCount > 0 }.map { it.id }.toLongArray()
         if (ids.isEmpty()) {
-            MapsDialogs.message(activity, activity.getString(R.string.bookmarks_error_title_share_empty),
-                activity.getString(R.string.bookmarks_error_message_share_empty), activity.getString(android.R.string.ok), {})
+            MapsDialogs.message(activity, activity.getString(R.string.pm_data_export_nothing),
+                activity.getString(R.string.bookmarks_empty_list_message), activity.getString(android.R.string.ok), {})
             return
         }
         val wait = MapsDialogs.progress(activity, activity.getString(R.string.please_wait))
