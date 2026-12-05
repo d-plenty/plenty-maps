@@ -1,9 +1,9 @@
 # household-release: success
 
-- commit: be2baaf184ffe617329a09f6bb520290796cf935
+- commit: 7aa59986de7e38dd9ebe9d51863136e8b6436fef
 - ref: round/0.10.0
-- run: https://github.com/plentysoftware/plenty-maps/actions/runs/47536109695
-- time: 2026-12-05T16:05:21Z
+- run: https://github.com/plentysoftware/plenty-maps/actions/runs/47544442825
+- time: 2026-12-05T17:33:45Z
 
 ## Errors
 ```
@@ -80,7 +80,7 @@ w: file:///home/runner/work/plenty-maps/plenty-maps/.household/plenty-connect/an
 > Task :app:packageFossRelease
 > Task :app:createFossReleaseApkListingFileRedirect
 > Task :app:assembleFossRelease
-gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run_2-1796485834099.json
+gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run_2-1796491114797.json
 
 [Incubating] Problems report is available at: file:///home/runner/work/plenty-maps/plenty-maps/.household/plenty-connect/android/build/reports/problems/problems-report.html
 
@@ -90,7 +90,7 @@ You can use '--warning-mode all' to show the individual deprecation warnings and
 
 For more on this, please refer to https://docs.gradle.org/9.8.2/userguide/command_line_interface.html#sec:command_line_warnings in the Gradle documentation.
 
-BUILD SUCCESSFUL in 2m 43s
+BUILD SUCCESSFUL in 3m 1s
 69 actionable tasks: 69 executed
 Consider enabling configuration cache to speed up this build: https://docs.gradle.org/9.8.2/userguide/configuration_cache_enabling.html
 ## Plenty Connect app first
@@ -106,7 +106,7 @@ Consider enabling configuration cache to speed up this build: https://docs.gradl
 
 ## Scenarios (checked on the server)
 
-- first install, after the Plenty Connect app: {"devices": [["Old Pixel", "dev_OjkTJmkN.", "removed", null], ["Work phone", "dev_9aBpiL0q.", "on", null], ["Google sdk_gphone64_x86_64", "dev_UnY8oEjg.", "on", null]], "records": {"places": {"dev_9aBpiL0q.": 1, "dev_UnY8oEjg.": 2}, "tracks": {}}}
+- first install, after the Plenty Connect app: {"devices": [["Old Pixel", "dev_jw0VgvmT.", "removed", null], ["Work phone", "dev_YkZMIxnM.", "on", null], ["Google sdk_gphone64_x86_64", "dev_e8515o9X.", "on", null]], "records": {"places": {"dev_YkZMIxnM.": 1, "dev_e8515o9X.": 2}, "tracks": {}}}
 
 ## Joined: the screens
 
@@ -118,15 +118,15 @@ Consider enabling configuration cache to speed up this build: https://docs.gradl
 - reinstalled: tapped “I agree, carry on”
 - reinstalled: tapped “Yes, use Plenty Connect”
 - reinstalled: tapped “Download”
-- uninstalled and installed again: {"devices": [["Old Pixel", "dev_OjkTJmkN.", "removed", null], ["Work phone", "dev_9aBpiL0q.", "on", null], ["Google sdk_gphone64_x86_64", "dev_UnY8oEjg.", "removed", "dev_iFjpZtRbP9QS"], ["Google sdk_gphone64_x86_64", "dev_iFjpZtRb.", "on", null]], "records": {"places": {"dev_9aBpiL0q.": 1, "dev_iFjpZtRb.": 2}, "tracks": {}}}
-- left and joined again: {"devices": [["Old Pixel", "dev_OjkTJmkN.", "removed", null], ["Work phone", "dev_9aBpiL0q.", "on", null], ["Google sdk_gphone64_x86_64", "dev_UnY8oEjg.", "removed", "dev_iFjpZtRbP9QS"], ["Google sdk_gphone64_x86_64", "dev_iFjpZtRb.", "on", null]], "records": {"places": {"dev_9aBpiL0q.": 1, "dev_iFjpZtRb.": 2}, "tracks": {}}}
+- uninstalled and installed again: {"devices": [["Old Pixel", "dev_jw0VgvmT.", "removed", null], ["Work phone", "dev_YkZMIxnM.", "on", null], ["Google sdk_gphone64_x86_64", "dev_e8515o9X.", "removed", "dev_QdrbXZ6cccFx"], ["Google sdk_gphone64_x86_64", "dev_QdrbXZ6c.", "on", null]], "records": {"places": {"dev_QdrbXZ6c.": 2, "dev_YkZMIxnM.": 1}, "tracks": {}}}
+- left and joined again: {"devices": [["Old Pixel", "dev_jw0VgvmT.", "removed", null], ["Work phone", "dev_YkZMIxnM.", "on", null], ["Google sdk_gphone64_x86_64", "dev_e8515o9X.", "removed", "dev_QdrbXZ6cccFx"], ["Google sdk_gphone64_x86_64", "dev_QdrbXZ6c.", "on", null]], "records": {"places": {"dev_QdrbXZ6c.": 2, "dev_YkZMIxnM.": 1}, "tracks": {}}}
 
 ## Plenty's log (sync, restore, the engine)
 
 ```
 --------- beginning of main
-12-05 15:57:54.871  6694  7447 I PlentyMapsSync: Your own places back: 1, couldn't: 0
-12-05 16:02:06.055  9141  9850 I PlentyMapsSync: Your own places back: 2, couldn't: 0
+12-05 17:26:16.026  7111  7895 I PlentyMapsSync: Your own places back: 1, couldn't: 0
+12-05 17:30:29.509  9569 10284 I PlentyMapsSync: Your own places back: 2, couldn't: 0
 
 ```
 0 problems

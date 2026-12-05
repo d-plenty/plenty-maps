@@ -17,7 +17,7 @@ None found.
 
 ## Scenarios (checked on the server)
 
-- first install, after the Plenty Connect app: {"devices": [["Old Pixel", "dev_OjkTJmkN.", "removed", null], ["Work phone", "dev_9aBpiL0q.", "on", null], ["Google sdk_gphone64_x86_64", "dev_UnY8oEjg.", "on", null]], "records": {"places": {"dev_9aBpiL0q.": 1, "dev_UnY8oEjg.": 2}, "tracks": {}}}
+- first install, after the Plenty Connect app: {"devices": [["Old Pixel", "dev_jw0VgvmT.", "removed", null], ["Work phone", "dev_YkZMIxnM.", "on", null], ["Google sdk_gphone64_x86_64", "dev_e8515o9X.", "on", null]], "records": {"places": {"dev_YkZMIxnM.": 1, "dev_e8515o9X.": 2}, "tracks": {}}}
 
 ## Joined: the screens
 
@@ -29,15 +29,15 @@ None found.
 - reinstalled: tapped “I agree, carry on”
 - reinstalled: tapped “Yes, use Plenty Connect”
 - reinstalled: tapped “Download”
-- uninstalled and installed again: {"devices": [["Old Pixel", "dev_OjkTJmkN.", "removed", null], ["Work phone", "dev_9aBpiL0q.", "on", null], ["Google sdk_gphone64_x86_64", "dev_UnY8oEjg.", "removed", "dev_iFjpZtRbP9QS"], ["Google sdk_gphone64_x86_64", "dev_iFjpZtRb.", "on", null]], "records": {"places": {"dev_9aBpiL0q.": 1, "dev_iFjpZtRb.": 2}, "tracks": {}}}
-- left and joined again: {"devices": [["Old Pixel", "dev_OjkTJmkN.", "removed", null], ["Work phone", "dev_9aBpiL0q.", "on", null], ["Google sdk_gphone64_x86_64", "dev_UnY8oEjg.", "removed", "dev_iFjpZtRbP9QS"], ["Google sdk_gphone64_x86_64", "dev_iFjpZtRb.", "on", null]], "records": {"places": {"dev_9aBpiL0q.": 1, "dev_iFjpZtRb.": 2}, "tracks": {}}}
+- uninstalled and installed again: {"devices": [["Old Pixel", "dev_jw0VgvmT.", "removed", null], ["Work phone", "dev_YkZMIxnM.", "on", null], ["Google sdk_gphone64_x86_64", "dev_e8515o9X.", "removed", "dev_QdrbXZ6cccFx"], ["Google sdk_gphone64_x86_64", "dev_QdrbXZ6c.", "on", null]], "records": {"places": {"dev_QdrbXZ6c.": 2, "dev_YkZMIxnM.": 1}, "tracks": {}}}
+- left and joined again: {"devices": [["Old Pixel", "dev_jw0VgvmT.", "removed", null], ["Work phone", "dev_YkZMIxnM.", "on", null], ["Google sdk_gphone64_x86_64", "dev_e8515o9X.", "removed", "dev_QdrbXZ6cccFx"], ["Google sdk_gphone64_x86_64", "dev_QdrbXZ6c.", "on", null]], "records": {"places": {"dev_QdrbXZ6c.": 2, "dev_YkZMIxnM.": 1}, "tracks": {}}}
 
 ## Plenty's log (sync, restore, the engine)
 
 ```
 --------- beginning of main
-12-05 15:57:54.871  6694  7447 I PlentyMapsSync: Your own places back: 1, couldn't: 0
-12-05 16:02:06.055  9141  9850 I PlentyMapsSync: Your own places back: 2, couldn't: 0
+12-05 17:26:16.026  7111  7895 I PlentyMapsSync: Your own places back: 1, couldn't: 0
+12-05 17:30:29.509  9569 10284 I PlentyMapsSync: Your own places back: 2, couldn't: 0
 
 ```
 # The test household
@@ -56,5 +56,5 @@ None found.
 ## Server log
 ```
 plenty-connect: not set up yet. Open the web page and use this setup code: TEST-HOUS-EHLD
-Plenty Connect 0.16.0 on port 8787, data in /tmp/household-13YmGe
+Plenty Connect 0.16.0 on port 8787, data in /tmp/household-TGvb2z
 ```
