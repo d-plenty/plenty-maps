@@ -194,7 +194,7 @@
   <string name="pm_search_categories">Categories</string>
   <string name="pm_search_no_history">Places you search for show up here.</string>
   <string name="pm_search_history_off">Search history is off. Turn it on in Settings › Privacy and security › Map privacy.</string>
-  <string name="pm_search_contact_short">Contact\'s address</string>
+  <string name="pm_search_contact_short">Contacts</string>
   <string name="pm_contact_save_title">Save %1$s\'s place?</string>
   <string name="pm_contact_save_body">Keep this address in one of your lists, so it\'s there next time without looking them up.</string>
   <string name="pm_contact_save_yes">Save to a list</string>
@@ -205,4 +205,10 @@
   <string name="pm_contact_new_list_hint">Like Family and friends</string>
   <string name="pm_whats_new">What\'s new</string>
   <string name="pm_whats_new_info">What changed in this version, on its GitHub release page.</string>
+  <string name="pm_my_location">Where I am</string>
+  <string name="pm_list_name">Name</string>
+  <string name="pm_list_name_hint">Like Family and friends</string>
+  <string name="pm_list_name_clear">Clear the name</string>
+  <string name="pm_list_notes_hint">Anything to remember about this list</string>
+  <string name="pm_list_save_note">Tap ✓ at the top to save.</string>
 </resources>

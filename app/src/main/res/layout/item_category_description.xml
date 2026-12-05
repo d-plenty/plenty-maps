@@ -4,12 +4,16 @@
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
     android:background="?appBackground"
-    android:padding="@dimen/margin_base">
+    android:paddingHorizontal="12dp"
+    android:paddingVertical="8dp">
 
+  <!-- Plenty: the list's notes on a card, like the rest of Plenty Maps -->
   <LinearLayout
       android:layout_width="match_parent"
       android:layout_height="wrap_content"
+      android:background="@drawable/plenty_card"
       android:orientation="vertical"
+      android:padding="16dp"
       app:layout_constraintTop_toTopOf="parent">
 
     <com.google.android.material.textview.MaterialTextView
@@ -18,7 +22,8 @@
         android:layout_height="wrap_content"
         android:ellipsize="end"
         android:maxLines="3"
-        android:textAppearance="@style/MwmTextAppearance.Body3" />
+        android:textSize="15sp"
+        android:textColor="?android:textColorPrimary" />
 
     <com.google.android.material.textview.MaterialTextView
         android:id="@+id/more_btn"
@@ -29,6 +34,8 @@
         android:gravity="start|top"
         android:text="@string/category_desc_more"
         android:textColor="?attr/colorSecondary"
-        android:layout_marginTop="2dp" />
+        android:textStyle="bold"
+        android:minHeight="32dp"
+        android:layout_marginTop="4dp" />
   </LinearLayout>
 </androidx.constraintlayout.widget.ConstraintLayout>

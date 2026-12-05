@@ -115,8 +115,9 @@ public class BookmarkListAdapter extends RecyclerView.Adapter<Holders.BaseBookma
       mTracksSectionIndex = SectionPosition.INVALID_POSITION;
 
       mSectionsCount = 0;
-      // We must always show the description, even if it's blank.
-      mDescriptionSectionIndex = mSectionsCount++;
+      // Plenty: the notes only when there's something to read. A blank "Notes / Edit the list to add a description"
+      // filled an empty list, so its "This list is empty, here's how to save a place" never showed.
+      mDescriptionSectionIndex = hasDescription() ? mSectionsCount++ : SectionPosition.INVALID_POSITION;
       if (getCategory().getTracksCount() > 0)
         mTracksSectionIndex = mSectionsCount++;
       if (getCategory().getBookmarksCount() > 0)

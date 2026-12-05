@@ -141,8 +141,9 @@ def shot(path):
 
 def dump():
     """The screen's accessibility tree, as a list of nodes."""
-    for _ in range(3):
-        out = shell("uiautomator dump /sdcard/ui.xml >/dev/null 2>&1; cat /sdcard/ui.xml", timeout=40)
+    for _ in range(4):
+        # The old file goes first: when the dump fails (the map still moving), cat used to read the screen before
+        out = shell("rm -f /sdcard/ui.xml; uiautomator dump /sdcard/ui.xml >/dev/null 2>&1; cat /sdcard/ui.xml 2>/dev/null", timeout=40)
         if out.strip().startswith("<?xml"):
             try:
                 return ET.fromstring(out[out.index("<hierarchy"):])
@@ -227,6 +228,17 @@ def find(root, text):
         if best is None and text in t:
             best = n
     return best
+
+
+def tap_exact(text, wait=1.5):
+    """Taps the button called exactly this (not one that merely has the words in it, like "About Dark map")."""
+    r = dump()
+    n = next((x for x in nodes(r) if x.get("clickable") == "true" and label(x).strip().lower() == text.lower()), None)
+    if n is None:
+        return False
+    tap(n)
+    time.sleep(wait)
+    return True
 
 
 def tap_text(text, wait=1.5):
@@ -422,19 +434,20 @@ def main():
 
     # ---- Inside each Settings page: every row that opens something, and whether it's still CoMaps' old look ----
     say("## Inside Settings pages")
-    for page in DEEP_PAGES:
+
+    def open_settings_page(page):
         to_map()
         if not (tap_text("Menu", wait=2) and tap_text("Settings", wait=3)):
-            say("- **couldn't open Settings**")
-            break
-        found = False
-        for _ in range(4):
-            if tap_text(page, wait=2):
-                found = True
-                break
-            swipe(0.5, 0.75, 0.5, 0.35)
+            return False
+        for _ in range(10):
+            if tap_exact(page, wait=2):
+                return True
+            swipe(0.5, 0.7, 0.5, 0.45)
             time.sleep(1)
-        if not found:
+        return False
+
+    for page in DEEP_PAGES:
+        if not open_settings_page(page):
             say(f"- {page}: **not found**")
             PROBLEMS.append(f"Settings page not found: {page}")
             continue
@@ -442,27 +455,43 @@ def main():
         shot(f"{out}/6-{slug}.png")
         say(f"- {page}")
         old_look(page)
-        r = dump()
-        # rows that open something (not switches: flipping them would change the test phone's settings)
-        rows = [label(n) for n in nodes(r) if n.get("package") == PKG and n.get("clickable") == "true" and label(n)
-                and not any(c.get("checkable") == "true" for c in n.iter())]
-        for k, row in enumerate(dict.fromkeys(rows)):
-            if SKIP.search(row) or row.lower() in ("back", "navigate up", "search", "search settings") or row == page:
-                continue
-            if not tap_text(row, wait=2):
-                continue
-            pkg, act = top_package()
-            shot(f"{out}/6-{slug}-{k + 1:02d}.png")
-            say(f"  - {row}" + ("" if pkg == PKG else f" (opens {pkg})"))
-            if note_crash(f"settings › {page} › {row}"):
-                break
-            old_look(f"{page} › {row}")
-            # a dialog closes with Back; a page or another app goes back the same way
-            shell("input keyevent KEYCODE_BACK")
-            time.sleep(1.5)
-            if top_package()[0] != PKG:
+        done, k = set(), 0
+        for turn in range(6):
+            r = dump()
+            # rows that open something (not switches: flipping them would change the test phone's settings)
+            rows = [label(n) for n in nodes(r) if n.get("package") == PKG and n.get("clickable") == "true" and label(n)
+                    and not any(c.get("checkable") == "true" for c in n.iter())]
+            fresh = [x for x in dict.fromkeys(rows) if x not in done]
+            for row in fresh:
+                done.add(row)
+                if SKIP.search(row) or row.lower() in ("back", "navigate up", "search", "search settings") or row == page:
+                    continue
+                if row.startswith("About ") and page != "About":
+                    continue  # a row's ⓘ: the shared info card, the same in every app
+                if not tap_exact(row, wait=2):
+                    continue
+                k += 1
+                pkg, act = top_package()
+                shot(f"{out}/6-{slug}-{k:02d}.png")
+                say(f"  - {row}" + ("" if pkg == PKG else f" (opens {pkg})"))
+                if note_crash(f"settings › {page} › {row}"):
+                    break
+                old_look(f"{page} › {row}")
+                # a dialog closes with Back; a page or another app goes back the same way
                 shell("input keyevent KEYCODE_BACK")
                 time.sleep(1.5)
+                if top_package()[0] != PKG:
+                    shell("input keyevent KEYCODE_BACK")
+                    time.sleep(1.5)
+                if top_package()[1].split(".")[-1] != "MapsSettingsActivity":
+                    # something closed the page: open it again where it was
+                    if not open_settings_page(page):
+                        break
+            before = signature(dump())
+            swipe(0.5, 0.7, 0.5, 0.4)
+            time.sleep(1)
+            if signature(dump()) == before:
+                break  # the bottom of the page
     say()
 
     # ---- A place, directions, maps to download, layers (light, then dark) ----
@@ -569,10 +598,12 @@ def main():
             to_map()
             if not tap_text("Search Plenty Maps", wait=2):
                 return False
-            type_text("Townsville Visitor Information")
+            type_text("Townsville")
+            time.sleep(2)
             r = dump()
             hit = next((n for n in nodes(r) if n.get("package") == PKG and n.get("clickable") == "true"
-                        and "visitor" in label(n).lower()), None)
+                        and "visitor information centre" in label(n).lower()
+                        and not n.get("class", "").endswith("EditText")), None)
             if hit is None:
                 return False
             shell("input keyevent KEYCODE_BACK")
@@ -696,6 +727,36 @@ def main():
         explore("A saved list", open_saved_list)
         explore("A saved list's menu", open_saved_list_menu)
         explore("OpenStreetMap account", open_osm_account)
+
+        def open_add_place():
+            if not (open_menu() and tap_text("Add place to OpenStreetMap", wait=3)):
+                return False
+            r = dump()
+            ok = next((n for n in nodes(r) if n.get("package") == PKG and n.get("clickable") == "true"
+                       and n.get("resource-id", "").endswith(("done", "accept", "ok", "btn_done"))), None)
+            if ok is None:
+                # the round ✓ button at the bottom right
+                w, h = screen_size()
+                shell(f"input tap {int(w * 0.92)} {int(h * 0.92)}")
+            else:
+                tap(ok)
+            time.sleep(3)
+            return True
+
+        def open_editor():
+            if not open_add_place():
+                return False
+            r = dump()
+            first = next((n for n in nodes(r) if n.get("package") == PKG and n.get("clickable") == "true"
+                          and label(n) and label(n).lower() not in ("back", "navigate up", "search")), None)
+            if first is None:
+                return False
+            tap(first)
+            time.sleep(3)
+            return True
+
+        explore("Add a place: pick its type", open_add_place, limit=4)
+        explore("Add a place: the editor", open_editor, limit=10)
         say()
 
     # ---- Every button on the map ----

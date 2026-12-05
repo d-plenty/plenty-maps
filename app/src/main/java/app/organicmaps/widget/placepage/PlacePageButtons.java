@@ -1,9 +1,11 @@
 package app.organicmaps.widget.placepage;
 
 import android.os.Bundle;
+import android.view.Gravity;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
+import android.widget.FrameLayout;
 import androidx.annotation.AttrRes;
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
@@ -57,6 +59,42 @@ public final class PlacePageButtons extends Fragment implements Observer<List<Pl
     mItemListener = (PlacePageButtonClickListener) parentFragment;
 
     createButtons(mViewModel.getCurrentButtons().getValue());
+
+    // Plenty: on a wide screen (sideways, a tablet) the place card is narrower than the screen and sits in the
+    // middle. Keep its buttons under it, the same width, instead of across the whole screen.
+    mSheet = requireActivity().findViewById(R.id.placepage);
+    if (mSheet != null)
+    {
+      mSheetLayout = (v, l, t, r, b, ol, ot, or, ob) -> matchWidth(view, r - l);
+      mSheet.addOnLayoutChangeListener(mSheetLayout);
+      matchWidth(view, mSheet.getWidth());
+    }
+  }
+
+  @Nullable
+  private View mSheet;
+  @Nullable
+  private View.OnLayoutChangeListener mSheetLayout;
+
+  private static void matchWidth(@NonNull View buttons, int width)
+  {
+    if (width <= 0 || !(buttons.getLayoutParams() instanceof FrameLayout.LayoutParams lp))
+      return;
+    if (lp.width == width)
+      return;
+    lp.width = width;
+    lp.gravity = Gravity.BOTTOM | Gravity.CENTER_HORIZONTAL;
+    buttons.post(() -> buttons.setLayoutParams(lp));
+  }
+
+  @Override
+  public void onDestroyView()
+  {
+    if (mSheet != null && mSheetLayout != null)
+      mSheet.removeOnLayoutChangeListener(mSheetLayout);
+    mSheet = null;
+    mSheetLayout = null;
+    super.onDestroyView();
   }
 
   @Override

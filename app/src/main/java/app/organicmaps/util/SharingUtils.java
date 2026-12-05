@@ -122,11 +122,29 @@ public class SharingUtils
         Framework.nativeGetGeoUri(loc.getLatitude(), loc.getLongitude(), Framework.nativeGetDrawScale(), "")
             .replaceAll("\\?.*", ""); //Strip out the zoom and redundant coordinates that don't add much information and might make the link scary
     final String httpUrl =
-        Framework.getHttpGe0Url(loc.getLatitude(), loc.getLongitude(), Framework.nativeGetDrawScale(), "");
+        plentyWebLink(loc.getLatitude(), loc.getLongitude());
     final String text = context.getString(R.string.my_position_share_email, httpUrl, geoUrl);
     intent.putExtra(Intent.EXTRA_TEXT, text);
 
+    // Plenty: the same way as sharing a place (a QR code, Bluetooth or another app)
+    if (context instanceof android.app.Activity)
+    {
+      org.plentysoftware.maps.PlentyMapsShare.place((android.app.Activity) context,
+                                                    context.getString(R.string.pm_my_location), geoUrl, text);
+      return;
+    }
     context.startActivity(Intent.createChooser(intent, context.getString(R.string.share)));
+  }
+
+  /**
+   * Plenty: a web link to a spot that opens for anyone, in any browser or maps app: OpenStreetMap's own map, the
+   * map Plenty Maps is made from (CoMaps' short links went to CoMaps' site).
+   */
+  @NonNull
+  public static String plentyWebLink(double lat, double lon)
+  {
+    return String.format(java.util.Locale.ROOT, "https://www.openstreetmap.org/?mlat=%.6f&mlon=%.6f#map=17/%.6f/%.6f",
+                         lat, lon, lat, lon);
   }
 
   public static void shareMapObject(@NonNull Context context, @NonNull MapObject object)
@@ -138,7 +156,7 @@ public class SharingUtils
         Framework.nativeGetGeoUri(object.getLat(), object.getLon(), object.getScale(), object.getName())
             .replaceAll("\\?.*", ""); //Strip out the zoom and redundant coordinates that don't add much information and might make the link scary
     final String httpUrl =
-        Framework.getHttpGe0Url(object.getLat(), object.getLon(), object.getScale(), object.getName());
+        plentyWebLink(object.getLat(), object.getLon());
 
     final String text = object.isMyPosition() ? context.getString(R.string.my_position_share_email, httpUrl, geoUrl)
         : context.getString(R.string.bookmark_share_email_subject, httpUrl, geoUrl);
@@ -164,7 +182,7 @@ public class SharingUtils
         Framework.nativeGetGeoUri(bookmark.getLat(), bookmark.getLon(), bookmark.getScale(), bookmark.getName())
             .replaceAll("\\?.*", ""); //Strip out the zoom and redundant coordinates that don't add much information and might make the link scary
     final String httpUrl =
-        Framework.getHttpGe0Url(bookmark.getLat(), bookmark.getLon(), bookmark.getScale(), bookmark.getName());
+        plentyWebLink(bookmark.getLat(), bookmark.getLon());
     StringBuilder text = new StringBuilder();
     text.append(context.getString(R.string.bookmark_share_email_subject, httpUrl, geoUrl));
     if (!TextUtils.isEmpty(bookmark.getAddress()))

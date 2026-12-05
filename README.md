@@ -120,7 +120,7 @@ The map is OpenStreetMap, which anyone can fix: edit it at [openstreetmap.org](h
 <details>
 <summary><b>How do I get directions to a friend's house?</b></summary>
 
-Tap the search bar, then **Contact's address** and pick them. Plenty Maps searches their address; pick the right place and it offers to save it in one of your lists under their name, so it's there next time.
+Tap the search bar, then **Contacts** and pick them. Plenty Maps searches their address; pick the right place and it offers to save it in one of your lists under their name, so it's there next time.
 
 </details>
 
