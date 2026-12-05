@@ -1,9 +1,9 @@
 # household-release: success
 
-- commit: c58ae211b4de240f1618021884cf76c7818837f0
+- commit: d1a534d371199ab4fcd49dc2b5b538dc3fa982dc
 - ref: main
-- run: https://github.com/plentysoftware/plenty-maps/actions/runs/47297852756
-- time: 2026-12-04T09:14:32Z
+- run: https://github.com/plentysoftware/plenty-maps/actions/runs/47450315113
+- time: 2026-12-05T00:58:52Z
 
 ## Errors
 ```
@@ -50,8 +50,8 @@ w: file:///home/runner/work/plenty-maps/plenty-maps/.household/plenty-connect/an
 w: file:///home/runner/work/plenty-maps/plenty-maps/.household/plenty-connect/android/plenty-apps/commons/src/main/kotlin/org/plentysoftware/settings/ColourDialog.kt:55:13 'lateinit' is unnecessary: definitely initialized in constructors.
 w: file:///home/runner/work/plenty-maps/plenty-maps/.household/plenty-connect/android/plenty-apps/commons/src/main/kotlin/org/plentysoftware/settings/ColourDialog.kt:56:13 'lateinit' is unnecessary: definitely initialized in constructors.
 w: file:///home/runner/work/plenty-maps/plenty-maps/.household/plenty-connect/android/plenty-apps/commons/src/main/kotlin/org/plentysoftware/settings/ColourDialog.kt:57:13 'lateinit' is unnecessary: definitely initialized in constructors.
-w: file:///home/runner/work/plenty-maps/plenty-maps/.household/plenty-connect/android/plenty-apps/commons/src/main/kotlin/org/plentysoftware/settings/PlentySettingsScreen.kt:402:30 'var isChecked: Boolean' is deprecated. Deprecated in Java.
-w: file:///home/runner/work/plenty-maps/plenty-maps/.household/plenty-connect/android/plenty-apps/commons/src/main/kotlin/org/plentysoftware/ui/PlentyUi.kt:345:30 'var isChecked: Boolean' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/plenty-maps/plenty-maps/.household/plenty-connect/android/plenty-apps/commons/src/main/kotlin/org/plentysoftware/settings/PlentySettingsScreen.kt:433:30 'var isChecked: Boolean' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/plenty-maps/plenty-maps/.household/plenty-connect/android/plenty-apps/commons/src/main/kotlin/org/plentysoftware/ui/PlentyUi.kt:356:30 'var isChecked: Boolean' is deprecated. Deprecated in Java.
 w: file:///home/runner/work/plenty-maps/plenty-maps/.household/plenty-connect/android/plenty-apps/commons/src/main/kotlin/org/plentysoftware/welcome/PlentyWelcome.kt:155:16 'var statusBarColor: Int' is deprecated. Deprecated in Java.
 w: file:///home/runner/work/plenty-maps/plenty-maps/.household/plenty-connect/android/plenty-apps/commons/src/main/kotlin/org/plentysoftware/welcome/PlentyWelcome.kt:156:16 'var navigationBarColor: Int' is deprecated. Deprecated in Java.
 w: file:///home/runner/work/plenty-maps/plenty-maps/.household/plenty-connect/android/plenty-apps/commons/src/main/kotlin/org/plentysoftware/welcome/PlentyWelcome.kt:344:20 'fun announceForAccessibility(p0: CharSequence!): Unit' is deprecated. Deprecated in Java.
@@ -66,7 +66,7 @@ w: file:///home/runner/work/plenty-maps/plenty-maps/.household/plenty-connect/an
 > Task :plenty-apps:commons:bundleLibRuntimeToJarRelease
 
 > Task :app:compileFossReleaseKotlin
-w: file:///home/runner/work/plenty-maps/plenty-maps/.household/plenty-connect/android/app/src/main/kotlin/org/plentysoftware/connect/app/SignInActivity.kt:33:50 Unnecessary non-null assertion (!!) on a non-null receiver of type 'String'.
+w: file:///home/runner/work/plenty-maps/plenty-maps/.household/plenty-connect/android/app/src/main/kotlin/org/plentysoftware/connect/app/SignInActivity.kt:35:50 Unnecessary non-null assertion (!!) on a non-null receiver of type 'String'.
 
 > Task :app:compileFossReleaseJavaWithJavac
 > Task :app:mergeFossReleaseGeneratedProguardFiles
@@ -80,7 +80,7 @@ w: file:///home/runner/work/plenty-maps/plenty-maps/.household/plenty-connect/an
 > Task :app:packageFossRelease
 > Task :app:createFossReleaseApkListingFileRedirect
 > Task :app:assembleFossRelease
-gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run_2-1796374317669.json
+gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run_2-1796430703792.json
 
 [Incubating] Problems report is available at: file:///home/runner/work/plenty-maps/plenty-maps/.household/plenty-connect/android/build/reports/problems/problems-report.html
 
@@ -90,7 +90,7 @@ You can use '--warning-mode all' to show the individual deprecation warnings and
 
 For more on this, please refer to https://docs.gradle.org/9.8.2/userguide/command_line_interface.html#sec:command_line_warnings in the Gradle documentation.
 
-BUILD SUCCESSFUL in 4m 20s
+BUILD SUCCESSFUL in 4m 10s
 69 actionable tasks: 69 executed
 Consider enabling configuration cache to speed up this build: https://docs.gradle.org/9.8.2/userguide/configuration_cache_enabling.html
 ## Plenty Connect app first
@@ -106,7 +106,7 @@ Consider enabling configuration cache to speed up this build: https://docs.gradl
 
 ## Scenarios (checked on the server)
 
-- first install, after the Plenty Connect app: {"devices": [["Old Pixel", "dev_gDoBmm_P.", "removed", null], ["Work phone", "dev_TNJp8i4d.", "on", null], ["Google sdk_gphone64_x86_64", "dev_SFeR4X5e.", "on", null]], "records": {"places": {"dev_SFeR4X5e.": 2, "dev_TNJp8i4d.": 1}, "tracks": {}}}
+- first install, after the Plenty Connect app: {"devices": [["Old Pixel", "dev_CC3au3vL.", "removed", null], ["Work phone", "dev_FsNDD4Z5.", "on", null], ["Google sdk_gphone64_x86_64", "dev_ub5S8pzM.", "on", null]], "records": {"places": {"dev_FsNDD4Z5.": 1, "dev_ub5S8pzM.": 2}, "tracks": {}}}
 
 ## Joined: the screens
 
@@ -118,15 +118,15 @@ Consider enabling configuration cache to speed up this build: https://docs.gradl
 - reinstalled: tapped “I agree, carry on”
 - reinstalled: tapped “Yes, use Plenty Connect”
 - reinstalled: tapped “Download”
-- uninstalled and installed again: {"devices": [["Old Pixel", "dev_gDoBmm_P.", "removed", null], ["Work phone", "dev_TNJp8i4d.", "on", null], ["Google sdk_gphone64_x86_64", "dev_SFeR4X5e.", "removed", "dev_IBXUIGZiB4GM"], ["Google sdk_gphone64_x86_64", "dev_IBXUIGZi.", "on", null]], "records": {"places": {"dev_IBXUIGZi.": 2, "dev_TNJp8i4d.": 1}, "tracks": {}}}
-- left and joined again: {"devices": [["Old Pixel", "dev_gDoBmm_P.", "removed", null], ["Work phone", "dev_TNJp8i4d.", "on", null], ["Google sdk_gphone64_x86_64", "dev_SFeR4X5e.", "removed", "dev_IBXUIGZiB4GM"], ["Google sdk_gphone64_x86_64", "dev_IBXUIGZi.", "on", null]], "records": {"places": {"dev_IBXUIGZi.": 2, "dev_TNJp8i4d.": 1}, "tracks": {}}}
+- uninstalled and installed again: {"devices": [["Old Pixel", "dev_CC3au3vL.", "removed", null], ["Work phone", "dev_FsNDD4Z5.", "on", null], ["Google sdk_gphone64_x86_64", "dev_ub5S8pzM.", "removed", "dev_75TI7dan3dcv"], ["Google sdk_gphone64_x86_64", "dev_75TI7dan.", "on", null]], "records": {"places": {"dev_75TI7dan.": 2, "dev_FsNDD4Z5.": 1}, "tracks": {}}}
+- left and joined again: {"devices": [["Old Pixel", "dev_CC3au3vL.", "removed", null], ["Work phone", "dev_FsNDD4Z5.", "on", null], ["Google sdk_gphone64_x86_64", "dev_ub5S8pzM.", "removed", "dev_75TI7dan3dcv"], ["Google sdk_gphone64_x86_64", "dev_75TI7dan.", "on", null]], "records": {"places": {"dev_75TI7dan.": 2, "dev_FsNDD4Z5.": 1}, "tracks": {}}}
 
 ## Plenty's log (sync, restore, the engine)
 
 ```
 --------- beginning of main
-12-04 09:01:19.187  6681  7508 I PlentyMapsSync: Your own places back: 1, couldn't: 0
-12-04 09:05:54.470  9157  9816 I PlentyMapsSync: Your own places back: 2, couldn't: 0
+12-05 00:40:51.968  6742  7550 I PlentyMapsSync: Your own places back: 1, couldn't: 0
+12-05 00:50:25.322  9560 10232 I PlentyMapsSync: Your own places back: 2, couldn't: 0
 
 ```
 0 problems
