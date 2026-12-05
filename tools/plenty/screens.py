@@ -439,11 +439,14 @@ def main():
         to_map()
         if not (tap_text("Menu", wait=2) and tap_text("Settings", wait=3)):
             return False
-        for _ in range(10):
+        for _ in range(24):
             if tap_exact(page, wait=2):
                 return True
-            swipe(0.5, 0.7, 0.5, 0.45)
+            before = signature(dump())
+            swipe(0.5, 0.75, 0.5, 0.35)
             time.sleep(1)
+            if signature(dump()) == before:
+                return False  # the bottom of Settings
         return False
 
     for page in DEEP_PAGES:
@@ -519,11 +522,11 @@ def main():
         if tap_text("Search Plenty Maps", wait=2):
             shot(f"{out}/{tag}-search-empty.png")
             r = dump()
-            for want in ("Contact's address", "Categories"):
+            for want in ("Contacts", "Categories"):
                 if find(r, want) is None:
                     PROBLEMS.append(f"Search ({mode}): no “{want}” before typing")
             if find(r, "History") is not None and find(r, "Categories") is not None:
-                say("- search: History, Contact's address and the categories under it")
+                say("- search: History, Contacts and the categories under it")
             type_text("Townsville")
             shot(f"{out}/{tag}-search-results.png")
             r = dump()

@@ -209,7 +209,7 @@
       android:minWidth="@dimen/start_button_width"
       style="@style/MwmWidget.M3.Button"
       android:text="@string/recalculate_route"
-      android:textAllCaps="true"
+      android:textAllCaps="false"
       android:textColor="@color/button_accent_text"
       android:textStyle="bold"
       app:backgroundTint="@color/base_accent" />

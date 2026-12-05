@@ -105,7 +105,7 @@
     <item name="android:textSize">@dimen/text_size_body_3</item>
     <item name="android:paddingStart">@dimen/margin_base</item>
     <item name="android:paddingEnd">@dimen/margin_base</item>
-    <item name="textAllCaps">true</item>
+    <item name="textAllCaps">false</item>
     <item name="android:gravity">center</item>
     <item name="backgroundTint">@null</item>
   </style>
